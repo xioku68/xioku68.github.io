@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2020 年 951 数据结构 真题</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="exam">
+<header class="site-head">
+  <div class="wrap">
+    <div class="brand"><span class="dot"></span>西安电子科技大学 · 考研专业课真题</div>
+    <nav><a href="index.html">目录</a><a href="exam-951-2019.html">← 2019 951</a><a href="exam-951-2021.html">2021 951 →</a><a href="https://xioku.top/">博客</a></nav>
+  </div>
+</header>
+<div class="progress"><i id="progressbar"></i></div>
+<main class="wrap exam-wrap">
+  <aside class="toc">
+    <div class="toc-title">951 数据结构</div>
+    <div class="toc-year">2020 年真题</div>
+    <div class="toc-sub"><a href="#sec-951-2020-一">一、单项选择题</a><br><a href="#sec-951-2020-二">二、判断题</a><br><a href="#sec-951-2020-三">三、填空题</a><br><a href="#sec-951-2020-四">四、问题求解题</a><br><a href="#sec-951-2020-五">五、算法题</a></div>
+    <div class="toc-actions">
+      <a class="chip" href="index.html">返回目录</a>
+      <button onclick="window.print()" class="chip">打印</button>
+    </div>
+  </aside>
+  <article class="paper">
+    <div class="paper-head">
+      <div class="school">西安电子科技大学</div>
+      <h1>2020 年硕士研究生招生考试初试试题</h1>
+      <table class="kv">
+        <tr><th>考试科目代码及名称</th><td>951 数据结构</td></tr>
+        <tr><th>考试时间</th><td>2019年12月22日下午（3小时）</td></tr>
+      </table>
+      <p class="req">答题要求：所有答案（填空题按照标号写）必须写在答题纸上，写在试题上一律作废，准考证号写在指定位置！</p>
+      <p class="src">原卷共 8 页，逐页转录</p>
+    </div>
+    <section class="sec" id="sec-951-2020-一">
+<div class="sec-head"><span class="sec-no">一、</span><h2>单项选择题</h2><p class="sec-note">在下列每小题的备选答案中选出一个正确答案，每题 2 分，共 30 分</p></div>
+<section class="item" id="q-951-2020-一-1" data-no="1">
+  <div class="item-head"><span class="item-no">1</span></div>
+  <div class="item-body"><p>计算机算法指的是（　）。</p>
+<ul class="opts"><li><b>A</b><span>计算方法</span></li><li><b>B</b><span>解决问题的步骤序列</span></li><li><b>C</b><span>排序方法</span></li><li><b>D</b><span>调度方法</span></li></ul></div>
+</section>
+<section class="item" id="q-951-2020-一-2" data-no="2">
+  <div class="item-head"><span class="item-no">2</span></div>
+  <div class="item-body"><p>顺序表比链表（　）。</p>
+<ul class="opts"><li><b>A</b><span>更便于随机读取</span></li><li><b>B</b><span>数据元素的物理存储范围更分散</span></li><li><b>C</b><span>插入和删除更简便</span></li><li><b>D</b><span>更适合线性逻辑结构</span></li></ul></div>
+</section>
+<section class="item" id="q-951-2020-一-3" data-no="3">
+  <div class="item-head"><span class="item-no">3</span></div>
+  <div class="item-body"><p>在一个长度为 $n$ 的顺序表的第 $i$（$1\le i\le n+1$）个位置上插入一个元素，需要后移（　）个元素。</p>
+<ul class="opts"><li><b>A</b><span>$n-i$</span></li><li><b>B</b><span>$n-i-1$</span></li><li><b>C</b><span>$n-i+1$</span></li><li><b>D</b><span>$n+i$</span></li></ul></div>
+</section>
+<section class="item" id="q-951-2020-一-4" data-no="4">
+  <div class="item-head"><span class="item-no">4</span></div>
+  <div class="item-body"><p>要从一个顺序表删除一个元素时，被删除元素之后的所有元素均需（　）一个位置，移动过程是从（　）向（　）依次移动一个元素。</p>
+<ul class="opts"><li><b>A</b><span>前移，后，前</span></li><li><b>B</b><span>前移，前，后</span></li><li><b>C</b><span>后移，后，前</span></li><li><b>D</b><span>后移，前，后</span></li></ul></div>
+</section>
+<section class="item" id="q-951-2020-一-5" data-no="5">
+  <div class="item-head"><span class="item-no">5</span></div>
+  <div class="item-body"><p>向一个栈顶指针为 top 的链栈中插入一个 s 结点，应执行（　）。</p>
+<ul class="opts"><li><b>A</b><span>top-&gt;next=s;</span></li><li><b>B</b><span>s-&gt;next=top; top=s;</span></li><li><b>C</b><span>s-&gt;next=top-&gt;next; top-&gt;next=s;</span></li><li><b>D</b><span>s-&gt;next=top; top = top-&gt;next;</span></li></ul></div>
+</section>
+<section class="item" id="q-951-2020-一-6" data-no="6">
+  <div class="item-head"><span class="item-no">6</span></div>
+  <div class="item-body"><p>设某二叉树中度数为 0 的结点数为 $N_0$，度数为 1 的结点数为 $N_1$，度数为 2 的结点数为 $N_2$，则下列等式成立的是（　）。</p>
+<ul class="opts"><li><b>A</b><span>$N_0=N_1+1$</span></li><li><b>B</b><span>$N_0=N_1+N_2$</span></li><li><b>C</b><span>$N_0=N_2+1$</span></li><li><b>D</b><span>$N_0=2N_1+1$</span></li></ul></div>
+</section>
+<section class="item" id="q-951-2020-一-7" data-no="7">
+  <div class="item-head"><span class="item-no">7</span></div>
+  <div class="item-body"><p>一棵二叉树的后序遍历序列为 C、A、E、B、D，中序遍历序列为 D、A、C、B、E，则先序遍历序列为（　）。</p>
+<ul class="opts"><li><b>A</b><span>D、B、A、C、E</span></li><li><b>B</b><span>D、A、B、E、C</span></li><li><b>C</b><span>C、E、D、B、A</span></li><li><b>D</b><span>C、B、D、A、E</span></li></ul></div>
+</section>
+<section class="item" id="q-951-2020-一-8" data-no="8">
+  <div class="item-head"><span class="item-no">8</span></div>
+  <div class="item-body"><p>Huffman 树的带权路径长度等于（　）。</p>
+<ul class="opts"><li><b>A</b><span>除根结点之外的所有结点权值之和</span></li><li><b>B</b><span>所有结点权值之和</span></li><li><b>C</b><span>各叶子结点的带权路径长度之和</span></li><li><b>D</b><span>根结点的值</span></li></ul></div>
+</section>
+<section class="item" id="q-951-2020-一-9" data-no="9">
+  <div class="item-head"><span class="item-no">9</span></div>
+  <div class="item-body"><p>设有 6 个顶点的无向图，该图至少有（　）条边，才能确保是一个连通图。</p>
+<ul class="opts"><li><b>A</b><span>5</span></li><li><b>B</b><span>6</span></li><li><b>C</b><span>7</span></li><li><b>D</b><span>8</span></li></ul></div>
+</section>
+<section class="item" id="q-951-2020-一-10" data-no="10">
+  <div class="item-head"><span class="item-no">10</span></div>
+  <div class="item-body"><p>设某无向图中有 $n$ 个顶点 $e$ 条边，则建立该图邻接表的时间复杂度为（　）。</p>
+<ul class="opts"><li><b>A</b><span>$O(n+e)$</span></li><li><b>B</b><span>$O(n^2)$</span></li><li><b>C</b><span>$O(ne)$</span></li><li><b>D</b><span>$O(n^3)$</span></li></ul></div>
+</section>
+<section class="item" id="q-951-2020-一-11" data-no="11">
+  <div class="item-head"><span class="item-no">11</span></div>
+  <div class="item-body"><p>若图的邻接矩阵中主对角线上的元素全是 0，其余元素全是 1，则可以断定该图一定是（　）。</p>
+<ul class="opts"><li><b>A</b><span>无向图</span></li><li><b>B</b><span>不是带权图</span></li><li><b>C</b><span>有向图</span></li><li><b>D</b><span>完全图</span></li></ul></div>
+</section>
+<section class="item" id="q-951-2020-一-12" data-no="12">
+  <div class="item-head"><span class="item-no">12</span></div>
+  <div class="item-body"><p>已知采用开放地址法解决散列表冲突，要从此散列表中删除一个记录，正确的做法是（　）。</p>
+<ul class="opts"><li><b>A</b><span>将该元素所在的存储单元清空。</span></li><li><b>B</b><span>在该元素上做删除标记。</span></li><li><b>C</b><span>将与该元素有相同 Hash 地址的后继元素顺次前移一个位置。</span></li><li><b>D</b><span>用与该元素有相同 Hash 地址的最后插入表中的元素替代。</span></li></ul></div>
+</section>
+<section class="item" id="q-951-2020-一-13" data-no="13">
+  <div class="item-head"><span class="item-no">13</span></div>
+  <div class="item-body"><p>散列函数有一个共同性质，即函数值应当以（　）取其值域的每个值。</p>
+<ul class="opts"><li><b>A</b><span>最大概率</span></li><li><b>B</b><span>最小概率</span></li><li><b>C</b><span>平均概率</span></li><li><b>D</b><span>等概率</span></li></ul></div>
+</section>
+<section class="item" id="q-951-2020-一-14" data-no="14">
+  <div class="item-head"><span class="item-no">14</span></div>
+  <div class="item-body"><p>快速排序方法在（　）情况下最不利于发挥其长处。</p>
+<ul class="opts"><li><b>A</b><span>要排序的数据量太大</span></li><li><b>B</b><span>要排序的数据中含有多个相同值</span></li><li><b>C</b><span>要排序的数据已基本有序</span></li><li><b>D</b><span>要排序的数据个数为奇数</span></li></ul></div>
+</section>
+<section class="item" id="q-951-2020-一-15" data-no="15">
+  <div class="item-head"><span class="item-no">15</span></div>
+  <div class="item-body"><p>在归并排序过程中，需归并的趟数为（　）。</p>
+<ul class="opts"><li><b>A</b><span>$\sqrt{n}$</span></li><li><b>B</b><span>$\lceil \mathrm{lb}\,n\rceil$</span></li><li><b>C</b><span>$n$</span></li><li><b>D</b><span>$\lfloor \mathrm{lb}\,n\rfloor$</span></li></ul></div>
+</section>
+</section><section class="sec" id="sec-951-2020-二">
+<div class="sec-head"><span class="sec-no">二、</span><h2>判断题</h2><p class="sec-note">每题 1 分，共 15 分</p></div>
+<section class="item" id="q-951-2020-二-1" data-no="1">
+  <div class="item-head"><span class="item-no">1</span></div>
+  <div class="item-body"><p>线性表中的所有元素都有一个前驱元素和后继元素。（　）</p></div>
+</section>
+<section class="item" id="q-951-2020-二-2" data-no="2">
+  <div class="item-head"><span class="item-no">2</span></div>
+  <div class="item-body"><p>栈和队列的存储方式只能是链接方式，（　）</p></div>
+</section>
+<section class="item" id="q-951-2020-二-3" data-no="3">
+  <div class="item-head"><span class="item-no">3</span></div>
+  <div class="item-body"><p>查找和修改是对数组的基本操作。（　）</p></div>
+</section>
+<section class="item" id="q-951-2020-二-4" data-no="4">
+  <div class="item-head"><span class="item-no">4</span></div>
+  <div class="item-body"><p>二叉树的后序遍历序列中，任意一个结点均处在其孩子结点的后面。（　）</p></div>
+</section>
+<section class="item" id="q-951-2020-二-5" data-no="5">
+  <div class="item-head"><span class="item-no">5</span></div>
+  <div class="item-body"><p>一个含有 $n$ 个结点的完全二叉树，它的高度是 $\lfloor \log_2 n\rfloor+1$。（　）</p></div>
+</section>
+<section class="item" id="q-951-2020-二-6" data-no="6">
+  <div class="item-head"><span class="item-no">6</span></div>
+  <div class="item-body"><p>当向二叉排序树中插入一个结点，则该结点一定成为叶子结点。（　）</p></div>
+</section>
+<section class="item" id="q-951-2020-二-7" data-no="7">
+  <div class="item-head"><span class="item-no">7</span></div>
+  <div class="item-body"><p>调用一次深度优先遍历可以访问到图中的所有顶点。（　）</p></div>
+</section>
+<section class="item" id="q-951-2020-二-8" data-no="8">
+  <div class="item-head"><span class="item-no">8</span></div>
+  <div class="item-body"><p>带权无向图的最小生成树是唯一的。（　）</p></div>
+</section>
+<section class="item" id="q-951-2020-二-9" data-no="9">
+  <div class="item-head"><span class="item-no">9</span></div>
+  <div class="item-body"><p>如果表示某个图的邻接矩阵是不对称矩阵，则该图一定是有向图。（　）</p></div>
+</section>
+<section class="item" id="q-951-2020-二-10" data-no="10">
+  <div class="item-head"><span class="item-no">10</span></div>
+  <div class="item-body"><p>在一个有向图的拓扑序列中，若顶点 $a$ 在顶点 $b$ 之前，则图中必有一条弧 $\langle a, b\rangle$。（　）</p></div>
+</section>
+<section class="item" id="q-951-2020-二-11" data-no="11">
+  <div class="item-head"><span class="item-no">11</span></div>
+  <div class="item-body"><p>在散列法中，散列函数必须是一个一对一的函数。（　）</p></div>
+</section>
+<section class="item" id="q-951-2020-二-12" data-no="12">
+  <div class="item-head"><span class="item-no">12</span></div>
+  <div class="item-body"><p>散列表发生冲突的可能性与装填因子无关。（　）</p></div>
+</section>
+<section class="item" id="q-951-2020-二-13" data-no="13">
+  <div class="item-head"><span class="item-no">13</span></div>
+  <div class="item-body"><p>索引顺序结构和索引非顺序结构的索引表中索引项都是按照关键字顺序排列的。（　）</p></div>
+</section>
+<section class="item" id="q-951-2020-二-14" data-no="14">
+  <div class="item-head"><span class="item-no">14</span></div>
+  <div class="item-body"><p>对 $n$ 个元素执行快速排序，在进行第一次划分时，关键字的比较次数总是 $n-1$ 次。（　）</p></div>
+</section>
+<section class="item" id="q-951-2020-二-15" data-no="15">
+  <div class="item-head"><span class="item-no">15</span></div>
+  <div class="item-body"><p>归并排序算法中辅助数组所需的空间复杂度为 $O(n)$。（　）</p></div>
+</section>
+</section><section class="sec" id="sec-951-2020-三">
+<div class="sec-head"><span class="sec-no">三、</span><h2>填空题</h2><p class="sec-note">每题 2 分，共 30 分</p></div>
+<section class="item" id="q-951-2020-三-1" data-no="1">
+  <div class="item-head"><span class="item-no">1</span></div>
+  <div class="item-body"><p>数据的物理结构主要包括<span class="blank"><span class="bn">1</span></span>和<span class="blank"><span class="bn">2</span></span>两种情况。</p></div>
+</section>
+<section class="item" id="q-951-2020-三-2" data-no="2">
+  <div class="item-head"><span class="item-no">2</span></div>
+  <div class="item-body"><p>顺序表中逻辑上<span class="blank"><span class="bn">3</span></span>的元素的物理位置相邻。</p></div>
+</section>
+<section class="item" id="q-951-2020-三-3" data-no="3">
+  <div class="item-head"><span class="item-no">3</span></div>
+  <div class="item-body"><p>在双向循环链表中，在 $m$ 所指的结点之后插入 $n$ 指针所指的结点，其操作是<span class="blank"><span class="bn">4</span></span>，n-&gt;next= m-&gt;next; m-&gt;next-&gt;prior=n; m-&gt;next=n。</p></div>
+</section>
+<section class="item" id="q-951-2020-三-4" data-no="4">
+  <div class="item-head"><span class="item-no">4</span></div>
+  <div class="item-body"><p>设有一个空栈，现有输入序列（a, b, c, d, e），经过 push, push, pop, push, pop, push, push 的操作，输出序列是<span class="blank"><span class="bn">5</span></span>。</p></div>
+</section>
+<section class="item" id="q-951-2020-三-5" data-no="5">
+  <div class="item-head"><span class="item-no">5</span></div>
+  <div class="item-body"><p>两个字符串相等的充要条件是两个串的<span class="blank"><span class="bn">6</span></span>相等和对应位置的字符相等。</p></div>
+</section>
+<section class="item" id="q-951-2020-三-6" data-no="6">
+  <div class="item-head"><span class="item-no">6</span></div>
+  <div class="item-body"><p>装有 $n$ 个叶子的哈夫曼树的结点总数为<span class="blank"><span class="bn">7</span></span>。</p></div>
+</section>
+<section class="item" id="q-951-2020-三-7" data-no="7">
+  <div class="item-head"><span class="item-no">7</span></div>
+  <div class="item-body"><p>设二叉树中结点的两个指针域分别为 lchild 和 rchild，则判断指针变量 $p$ 所指向的结点为叶子结点的条件是<span class="blank"><span class="bn">8</span></span>。</p></div>
+</section>
+<section class="item" id="q-951-2020-三-8" data-no="8">
+  <div class="item-head"><span class="item-no">8</span></div>
+  <div class="item-body"><p>根据初始关键字序列（19、22、01、38、10）建立的二叉排序树的高度为<span class="blank"><span class="bn">9</span></span>。</p></div>
+</section>
+<section class="item" id="q-951-2020-三-9" data-no="9">
+  <div class="item-head"><span class="item-no">9</span></div>
+  <div class="item-body"><p>设一棵二叉树的前序序列为 ABC，则有<span class="blank"><span class="bn">10</span></span>种不同的二叉树可以得到这种序列，</p></div>
+</section>
+<section class="item" id="q-951-2020-三-10" data-no="10">
+  <div class="item-head"><span class="item-no">10</span></div>
+  <div class="item-body"><p>解决散列表冲突的两种方法是<span class="blank"><span class="bn">11</span></span>和<span class="blank"><span class="bn">12</span></span>。</p></div>
+</section>
+<section class="item" id="q-951-2020-三-11" data-no="11">
+  <div class="item-head"><span class="item-no">11</span></div>
+  <div class="item-body"><p>对于一个具有 $n$ 个顶点和 $e$ 条边的无向图，如果采用邻接表存储方法存储该无向图，边表中所含结点有<span class="blank"><span class="bn">13</span></span>个。</p></div>
+</section>
+<section class="item" id="q-951-2020-三-12" data-no="12">
+  <div class="item-head"><span class="item-no">12</span></div>
+  <div class="item-body"><p>在一个具有 $n$ 个顶点的完全有向图中，包含有<span class="blank"><span class="bn">14</span></span>条边。</p></div>
+</section>
+<section class="item" id="q-951-2020-三-13" data-no="13">
+  <div class="item-head"><span class="item-no">13</span></div>
+  <div class="item-body"><p>设某无向图中顶点数和边数分别为 $n$ 和 $e$，所有顶点的度数之和为 $d$，则 $e=$<span class="blank"><span class="bn">15</span></span>。</p></div>
+</section>
+<section class="item" id="q-951-2020-三-14" data-no="14">
+  <div class="item-head"><span class="item-no">14</span></div>
+  <div class="item-body"><p>对一个长度为 $n$ 的任意文件进行排序，至少需要<span class="blank"><span class="bn">16</span></span>次比较。</p></div>
+</section>
+<section class="item" id="q-951-2020-三-15" data-no="15">
+  <div class="item-head"><span class="item-no">15</span></div>
+  <div class="item-body"><p>对 $n$ 个元素进行冒泡排序时，最少的比较次数是<span class="blank"><span class="bn">17</span></span>。</p></div>
+</section>
+</section><section class="sec" id="sec-951-2020-四">
+<div class="sec-head"><span class="sec-no">四、</span><h2>问题求解题</h2><p class="sec-note">共 45 分</p></div>
+<section class="item" id="q-951-2020-四-1" data-no="1">
+  <div class="item-head"><span class="item-no">1</span><span class="item-score">7分</span></div>
+  <div class="item-body"><p>假设字符集{ a, b, c, d, e, f }对应的权重为( 45, 13, 12, 16, 9, 5 }。</p>
+<p>（1）为这 6 个字符建立 Huffman 树，并给出相应的 Huffman 编码，要求左子树权重小于右子树且编码时左边为 0 右边为 1。</p>
+<p>（2）求出 Huffman 树的带权路径长度 WPL。</p></div>
+</section>
+<section class="item" id="q-951-2020-四-2" data-no="2">
+  <div class="item-head"><span class="item-no">2</span><span class="item-score">8分</span></div>
+  <div class="item-body"><p>设完全二叉树的顺序存储结构中存储数据 ABCDE，要求画出该完全二叉树并给出该二叉树的前序、中序和后序遍历序列。</p></div>
+</section>
+<section class="item" id="q-951-2020-四-3" data-no="3">
+  <div class="item-head"><span class="item-no">3</span><span class="item-score">7分</span></div>
+  <div class="item-body"><p>一个线性表为 B=(12, 23, 45, 57, 20, 03, 78, 31, 15, 36)，设散列表为 HT[0...12]，散列函数为 H(key)=key%13 并用线性探查法解决冲突，请画出散列表，并计算等概率情况下查找成功的平均查找长度。</p></div>
+</section>
+<section class="item" id="q-951-2020-四-4" data-no="4">
+  <div class="item-head"><span class="item-no">4</span><span class="item-score">7分</span></div>
+  <div class="item-body"><p>下图是有 5 个顶点（1, 2, 3, 4, 5）的无向图。请回答相关问题：</p>
+<figure class="fig"><img src="figures/951-2020-p5-1.png" alt="题目配图" loading="lazy"></figure>
+<p>（1）请画出该图的邻接矩阵和邻接表。</p>
+<p>（2）若该图采用邻接矩阵表示，按邻接点序号从小到大选择，给出从顶点 2 开始的广度优先搜索序列。</p>
+<p>（3）在广度优先搜索算法中，除了邻接矩阵，还使用了什么数据结构？</p></div>
+</section>
+<section class="item" id="q-951-2020-四-5" data-no="5">
+  <div class="item-head"><span class="item-no">5</span><span class="item-score">8分</span></div>
+  <div class="item-body"><p>有 6 个顶点($v_0$, $v_1$, $v_2$, $v_3$, $v_4$, $v_5$)的有向图的邻接矩阵如下图。请回答相关问题：</p>
+<figure class="fig"><img src="figures/951-2020-p5-2.png" alt="题目配图" loading="lazy"></figure>
+<p>（1）画出该有向图。</p>
+<p>（2）求从顶点 $v_0$ 开始到其余顶点的最短路径。按最短路径生成的次序填写下表。</p>
+<div class="tblwrap"><table class="tbl">
+<thead>
+<tr><th rowspan="2">步骤</th><th rowspan="2">最短路径点集 S</th><th rowspan="2">选择的顶点</th><th colspan="6">源点到各顶点的长度</th></tr>
+<tr><th>D[0]</th><th>D[1]</th><th>D[2]</th><th>D[3]</th><th>D[4]</th><th>D[5]</th></tr>
+</thead>
+<tbody>
+<tr><td>初始</td><td>{0}</td><td>-</td><td>0</td><td>∞</td><td>10</td><td>∞</td><td>30</td><td>100</td></tr>
+<tr><td>第一步</td><td>{0, 2}</td><td>2</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>第二步</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>第三步</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>第四步</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>第五步</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+</tbody>
+</table></div></div>
+</section>
+<section class="item" id="q-951-2020-四-6" data-no="6">
+  <div class="item-head"><span class="item-no">6</span><span class="item-score">8分</span></div>
+  <div class="item-body"><p>某人去超市购物，设有 $n$ 种物品，第 $i$ 种物品的重量为 $w_i$，价值为 $v_i$，一个人最多能带的重量为 $c$（$c&gt;0$）。</p>
+<p>（1）请设计一个算法使得一个人能带走的物品价值最大。</p>
+<p>（2）如果有 3 种物品，第一种物品是大米重 5 公斤，价值 50 元；第二种物品是面粉重 10 公斤，价值 80 元；第三种物品是土豆重 15 公斤，价值 45 元。已知一个人最多能带 25 公斤。根据设计的算法，给出最优的方案（每种物品的携带数量）。</p></div>
+</section>
+</section><section class="sec" id="sec-951-2020-五">
+<div class="sec-head"><span class="sec-no">五、</span><h2>算法题</h2><p class="sec-note">共 30 分</p></div>
+<section class="item" id="q-951-2020-五-1" data-no="1">
+  <div class="item-head"><span class="item-no">1</span><span class="item-score">10分</span></div>
+  <div class="item-body"><p>已知线性表的元素是无序的，实现一个删除表中所有值小于 max 但大于 min 的元素的算法，该线性表以带头结点的单链表为存储结构。</p>
+<pre class="code"><code>void delete ( LinkList *head, int max, int min)
+{
+    LinkList *p, *q;
+
+}</code></pre></div>
+</section>
+<section class="item" id="q-951-2020-五-2" data-no="2">
+  <div class="item-head"><span class="item-no">2</span><span class="item-score">10分</span></div>
+  <div class="item-body"><p>编写一个非递归算法的函数求出二叉排序树中的关键字最小的元素（注意异常情况的处理）。数据结构如下所示：</p>
+<pre class="code"><code>typedef int ElemType;
+
+typedef struct node {
+ElemType data;
+struct node *left, *right;
+}BTreeNode;</code></pre>
+<p>请据此填写以下函数（提示：二叉排序树中的位置信息对应于关键字大小信息）：</p>
+<pre class="code"><code>ElemType FindMax(BTreeNode *BST)
+{
+    BTreeNode *t;
+
+    if(①){
+    printf( “不能在空树上查找最小值！ \n” );
+    return;
+    }
+
+    ②;
+
+    while (t-&gt;left!=NULL)
+    ③;
+
+    return ④;
+}</code></pre></div>
+</section>
+<section class="item" id="q-951-2020-五-3" data-no="3">
+  <div class="item-head"><span class="item-no">3</span><span class="item-score">10分</span></div>
+  <div class="item-body"><p>利用图的深度优先搜索写一个算法，判别以邻接表方式表示的有向图中是否存在由顶点 $v_i$ 到顶点 $v_j$ 的路径（$i
+e j$）。</p>
+<pre class="code"><code>#define N 8
+
+typedef struct node
+{
+    int adjvex;
+    struct node *next;
+}edgenode;
+
+typedef struct
+{
+    char vertex;
+    edgenode *link;
+}vexnode;
+
+int visited[N];
+
+int exist_path_DFS(vexnode ga[ ], int i, int j)
+/*以邻接表为存储结构，判断 vi 和 vj 之间是否有路径，若有返回 1，否则返回 0*/
+{
+    edgenode *p;
+    if(①) return 1;
+    else
+    {
+        visited[i]=1;  /*标记 vi 已被访问*/
+        ②;  /*访问 vi 的第一个邻接点*/
+        while(③)  /*依次访问 vi 的邻接点*/
+        {
+            if(④ &amp;&amp; ⑤)  /*vi 的邻接点若未被访问过，且该邻接点到 vj 存在路径*/
+                return 1;
+            p=p-&gt;next;
+        }
+    }
+    return 0;
+}</code></pre></div>
+</section>
+</section>
+    <div class="paper-foot">951 数据结构 试题 · 全卷完</div>
+  </article>
+</main>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$','$']], displayMath: [['$$','$$'],['\\[','\\]']], processEscapes: true, tags: 'none' },
+  svg: { fontCache: 'global', scale: 1.02 },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="lib/mathjax/tex-svg.js" id="MathJax-script" async></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

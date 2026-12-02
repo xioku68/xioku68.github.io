@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2022 年 953 网络空间安全基础综合 真题</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="exam">
+<header class="site-head">
+  <div class="wrap">
+    <div class="brand"><span class="dot"></span>西安电子科技大学 · 考研专业课真题</div>
+    <nav><a href="index.html">目录</a><a href="exam-952-2021.html">← 2021 952</a><a href="exam-953-2023.html">2023 953 →</a><a href="https://xioku.top/">博客</a></nav>
+  </div>
+</header>
+<div class="progress"><i id="progressbar"></i></div>
+<main class="wrap exam-wrap">
+  <aside class="toc">
+    <div class="toc-title">953 网络空间安全基础综合</div>
+    <div class="toc-year">2022 年真题</div>
+    <div class="toc-sub"><a href="#sec-953-2022-一">一、单项选择题</a><br><a href="#sec-953-2022-二">二、填空题</a><br><a href="#sec-953-2022-三">三、简答题</a><br><a href="#sec-953-2022-四">四、计算题</a></div>
+    <div class="toc-actions">
+      <a class="chip" href="index.html">返回目录</a>
+      <button onclick="window.print()" class="chip">打印</button>
+    </div>
+  </aside>
+  <article class="paper">
+    <div class="paper-head">
+      <div class="school">西安电子科技大学</div>
+      <h1>2022 年硕士研究生招生考试初试试题（回忆版）</h1>
+      <table class="kv">
+        <tr><th>考试科目代码及名称</th><td>953 网络空间安全基础综合</td></tr>
+        <tr><th>考试时间</th><td>2021年12月26日下午（3小时）</td></tr>
+      </table>
+      <p class="req">答题要求：所有答案（填空题按照标号写）必须写在答题纸上，写在试题上一律作废，准考证号写在指定位置！</p>
+      <p class="src">原卷共 10 页，逐页转录</p>
+    </div>
+    <section class="sec" id="sec-953-2022-一">
+<div class="sec-head"><span class="sec-no">一、</span><h2>单项选择题</h2><p class="sec-note">在下列每小题的备选答案中选出一个正确答案，每空 2 分，共 30 分</p></div>
+<section class="item" id="q-953-2022-一-1" data-no="1">
+  <div class="item-head"><span class="item-no">1</span></div>
+  <div class="item-body"><p>下列程序结束时，x 的取值为（　）</p>
+<pre class="code"><code>x=91; y=100;
+while(y&gt;0)
+if(x&gt;100) {
+x=x-10; y--;
+}
+else x++</code></pre>
+<ul class="opts"><li><b>A</b><span>90</span></li><li><b>B</b><span>91</span></li><li><b>C</b><span>92</span></li><li><b>D</b><span>100</span></li></ul></div>
+</section>
+<section class="item" id="q-953-2022-一-2" data-no="2">
+  <div class="item-head"><span class="item-no">2</span></div>
+  <div class="item-body"><p>在双向循环链表的指针 p 所指的结点之前插入指针 s 所指的结点的操作是（　）</p>
+<ul class="opts"><li><b>A</b><span>s-&gt;prior =p-&gt;prior; p-&gt;prior =s; s-&gt;next =p; p-&gt;prior-&gt;next =s;</span></li><li><b>B</b><span>s-&gt;next =p; p-&gt;prior-&gt;next =s; p-&gt;prior =s; s-&gt;prior =p-&gt;prior;</span></li><li><b>C</b><span>s-&gt;prior =p; s-&gt;next =p-&gt;next; p-&gt;next-&gt;prior =s; p-&gt;next-&gt;prior =s;</span></li><li><b>D</b><span>p-&gt;prior-&gt;next =s; s-&gt;prior =p-&gt;prior; s-&gt;next =p; p-&gt;prior =s;</span></li></ul></div>
+</section>
+<section class="item" id="q-953-2022-一-3" data-no="3">
+  <div class="item-head"><span class="item-no">3</span></div>
+  <div class="item-body"><p>若已知一个栈的入栈序列是 1，2，3，···，$n$，其输出序列为 $p_1, p_2, p_3, \cdots, p_n$，若 $p_1=m$（$1\le m&lt;n$），$p_2=n$ 则 $p_i$（$2&lt;i\le n$）为（　）。</p>
+<ul class="opts"><li><b>A</b><span>若 $i\le n-m$，则为 $n-i+1$；若 $i&gt;n-m$，则为 $n-i$</span></li><li><b>B</b><span>若 $i\le n-m$，则为 $n-i+2$；若 $i&gt;n-m$，则为 $n-i+1$</span></li><li><b>C</b><span>若 $i\le n-m+1$，则为 $n-i+2$；若 $i&gt;n-m+1$，则为 $n-i+1$</span></li><li><b>D</b><span>若 $i\le n-m+1$，则为 $n-i+1$；若 $i&gt;n-m+1$，则为 $n-i$</span></li></ul></div>
+</section>
+<section class="item" id="q-953-2022-一-4" data-no="4">
+  <div class="item-head"><span class="item-no">4</span></div>
+  <div class="item-body"><p>设将三对角矩阵 $A[n][n]$ 按行优先存储在数组 $B[3*n-2]$ 之中，按列优先存储在 $C[3*n-2]$ 中，元素 $B[i]$ 在原三对角矩阵里对应元素 $C[j]$，所有数组标号均从 0 开始，$i$ 和 $j$ 的关系表达式为（　）。</p>
+<ul class="opts"><li><b>A</b><span>$j=2i-3-(i+1)/3$</span></li><li><b>B</b><span>$j=2i-3-(i+2)/3$</span></li><li><b>C</b><span>$j=3i-3-(i+1)/3$</span></li><li><b>D</b><span>$j=2i-2-(i+1)/3$</span></li></ul></div>
+</section>
+<section class="item" id="q-953-2022-一-5" data-no="5">
+  <div class="item-head"><span class="item-no">5</span></div>
+  <div class="item-body"><p>4 个结点最多构造出（　）种不同的树</p>
+<ul class="opts"><li><b>A</b><span>12</span></li><li><b>B</b><span>13</span></li><li><b>C</b><span>14</span></li><li><b>D</b><span>15</span></li></ul></div>
+</section>
+<section class="item" id="q-953-2022-一-6" data-no="6">
+  <div class="item-head"><span class="item-no">6</span></div>
+  <div class="item-body"><p>因特网的前身是（　）。</p>
+<ul class="opts"><li><b>A</b><span>X.25NET</span></li><li><b>B</b><span>ARPANET</span></li><li><b>C</b><span>MILNET</span></li><li><b>D</b><span>CERNET</span></li></ul></div>
+</section>
+<section class="item" id="q-953-2022-一-7" data-no="7">
+  <div class="item-head"><span class="item-no">7</span></div>
+  <div class="item-body"><p>下列 IP 地址属于 B 类地址的是（　）</p>
+<ul class="opts"><li><b>A</b><span>64516</span></li><li><b>B</b><span>130.53.42.10</span></li><li><b>C</b><span>200.245.20.11</span></li><li><b>D</b><span>221.121.16.12</span></li></ul></div>
+</section>
+<section class="item" id="q-953-2022-一-8" data-no="8">
+  <div class="item-head"><span class="item-no">8</span></div>
+  <div class="item-body"><p>在局域网中，交换机根据（　）转发帧</p>
+<ul class="opts"><li><b>A</b><span>目的网络地址</span></li><li><b>B</b><span>源网络地址</span></li><li><b>C</b><span>原 MAC 地址</span></li><li><b>D</b><span>目的 MAC 地址</span></li></ul></div>
+</section>
+<section class="item" id="q-953-2022-一-9" data-no="9">
+  <div class="item-head"><span class="item-no">9</span></div>
+  <div class="item-body"><p>测试计算机网络时发送的 ping 包属于（　）协议</p>
+<ul class="opts"><li><b>A</b><span>IP</span></li><li><b>B</b><span>ARP</span></li><li><b>C</b><span>RARP</span></li><li><b>D</b><span>ICMP</span></li></ul></div>
+</section>
+<section class="item" id="q-953-2022-一-10" data-no="10">
+  <div class="item-head"><span class="item-no">10</span></div>
+  <div class="item-body"><p>FTP 协议中控制连接端口和连接方式为（　）。</p>
+<ul class="opts"><li><b>A</b><span>TCP 21</span></li><li><b>B</b><span>TCP 20</span></li><li><b>C</b><span>UDP 21</span></li><li><b>D</b><span>UDP 20</span></li></ul></div>
+</section>
+<section class="item" id="q-953-2022-一-11" data-no="11">
+  <div class="item-head"><span class="item-no">11</span></div>
+  <div class="item-body"><p>AES 加密算法的密钥长度不可能是（　）。</p>
+<ul class="opts"><li><b>A</b><span>64 位</span></li><li><b>B</b><span>128 位</span></li><li><b>C</b><span>192 位</span></li><li><b>D</b><span>256 位</span></li></ul></div>
+</section>
+<section class="item" id="q-953-2022-一-12" data-no="12">
+  <div class="item-head"><span class="item-no">12</span></div>
+  <div class="item-body"><p>设 $n=4$，$f(a_1, a_2, a_3, a_4)=a_1\oplus a_4\oplus a_2a_3$，初始状态为 $(a_1, a_2, a_3, a_4)=(1,1,0,1)$，此反馈移位寄存器的周期为（　）。</p>
+<ul class="opts"><li><b>A</b><span>4</span></li><li><b>B</b><span>5</span></li><li><b>C</b><span>6</span></li><li><b>D</b><span>7</span></li></ul></div>
+</section>
+<section class="item" id="q-953-2022-一-13" data-no="13">
+  <div class="item-head"><span class="item-no">13</span></div>
+  <div class="item-body"><p>RFC 1321 中以下关于 MD5 的说法正确的有（　）</p>
+<ul class="opts"><li><b>A</b><span>MD5 是一个消息摘要算法标准</span></li><li><b>B</b><span>MD5 的输入可以为任意长，但其输出是 128 位</span></li><li><b>C</b><span>MD5 的输入不能为任意长，但其输出是 128 位</span></li><li><b>D</b><span>当 MD5 的输入长度为 448bit 时，消息无需填充</span></li></ul></div>
+</section>
+<section class="item" id="q-953-2022-一-14" data-no="14">
+  <div class="item-head"><span class="item-no">14</span></div>
+  <div class="item-body"><p>关于椭圆曲线加密算法(ECC)的说法不正确的是（　）</p>
+<ul class="opts"><li><b>A</b><span>椭圆曲线加密算法是基于椭圆曲线上的离散对数困难问题</span></li><li><b>B</b><span>椭圆曲线加密算法属于非对称算法</span></li><li><b>C</b><span>椭圆曲线加密算法在实现方式上有不同的变化</span></li><li><b>D</b><span>对于椭圆曲线方程 y3=x3+ax+b，需要满足 4a3+27b2=0</span></li></ul></div>
+</section>
+<section class="item" id="q-953-2022-一-15" data-no="15">
+  <div class="item-head"><span class="item-no">15</span></div>
+  <div class="item-body"><p>关于数字签名下列说法不正确的是（　）</p>
+<ul class="opts"><li><b>A</b><span>非对称密码体制的出现解决了数字签名问题</span></li><li><b>B</b><span>数字签名可由对称密码、公钥密码以及数字签名算法实现</span></li><li><b>C</b><span>使用对称密码体制进行数字签名时，如果存在第三方，会产生抵赖问题</span></li><li><b>D</b><span>数字签名算法都基于数字田困难问题</span></li></ul></div>
+</section>
+</section><section class="sec" id="sec-953-2022-二">
+<div class="sec-head"><span class="sec-no">二、</span><h2>填空题</h2><p class="sec-note">每空 2 分，共 30 分</p></div>
+<section class="item" id="q-953-2022-二-1" data-no="1">
+  <div class="item-head"><span class="item-no">1</span></div>
+  <div class="item-body"><p>算法的每条指令都应在有限的时间内完成这被称为算法的<span class="blank"><span class="bn">1</span></span></p></div>
+</section>
+<section class="item" id="q-953-2022-二-2" data-no="2">
+  <div class="item-head"><span class="item-no">2</span></div>
+  <div class="item-body"><p>已知循环队列中的头指针 $\mathrm{front}$ 和尾指针 $\mathrm{rear}$，队列长度为 M 则当前队列中元素个数为<span class="blank"><span class="bn">2</span></span></p></div>
+</section>
+<section class="item" id="q-953-2022-二-3" data-no="3">
+  <div class="item-head"><span class="item-no">3</span></div>
+  <div class="item-body"><p>模式串 abaacabacaabac 的 next 数组为<span class="blank"><span class="bn">3</span></span></p></div>
+</section>
+<section class="item" id="q-953-2022-二-4" data-no="4">
+  <div class="item-head"><span class="item-no">4</span></div>
+  <div class="item-body"><p>在长度为 11 的顺序存储线性表中，采用折半查找法的平均查找长度为<span class="blank"><span class="bn">4</span></span></p></div>
+</section>
+<section class="item" id="q-953-2022-二-5" data-no="5">
+  <div class="item-head"><span class="item-no">5</span></div>
+  <div class="item-body"><p>动态规划算法具有<span class="blank"><span class="bn">5</span></span>性质和<span class="blank"><span class="bn">6</span></span>性质</p></div>
+</section>
+<section class="item" id="q-953-2022-二-6" data-no="6">
+  <div class="item-head"><span class="item-no">6</span></div>
+  <div class="item-body"><p>计算机的通信模式有<span class="blank"><span class="bn">7</span></span>、<span class="blank"><span class="bn">8</span></span>、<span class="blank"><span class="bn">9</span></span></p></div>
+</section>
+<section class="item" id="q-953-2022-二-7" data-no="7">
+  <div class="item-head"><span class="item-no">7</span></div>
+  <div class="item-body"><p>收发双端传输距离为 1000km，信号在媒体上的传播速率为 $2\times 10^8$m/s。试计算数据长度为 $10^7$，数据发送速率为 100kb/s 的情况下的发送时延为<span class="blank"><span class="bn">10</span></span>s，传输时延为<span class="blank"><span class="bn">11</span></span>s</p></div>
+</section>
+<section class="item" id="q-953-2022-二-8" data-no="8">
+  <div class="item-head"><span class="item-no">8</span></div>
+  <div class="item-body"><p>对于带宽为 6kHz 的信道，假设离散电平为 4，信噪比为 30dB, 则信道极限传输速率为<span class="blank"><span class="bn">12</span></span>。（$\log_{10}1001\approx 10$）</p></div>
+</section>
+<section class="item" id="q-953-2022-二-9" data-no="9">
+  <div class="item-head"><span class="item-no">9</span></div>
+  <div class="item-body"><p>用比特填充法对比特序列 111110111111110111 组帧后结果为<span class="blank"><span class="bn">13</span></span></p></div>
+</section>
+<section class="item" id="q-953-2022-二-10" data-no="10">
+  <div class="item-head"><span class="item-no">10</span></div>
+  <div class="item-body"><p>HDLC 帧分为<span class="blank"><span class="bn">14</span></span>、<span class="blank"><span class="bn">15</span></span>和<span class="blank"><span class="bn">16</span></span>三种</p></div>
+</section>
+<section class="item" id="q-953-2022-二-11" data-no="11">
+  <div class="item-head"><span class="item-no">11</span></div>
+  <div class="item-body"><p>在 j=8 的 CFB 模式中，如果密文在传输过程中有 1bit 的错误，该错误会影响除该组的<span class="blank"><span class="bn">17</span></span>组结果。</p></div>
+</section>
+<section class="item" id="q-953-2022-二-12" data-no="12">
+  <div class="item-head"><span class="item-no">12</span></div>
+  <div class="item-body"><p>设在 RSA 的公钥密码体制中，公钥为 (e, n)=(7, 55)，则私钥 d=<span class="blank"><span class="bn">18</span></span>。</p></div>
+</section>
+<section class="item" id="q-953-2022-二-13" data-no="13">
+  <div class="item-head"><span class="item-no">13</span></div>
+  <div class="item-body"><p>消息认证函数与哈希函数的区别是<span class="blank"><span class="bn">19</span></span>。</p></div>
+</section>
+<section class="item" id="q-953-2022-二-14" data-no="14">
+  <div class="item-head"><span class="item-no">14</span></div>
+  <div class="item-body"><p>属于分组密码的古典密码是<span class="blank"><span class="bn">20</span></span>。</p></div>
+</section>
+<section class="item" id="q-953-2022-二-15" data-no="15">
+  <div class="item-head"><span class="item-no">15</span></div>
+  <div class="item-body"><p>已知 P=23 的椭圆曲线密码体制，对其椭圆曲线上的两点 p=(5, 19), Q=(9, 7) 求运算 P+Q=<span class="blank"><span class="bn">21</span></span>。</p></div>
+</section>
+</section><section class="sec" id="sec-953-2022-三">
+<div class="sec-head"><span class="sec-no">三、</span><h2>简答题</h2><p class="sec-note">每空 5 分，共 25 分</p></div>
+<section class="item" id="q-953-2022-三-1" data-no="1">
+  <div class="item-head"><span class="item-no">1</span></div>
+  <div class="item-body"><p>请述 KMP 算法的运算过程</p></div>
+</section>
+<section class="item" id="q-953-2022-三-2" data-no="2">
+  <div class="item-head"><span class="item-no">2</span></div>
+  <div class="item-body"><p>分别简述 0-1 背包问题和背包问题的概念和解决方法</p></div>
+</section>
+<section class="item" id="q-953-2022-三-3" data-no="3">
+  <div class="item-head"><span class="item-no">3</span></div>
+  <div class="item-body"><p>请简述 TCP 协议如何实现可告传输。</p></div>
+</section>
+<section class="item" id="q-953-2022-三-4" data-no="4">
+  <div class="item-head"><span class="item-no">4</span></div>
+  <div class="item-body"><p>请简述 RIP、OSPF 的相同点与不同点。</p></div>
+</section>
+<section class="item" id="q-953-2022-三-5" data-no="5">
+  <div class="item-head"><span class="item-no">5</span></div>
+  <div class="item-body"><p>请简述 Elgamal 签名体制？</p></div>
+</section>
+</section><section class="sec" id="sec-953-2022-四">
+<div class="sec-head"><span class="sec-no">四、</span><h2>计算题</h2><p class="sec-note">共 65 分</p></div>
+<section class="item" id="q-953-2022-四-1" data-no="1">
+  <div class="item-head"><span class="item-no">1</span><span class="item-score">5分</span></div>
+  <div class="item-body"><p>假设用于通信的电文由一下几种不同的符号组成，各个符号在电文中出现的频率如下所示 A:8，B:11，C:31，D:32，E:14，F:37，G:62，H:5，I:20，请画出这个符号的哈夫曼树（要求左孩子比右孩子小），并给出响应的编码</p></div>
+</section>
+<section class="item" id="q-953-2022-四-2" data-no="2">
+  <div class="item-head"><span class="item-no">2</span><span class="item-score">5分</span></div>
+  <div class="item-body"><p>设散列表长度为 15，散列函数为 H(k)=k%13，给定的关键字序列为 19，14，23，01，68，20，84，27，55，11，10，79。试画出分别用拉链法和线性探查法解决冲突时所构造的散列表，并分别求出在等概率情况下，两种方法的查找成功和查找不成功的平均查找长度。</p></div>
+</section>
+<section class="item" id="q-953-2022-四-3" data-no="3">
+  <div class="item-head"><span class="item-no">3</span><span class="item-score">5分</span></div>
+  <div class="item-body"><p>有向网络 G 如图所示，试从 $V_1$ 开始用 dijkstra 算法补充下表</p>
+<figure class="fig"><img src="figures/953-2022-p5-1.png" alt="题目配图" loading="lazy"></figure>
+<div class="tblwrap"><table class="tbl">
+<thead>
+<tr><th>循环</th><th>U</th><th>k</th><th>D[0],···,D[6]</th><th>p[0],···,p[6]</th><th>S[0],···,s[6]</th></tr>
+</thead>
+<tbody>
+<tr><td>初始化</td><td>V1</td><td>-</td><td>0 5 max 14 max max max</td><td>1101000</td><td>1000000</td></tr>
+<tr><td>1</td><td>V1 V2</td><td>1</td><td></td><td>1121200</td><td>1100000</td></tr>
+<tr><td>2</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>3</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>4</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>5</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>6</td><td></td><td></td><td></td><td></td><td></td></tr>
+</tbody>
+</table></div></div>
+</section>
+<section class="item" id="q-953-2022-四-4" data-no="4">
+  <div class="item-head"><span class="item-no">4</span><span class="item-score">5分</span></div>
+  <div class="item-body"><p>如图稀疏矩阵，画出下图转换成按行优先存取的三元组表，并完成下列三元组表转置代码填空</p>
+<div class="mathblock">\[A_{4\times 5}=\begin{bmatrix} 0 & 5 & 0 & 0 & 8 \\ 1 & 0 & 3 & 0 & 0 \\ 0 & -2 & 0 & 0 & 0 \\ 6 & 0 & 0 & 0 & 0 \end{bmatrix}\]</div>
+<pre class="code"><code>spmatrix*  TransMat(spmatrix  *a) {
+int  p, q, bno = 0;
+spmatrix  *b;
+b=(spmatrix*)malloc(sizeof(spmatrix));
+b-&gt;m = a-&gt;n;
+b-&gt;n = a-&gt;m;
+b-&gt;t = 0;
+if(a-&gt;t == 0)  return b;
+for(p=0; p&lt;a-&gt;n; p++) {
+    for(q=0; q&lt;a-&gt;t; q++) {
+        if(①) {
+            ②
+            ③
+            b-&gt;data[bno].v = a-&gt;data[q].v;
+            bno++;
+        }
+    }
+}
+④
+return  b;</code></pre></div>
+</section>
+<section class="item" id="q-953-2022-四-5" data-no="5">
+  <div class="item-head"><span class="item-no">5</span><span class="item-score">5分</span></div>
+  <div class="item-body"><p>在一个 AOE 网络中包含 7 个事件和 10 个活动，其中&lt;v1, v2&gt;=3，&lt;v1, v3&gt;=2，&lt;v2, v4&gt;=4，&lt;v3, v4&gt;=3，&lt;v2, v5&gt;=8，&lt;v3, v6&gt;=7，&lt;v4, v5&gt;=4，&lt;v4, v6&gt;=2，&lt;v5, v7&gt;=9，&lt;v6, v7&gt;=6。若 $V_e(i)$ 代表事件 i 开始的最早时间，$V_l(i)$ 代表事件 i 开始的最晚时间，$\langle V_i, V_j\rangle_e$ 代表活动&lt;vi, vj&gt;开始的最早时间，$\langle V_i, V_j\rangle_l$ 代表活动&lt;vi, vj&gt;开始的最晚时间，求出所有事件和活动的最早最晚发生时间和关键路径。</p></div>
+</section>
+<section class="item" id="q-953-2022-四-6" data-no="6">
+  <div class="item-head"><span class="item-no">6</span><span class="item-score">5分</span></div>
+  <div class="item-body"><p>校验生成多项式 $X^5+X^4+X+1$ 接受的报文 1010110001101 是否正确，给出校验过程，若不正确，设报文数据部分正确，那正确的校验码应该是多少？</p></div>
+</section>
+<section class="item" id="q-953-2022-四-7" data-no="7">
+  <div class="item-head"><span class="item-no">7</span></div>
+  <div class="item-body"><p>某网络如图所示，现将网络地址空间 140.24.7.0/24 按子网号从小到大的顺序分别分配给组织机构 1，2，3，4．其中每个组织机构的主机数相等，R1 路由器的 m0,m1,m2 接口 ip 地址均为该局域网第一个可用 ip 地址，m3 接口的 ip 地址为 222.118.2.3。R2 路由器 m0,m1,m2 接口的 ip 地址分别为 222.118.2.2，222.118.2.1，130.11.120.1。R3 路由器的 m1，m2 接口 ip 地址为 222.118.3.1，222.118.3.3，m0 为该对应局域网第一个可用 ip。域名服务器为 222.118.3.2。</p>
+<figure class="fig"><img src="figures/953-2022-p8-1.png" alt="题目配图" loading="lazy"></figure>
+<p>（1）分别写出组织机构 1，2，3，4 的 ip 地址。（2分）</p>
+<p>（2）请完成下列路由表（8分）</p>
+<p>R1 路由表</p>
+<div class="tblwrap"><table class="tbl">
+<thead>
+<tr><th>子网掩码</th><th>网络地址</th><th>下一跳地址</th><th>接口</th></tr>
+</thead>
+<tbody>
+<tr><td>/26</td><td>140.24.7.0</td><td>direct</td><td>140.24.7.1</td></tr>
+<tr><td>/26</td><td>140.24.7.64</td><td>direct</td><td>140.24.7.65</td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td>/0</td><td>0.0.0.0</td><td>默认</td><td>222.118.2.3</td></tr>
+</tbody>
+</table></div>
+<p>R2 路由表</p>
+<div class="tblwrap"><table class="tbl">
+<thead>
+<tr><th>子网掩码</th><th>网络地址</th><th>下一跳地址</th><th>接口</th></tr>
+</thead>
+<tbody>
+<tr><td>/26</td><td>140.24.7.192</td><td>222.118.3.3</td><td>222.118.2.1</td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td>/0</td><td>0.0.0.0</td><td>默认</td><td>130.11.120.1</td></tr>
+</tbody>
+</table></div>
+<p>R3 路由表</p>
+<div class="tblwrap"><table class="tbl">
+<thead>
+<tr><th>子网掩码</th><th>网络地址</th><th>下一跳地址</th><th>接口</th></tr>
+</thead>
+<tbody>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td>/32</td><td>222.118.3.2</td><td>direct</td><td>222.118.3.1</td></tr>
+<tr><td>/0</td><td>0.0.0.0</td><td>默认</td><td>222.118.3.3</td></tr>
+</tbody>
+</table></div></div>
+</section>
+<section class="item" id="q-953-2022-四-8" data-no="8">
+  <div class="item-head"><span class="item-no">8</span></div>
+  <div class="item-body"><p>如下图所示某主机进行 web 请求的一个以太网数据帧前 80 个字节的十六进制及 ASCII 码内容</p>
+<pre class="code"><code>0000    00 21 27 21 51 ee 00 15  c5 c1 5e 28 08 00 45 00
+0010    01 ef 11 3b 40 40 80 06  ba 9d 0a 02 80 64 40 aa
+0020    62 20 04 ff 00 50 e0 e2  00 fa 7b f9 f8 05 50 18
+0030    fa f0 1a c4 00 00 47 45  54 20 2f 72 66 63 2e 68
+0040    74 6d 6c 20 48 54 54 50  2f 31 2e 31 0d 0a 41 63</code></pre>
+<p>帧结构如下图所示：</p>
+<p>（1）求主机的源 MAC 地址和源 IP 地址（3 分）</p>
+<p>（2）求该报文段 IP 数据报总长度为多少？位偏移量是多少？（3 分）</p>
+<p>（3）结合该数据报文分析该主机请求通信中可能使用了哪些协议，并简述这些协议功能？（4 分）</p>
+<figure class="fig"><img src="figures/953-2022-p9-1.png" alt="题目配图" loading="lazy"></figure>
+<figure class="fig"><img src="figures/953-2022-p9-2.png" alt="题目配图" loading="lazy"></figure></div>
+</section>
+<section class="item" id="q-953-2022-四-9" data-no="9">
+  <div class="item-head"><span class="item-no">9</span></div>
+  <div class="item-body"><p>（1）简述两者之间如何进行密钥交换，并说明该方法有什么缺陷（6 分）</p>
+<p>（2）定义三个素数 p 阶循环群 $G_1$，$G_2$ 和 $G_T$，定义映射 $e:G_1\times G_2\to G_T$ 满足如下性质：</p>
+<p>① 对于 $\forall g_1\in G_1, g_2\in G_2, \forall a, b\in Z_p$。$e(g_1^a, g_2^b)=e(g_1, g_2)^{ab}$</p>
+<p>② 对于 $\forall g_1\in G_1, g_2\in G_2$，均可计算 $e(g_1, g_2)$</p>
+<p>③ $\exists\ g_1\in G_1, g_2\in G_2$，使得 $e(g_1, g_2)
+e 1_{G_T}$</p>
+<p>基于以上，设计一个三方密钥交换算法。（9 分）</p></div>
+</section>
+</section>
+    <div class="paper-foot">953 网络空间安全基础综合 试题 · 全卷完</div>
+  </article>
+</main>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$','$']], displayMath: [['$$','$$'],['\\[','\\]']], processEscapes: true, tags: 'none' },
+  svg: { fontCache: 'global', scale: 1.02 },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="lib/mathjax/tex-svg.js" id="MathJax-script" async></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

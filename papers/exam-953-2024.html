@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2024 年 953 网络空间安全基础综合 真题</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="exam">
+<header class="site-head">
+  <div class="wrap">
+    <div class="brand"><span class="dot"></span>西安电子科技大学 · 考研专业课真题</div>
+    <nav><a href="index.html">目录</a><a href="exam-953-2023.html">← 2023 953</a><a href="exam-893-2025.html">2025 893 →</a><a href="https://xioku.top/">博客</a></nav>
+  </div>
+</header>
+<div class="progress"><i id="progressbar"></i></div>
+<main class="wrap exam-wrap">
+  <aside class="toc">
+    <div class="toc-title">953 网络空间安全基础综合</div>
+    <div class="toc-year">2024 年真题</div>
+    <div class="toc-sub"><a href="#sec-953-2024-一">一、选择题</a><br><a href="#sec-953-2024-二">二、填空题</a><br><a href="#sec-953-2024-三">三、简答题</a><br><a href="#sec-953-2024-四">四、综合题</a></div>
+    <div class="toc-actions">
+      <a class="chip" href="index.html">返回目录</a>
+      <button onclick="window.print()" class="chip">打印</button>
+    </div>
+  </aside>
+  <article class="paper">
+    <div class="paper-head">
+      <div class="school">西安电子科技大学</div>
+      <h1>2024 年硕士研究生招生考试初试试题</h1>
+      <table class="kv">
+        <tr><th>考试科目代码及名称</th><td>953 网络空间安全基础综合</td></tr>
+        <tr><th>考试时间</th><td>2023 年 12 月 24 号下午（3 小时）</td></tr>
+      </table>
+      <p class="req">答题要求：所有答案（填空题按照标号写）必须写在答题纸上，写在试题上一律作废，准考证号写在指定位置！</p>
+      <p class="src">原卷共 12 页，逐页转录</p>
+    </div>
+    <section class="sec" id="sec-953-2024-一">
+<div class="sec-head"><span class="sec-no">一、</span><h2>选择题</h2><p class="sec-note">15 小题，每题 2 分，共 30 分</p></div>
+<section class="item" id="q-953-2024-一-1" data-no="1">
+  <div class="item-head"><span class="item-no">1</span></div>
+  <div class="item-body"><p>下列程序结束时，x 的取值为（　）</p>
+<ul class="opts"><li><b>A</b><span>90</span></li><li><b>B</b><span>91</span></li><li><b>C</b><span>92</span></li><li><b>D</b><span>100</span></li></ul>
+<pre class="code"><code>x=91; y=100;
+
+while(y&gt;0)
+if(x&gt;100) {
+    x=x-10; y--;
+}
+else x++;</code></pre></div>
+</section>
+<section class="item" id="q-953-2024-一-2" data-no="2">
+  <div class="item-head"><span class="item-no">2</span></div>
+  <div class="item-body"><p>针对线性表，以下描述错误的是（　）</p>
+<ul class="opts"><li><b>A</b><span>链表是一种以链接方式存储的线性表，也可以使用连续的地址空间。</span></li><li><b>B</b><span>单链表的结点结构包含 1 个数据域和 1 个指针域。</span></li><li><b>C</b><span>循环链表将表中最后一个结点的指针域指向头结点，可支持从任意结点开始查找、插入。</span></li><li><b>D</b><span>链表虽然使用方便，支持随机存取，但其存储密度低于顺序表。</span></li></ul></div>
+</section>
+<section class="item" id="q-953-2024-一-3" data-no="3">
+  <div class="item-head"><span class="item-no">3</span></div>
+  <div class="item-body"><p>假设以行序为主序存储二维数组 A=array[1…100, 1…100]，设每个数据元素占 2 个存储单元，基地址为 100，则元素 $a_{55}$ 的存储地址是（　）</p>
+<ul class="opts"><li><b>A</b><span>808</span></li><li><b>B</b><span>818</span></li><li><b>C</b><span>908</span></li><li><b>D</b><span>1020</span></li></ul></div>
+</section>
+<section class="item" id="q-953-2024-一-4" data-no="4">
+  <div class="item-head"><span class="item-no">4</span></div>
+  <div class="item-body"><p>带权有向图 G 用邻接矩阵 A 存储，则 G 的顶点的入度等于 A 中（　）</p>
+<ul class="opts"><li><b>A</b><span>第 $i$ 行非 0 的元素之和</span></li><li><b>B</b><span>第 $i$ 列非 0 元素之和</span></li><li><b>C</b><span>第 $i$ 行非无穷且非 0 元素个数</span></li><li><b>D</b><span>第 $i$ 列非无穷且非 0 元素个数</span></li></ul></div>
+</section>
+<section class="item" id="q-953-2024-一-5" data-no="5">
+  <div class="item-head"><span class="item-no">5</span></div>
+  <div class="item-body"><p>关于贪心算法下列说法不正确的是（　）</p>
+<ul class="opts"><li><b>A</b><span>贪心算法和动态规划法都具有最优子结构性质</span></li><li><b>B</b><span>贪心算法所做的贪心选择不依赖于子问题的解</span></li><li><b>C</b><span>贪心算法所做的贪心选择是仅在当前状态下做出的最好选择，即局部最优选择，因此贪心算法不能求得整体最优解</span></li><li><b>D</b><span>贪心算法可以求解背包问题</span></li></ul></div>
+</section>
+<section class="item" id="q-953-2024-一-6" data-no="6">
+  <div class="item-head"><span class="item-no">6</span></div>
+  <div class="item-body"><p>计算机网络的体系结构是指（　）</p>
+<ul class="opts"><li><b>A</b><span>协议与接口</span></li><li><b>B</b><span>由软件和硬件构成的分层结构</span></li><li><b>C</b><span>原语和参数构成的接口</span></li><li><b>D</b><span>同步与异步的数据传输方法</span></li></ul></div>
+</section>
+<section class="item" id="q-953-2024-一-7" data-no="7">
+  <div class="item-head"><span class="item-no">7</span></div>
+  <div class="item-body"><p>正交振幅调制是（　）的结合</p>
+<ul class="opts"><li><b>A</b><span>ASK 和 FSK</span></li><li><b>B</b><span>ASK 和 PSK</span></li><li><b>C</b><span>FSK 和 PSK</span></li><li><b>D</b><span>以上都不对</span></li></ul></div>
+</section>
+<section class="item" id="q-953-2024-一-8" data-no="8">
+  <div class="item-head"><span class="item-no">8</span></div>
+  <div class="item-body"><p>在一个 HDLC 帧的数据中，如果出现了 0001 1111 1011 这样的数据流，请问在发送到信道上之后它将会变成（　）</p>
+<ul class="opts"><li><b>A</b><span>0001 1111 1011 0</span></li><li><b>B</b><span>0001 1111 0101 1</span></li><li><b>C</b><span>0001 1111 1101 1</span></li><li><b>D</b><span>0000 1111 1101 1</span></li></ul></div>
+</section>
+<section class="item" id="q-953-2024-一-9" data-no="9">
+  <div class="item-head"><span class="item-no">9</span></div>
+  <div class="item-body"><p>在以以太网中，ARP 协议的作用是（　）</p>
+<ul class="opts"><li><b>A</b><span>获取 IP 地址和 MAC 地址的对应关系</span></li><li><b>B</b><span>获取端口号和 IP 地址的对应关系</span></li><li><b>C</b><span>获取 IP 地址和域名的对应关系</span></li><li><b>D</b><span>获取端口号和 MAC 地址的对应关系</span></li></ul></div>
+</section>
+<section class="item" id="q-953-2024-一-10" data-no="10">
+  <div class="item-head"><span class="item-no">10</span></div>
+  <div class="item-body"><p>在 A 和 B 之间 TCP 的三次握手的连接终止中，若 A 发起的终止请求 seq 序号字段为 2001，B 同意关闭连接并发送 FIN+ACK 字段，则 B 发送给 A 的响应中，ack 序号为（　）</p>
+<ul class="opts"><li><b>A</b><span>20000</span></li><li><b>B</b><span>20001</span></li><li><b>C</b><span>20002</span></li><li><b>D</b><span>不确定</span></li></ul></div>
+</section>
+<section class="item" id="q-953-2024-一-11" data-no="11">
+  <div class="item-head"><span class="item-no">11</span></div>
+  <div class="item-body"><p>关于分组密码的电码本的工作模式，正确的是（　）</p>
+<ul class="opts"><li><b>A</b><span>同一明文数据块采用不同的密钥进行加密</span></li><li><b>B</b><span>不同明文数据块采用相同的密钥进行加密</span></li><li><b>C</b><span>传输错误将导致多个密文数据块无法被正确解密</span></li><li><b>D</b><span>能够用于实现数据完整性认证</span></li></ul></div>
+</section>
+<section class="item" id="q-953-2024-一-12" data-no="12">
+  <div class="item-head"><span class="item-no">12</span></div>
+  <div class="item-body"><p>给定一个 5 级线性反馈移位寄存器，则由该寄存器产生的序列的最大周期为（　）</p>
+<ul class="opts"><li><b>A</b><span>15</span></li><li><b>B</b><span>16</span></li><li><b>C</b><span>31</span></li><li><b>D</b><span>32</span></li></ul></div>
+</section>
+<section class="item" id="q-953-2024-一-13" data-no="13">
+  <div class="item-head"><span class="item-no">13</span></div>
+  <div class="item-body"><p>我国商用密码体制中的分组密码算法是（　）</p>
+<ul class="opts"><li><b>A</b><span>SM2</span></li><li><b>B</b><span>SM3</span></li><li><b>C</b><span>SM4</span></li><li><b>D</b><span>SM9</span></li></ul></div>
+</section>
+<section class="item" id="q-953-2024-一-14" data-no="14">
+  <div class="item-head"><span class="item-no">14</span></div>
+  <div class="item-body"><p>关于公钥密码体制的描述不正确的是（　）</p>
+<ul class="opts"><li><b>A</b><span>公钥密码解决了对称密码中的密钥管理问题</span></li><li><b>B</b><span>公钥密码中用户仅需保存自己的私钥</span></li><li><b>C</b><span>由私钥无法推算出对应的公钥</span></li><li><b>D</b><span>公钥密码实现了多对一加密</span></li></ul></div>
+</section>
+<section class="item" id="q-953-2024-一-15" data-no="15">
+  <div class="item-head"><span class="item-no">15</span></div>
+  <div class="item-body"><p>数字签名不满足的性质是（　）</p>
+<ul class="opts"><li><b>A</b><span>机密性</span></li><li><b>B</b><span>完整性</span></li><li><b>C</b><span>不可伪造性</span></li><li><b>D</b><span>公开可验证性</span></li></ul></div>
+</section>
+</section><section class="sec" id="sec-953-2024-二">
+<div class="sec-head"><span class="sec-no">二、</span><h2>填空题</h2><p class="sec-note">15 个空，每空 2 分，共 30 分</p></div>
+<section class="item" id="q-953-2024-二-1" data-no="1">
+  <div class="item-head"><span class="item-no">1</span></div>
+  <div class="item-body"><p>后缀表达式是一种不需要括号的表达式，例如 9+(22-10)*3，其后缀表达式可以写成 (92210-3*+) 的形式。用一个栈求下列后缀表达式的值。823^/23*+51*-，当扫描到第一个*时栈顶部 2 个元素是<span class="blank"><span class="bn">1</span></span>。</p></div>
+</section>
+<section class="item" id="q-953-2024-二-2" data-no="2">
+  <div class="item-head"><span class="item-no">2</span></div>
+  <div class="item-body"><p>在字符串的匹配算法中，使用 KMP 算法时，如果已知字串 p='abacaba'，则 p 的 next 值向量可表示为<span class="blank"><span class="bn">2</span></span>。</p></div>
+</section>
+<section class="item" id="q-953-2024-二-3" data-no="3">
+  <div class="item-head"><span class="item-no">3</span></div>
+  <div class="item-body"><p>对于一个无向图 G=(V, E)，$|V|$ 表示 G 中顶点的数量，$|E|$ 表示边的数量，如果 G 一定连通，则 $|E|$=<span class="blank"><span class="bn">3</span></span>。</p></div>
+</section>
+<section class="item" id="q-953-2024-二-4" data-no="4">
+  <div class="item-head"><span class="item-no">4</span></div>
+  <div class="item-body"><p>一个顺序表的第一个元素的存储地址是 0x11ff7c，每个元素的长度是 4，则第 5 个元素地址是<span class="blank"><span class="bn">4</span></span>。</p></div>
+</section>
+<section class="item" id="q-953-2024-二-5" data-no="5">
+  <div class="item-head"><span class="item-no">5</span></div>
+  <div class="item-body"><p>下图中 10 个活动的 AOE 网络中，其关键路径为<span class="blank"><span class="bn">5</span></span>。</p>
+<figure class="fig"><img src="figures/953-2024-p4-1.png" alt="题目配图" loading="lazy"></figure></div>
+</section>
+<section class="item" id="q-953-2024-二-6" data-no="6">
+  <div class="item-head"><span class="item-no">6</span></div>
+  <div class="item-body"><p>分组交换可划分为两个子类：数据报和<span class="blank"><span class="bn">6</span></span>。</p></div>
+</section>
+<section class="item" id="q-953-2024-二-7" data-no="7">
+  <div class="item-head"><span class="item-no">7</span></div>
+  <div class="item-body"><p>10M 以太网的最小帧的长度是<span class="blank"><span class="bn">7</span></span>字节。</p></div>
+</section>
+<section class="item" id="q-953-2024-二-8" data-no="8">
+  <div class="item-head"><span class="item-no">8</span></div>
+  <div class="item-body"><p>主机 A 向主机 B 连续发送了两个 TCP 报文段，其序号分别是 70 和 100，则第 1 个报文携带了<span class="blank"><span class="bn">8</span></span>字节的数据。</p></div>
+</section>
+<section class="item" id="q-953-2024-二-9" data-no="9">
+  <div class="item-head"><span class="item-no">9</span></div>
+  <div class="item-body"><p>带宽为 20KHz 的无噪声信道发送 240kpbs，需要<span class="blank"><span class="bn">9</span></span>个信号电平。</p></div>
+</section>
+<section class="item" id="q-953-2024-二-10" data-no="10">
+  <div class="item-head"><span class="item-no">10</span></div>
+  <div class="item-body"><p>数据字为 1101011011，CRC 的生成多项式为 $P(x)=x^4+x+1$，则码为<span class="blank"><span class="bn">10</span></span>。</p></div>
+</section>
+<section class="item" id="q-953-2024-二-11" data-no="11">
+  <div class="item-head"><span class="item-no">11</span></div>
+  <div class="item-body"><p>Shannon 提出的设计密码系统的两个基本方法是扩散和<span class="blank"><span class="bn">11</span></span>。</p></div>
+</section>
+<section class="item" id="q-953-2024-二-12" data-no="12">
+  <div class="item-head"><span class="item-no">12</span></div>
+  <div class="item-body"><p>分组密码工作模式中能够用于将分组密码转换为流密码的密文反馈模式是<span class="blank"><span class="bn">12</span></span>。（CFB）</p></div>
+</section>
+<section class="item" id="q-953-2024-二-13" data-no="13">
+  <div class="item-head"><span class="item-no">13</span></div>
+  <div class="item-body"><p>公钥密码算法最底层的理论基础是<span class="blank"><span class="bn">13</span></span>。</p></div>
+</section>
+<section class="item" id="q-953-2024-二-14" data-no="14">
+  <div class="item-head"><span class="item-no">14</span></div>
+  <div class="item-body"><p>已知 $y^2=x^3-2x-3\ (\mathrm{mod}\ 7)$ 是系数在 GF(7) 上的椭圆曲线，给定曲线上一点 P=(3, 2)，则 3p 的值为<span class="blank"><span class="bn">14</span></span>。</p></div>
+</section>
+<section class="item" id="q-953-2024-二-15" data-no="15">
+  <div class="item-head"><span class="item-no">15</span></div>
+  <div class="item-body"><p>密码分析中，将攻击者通过发送旧消息以达到欺骗接收者的攻击手段称位<span class="blank"><span class="bn">15</span></span>。</p></div>
+</section>
+</section><section class="sec" id="sec-953-2024-三">
+<div class="sec-head"><span class="sec-no">三、</span><h2>简答题</h2><p class="sec-note">总共 5 个题，第一题 10 分，后 4 题每题 5 分，共 30 分</p></div>
+<section class="item" id="q-953-2024-三-1" data-no="1">
+  <div class="item-head"><span class="item-no">1</span><span class="item-score">10分</span></div>
+  <div class="item-body"><p>给出先序 (ABDEGCFH) 和中序 (DBGEACHF)</p>
+<p>（1）画出二叉树，并写出后序序列。</p>
+<p>（2）画出其先序线索化后的二叉链表。</p></div>
+</section>
+<section class="item" id="q-953-2024-三-2" data-no="2">
+  <div class="item-head"><span class="item-no">2</span><span class="item-score">5分</span></div>
+  <div class="item-body"><p>使用循环链表结构来实现一元多项式的加法运算。</p></div>
+</section>
+<section class="item" id="q-953-2024-三-3" data-no="3">
+  <div class="item-head"><span class="item-no">3</span><span class="item-score">5分</span></div>
+  <div class="item-body"><p>请比较集线器、交换机、路由器在工作层次、广播域/冲突域，寻址转发方式等方面的区别</p></div>
+</section>
+<section class="item" id="q-953-2024-三-4" data-no="4">
+  <div class="item-head"><span class="item-no">4</span><span class="item-score">5分</span></div>
+  <div class="item-body"><p>简述 CSMA/CD 和 CSMA/CA 的异同。</p></div>
+</section>
+<section class="item" id="q-953-2024-三-5" data-no="5">
+  <div class="item-head"><span class="item-no">5</span><span class="item-score">5分</span></div>
+  <div class="item-body"><p>简述 RSA 加密算法，并简要说明公钥密码体制必须能够抵抗选择明文攻击的原因。</p></div>
+</section>
+</section><section class="sec" id="sec-953-2024-四">
+<div class="sec-head"><span class="sec-no">四、</span><h2>综合题</h2><p class="sec-note">总共 7 个题，共 60 分</p></div>
+<section class="item" id="q-953-2024-四-1" data-no="1">
+  <div class="item-head"><span class="item-no">1</span><span class="item-score">15分</span></div>
+  <div class="item-body"><p>某市有一个多叉路口，如下图所示，根据通行要求，要求 C、E 侧路为单向通行，其余路为双向通行。为了避免该多叉路口出现事故并尽可能减少停车时间，现需要在该路口设置交通信号灯。</p>
+<figure class="fig"><img src="figures/953-2024-p8-1.png" alt="题目配图" loading="lazy"></figure>
+<p>（1）请使用“图”这种数据结构对该路口的交通通行情况进行抽象，设计结构体，并对本题中的多叉路口情况进行描述。</p>
+<p>（2）利用“图”数据结构可以将 (1) 的问题转换成染色的问题并基于四色定理（即使用最多 4 种颜色完成染色），请基于该思路，对图中的多叉路口交通信号灯情况进行分析和设置。</p>
+<p>（3）请补全如下表中基于栈的染色算法流程。</p>
+<pre class="code"><code>/*利用一个二维数组 R[][] 保存图中两结点的连接关系，如果 i 和 j 相邻，
+则 R[i][j]=1，否则 R[i][j]=0；利用一维数组 S[] 保存图中区域使用的颜色，
+例如 S[i]=1 表示 i 节点用 1 号颜色染色*/
+
+Void Mapcolor(intR[][N], int n, int S[]){
+    int color, area, k;
+    S[0]=1;
+    area=1;
+    color=1;
+    while(area&lt;N){
+        while(color&lt;=4){
+            k=0;
+            while((k&lt;area &amp;&amp;(①!=color))
+                k++;
+            if(k&lt;area) ②;
+            else{
+                S[area]=color;
+                ③;
+                if(④)break;
+                color=1;
+            }
+        }
+        if(color&gt;4){
+            area -= 1
+            ⑤;
+        }
+    }
+} //MapColor</code></pre></div>
+</section>
+<section class="item" id="q-953-2024-四-2" data-no="2">
+  <div class="item-head"><span class="item-no">2</span><span class="item-score">10分</span></div>
+  <div class="item-body"><p>无线网络传输中，为了节省传输带宽并保证数据传输的安全，往往需要对数据进行编码哈夫曼是一种变长编码，通过使用较短的码字给出频率较高的信源符号编码，出现概率较小的信源用较长的码字来统码，以达到数据压缩的目的。假设无线信号发送的数据中需要包含某些特殊的同步头以完成信号对齐等功能。现假定同步头设定为“abbabbaccdddd”，用哈夫曼编码来实现编码：</p>
+<p>（1）请描述针对此同步头构造哈夫曼编码的过程，并对该消息进行编码。</p>
+<p>（2）通信中如果收到一串码字，请尝试对该信号进行对齐，并写出传输信息内容(码字)01101111010110100110100100001111111111100100010111110011</p>
+<p>（3）请使用 KMP 算法对 (2) 中同步头进行对齐(要求给出 next 值，并基于 next 值写出 KMP 匹配过程)。</p>
+<p>（4）使用如下结构体定义哈夫曼树，请补全算法，实现哈夫曼编码过程。</p></div>
+</section>
+<section class="item" id="q-953-2024-四-3" data-no="3">
+  <div class="item-head"><span class="item-no">3</span><span class="item-score">10分</span></div>
+  <div class="item-body"><p>在 64kb/s 的卫星信道传输长度为 1024 比特的数据帧，传播速度为 200m/us，首发双方距离 51200km，应答帧和数据帧帧头的开销忽略不计。</p>
+<p>（1）使用停止等待协议时的信道利用率。</p>
+<p>（2）计算使用发送窗口为 7 时，GO-BACK-N 协议的信道利用率。</p>
+<p>（3）为使信道利用率达到最大，使用 GO-BACK-N 协议时帧头中序号字段至少为多少比特?</p></div>
+</section>
+<section class="item" id="q-953-2024-四-4" data-no="4">
+  <div class="item-head"><span class="item-no">4</span><span class="item-score">7分</span></div>
+  <div class="item-body"><p>假定从 150.30.0.0 开始有大量连续 IP 地址可以使用，则组织 A、B、C 和 D 按顺序依次申请 2000、1000、2000 和 4000 个地址，请分别给出 A、B、C 和 D 的第一个 IP 地址、最后一个 IP 地址以及网络地址（IP 地址用点分十进制表示，网络地址用 w.x.y.z/s 的形式表示）</p></div>
+</section>
+<section class="item" id="q-953-2024-四-5" data-no="5">
+  <div class="item-head"><span class="item-no">5</span><span class="item-score">8分</span></div>
+  <div class="item-body"><p>主机 C 通过 TCP 协议向服务器 S 发送数据，下面列出了前 40 字节内容(十六进制)</p>
+<pre class="code"><code>4500 0228|1408 4000|4006 489e|c0a8 0067|d344 47d6
+52b0 0050|16dc aa14|8187 c304|5018 0102|662c 0000|</code></pre>
+<p>（1）用点分十进制写出 C 和 S 的 IP 地址，以十进制写出 TCP 链接两端的端口号</p>
+<p>（2）这个 IP 包中可以通过的最大路由器数目是多少？</p>
+<p>（3）不计 IP 和 TCP 包头，这个数据包运载了多少字节的应用数据?其对应的 SEQ 序号是多少?</p></div>
+</section>
+<section class="item" id="q-953-2024-四-6" data-no="6">
+  <div class="item-head"><span class="item-no">6</span><span class="item-score">5分</span></div>
+  <div class="item-body"><p>RSA 公钥加密算法中，选取两个素数，p=5，q=11，假设公钥为 e=7</p>
+<p>（1）计算对应的私钥 d</p>
+<p>（2）假设用户 A 和 B 使用相同的模数 n 且公钥分别是 $e_1$ 和 $e_2$，且 $(e_1,e_2)=1$、加密明文 m 得到的密文为 $C_1=m^{e_1} \bmod n$，$C_2=m^{e_2} \bmod n$，如何根据上述信息恢复明文 m?</p></div>
+</section>
+<section class="item" id="q-953-2024-四-7" data-no="7">
+  <div class="item-head"><span class="item-no">7</span><span class="item-score">5分</span></div>
+  <div class="item-body"><p>ElGamal 数字签名方案中，给定公钥为 (p, q, y)，私钥为 x，由于使用不当，选用了一个相同的随机数 k 用于生成签名且已知明文 m1 和 m2 对应的签名分别为 (r1, s1) 和 (r2, s2)。据此请回答攻击者如何计算出私钥。</p></div>
+</section>
+</section>
+    <div class="paper-foot">953 网络空间安全基础综合 试题 · 全卷完</div>
+  </article>
+</main>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$','$']], displayMath: [['$$','$$'],['\\[','\\]']], processEscapes: true, tags: 'none' },
+  svg: { fontCache: 'global', scale: 1.02 },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="lib/mathjax/tex-svg.js" id="MathJax-script" async></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
