@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>页面不存在 · 404</title>
+<meta name="robots" content="noindex">
+<style>
+  :root{--bg:#f5f6f8;--card:#fff;--ink:#1a2233;--ink2:#3b4759;--muted:#7b8697;
+        --line:#e3e6eb;--accent:#2c4a86;--accent-soft:#eaeff9;
+        --shadow:0 1px 2px rgba(24,36,64,.05),0 12px 32px -24px rgba(24,36,64,.5);}
+  @media (prefers-color-scheme: dark){
+    :root{--bg:#12161f;--card:#1a202b;--ink:#e8ecf3;--ink2:#b9c2d0;--muted:#8b96a8;
+          --line:#2a3242;--accent:#7ba0e8;--accent-soft:#1e2a40;
+          --shadow:0 1px 2px rgba(0,0,0,.3),0 16px 40px -28px rgba(0,0,0,.9);}
+  }
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;
+       background:var(--bg);color:var(--ink);padding:24px;
+       font:15px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+  .card{width:100%;max-width:520px;background:var(--card);border:1px solid var(--line);
+        border-radius:16px;padding:38px 32px;box-shadow:var(--shadow);text-align:center}
+  .code{font:700 56px/1 Georgia,serif;color:var(--accent);letter-spacing:.02em}
+  h1{font-size:20px;margin:16px 0 8px}
+  p{margin:0 0 24px;color:var(--muted);font-size:14px}
+  .links{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+  a.btn{display:inline-block;padding:9px 16px;border-radius:10px;text-decoration:none;
+        border:1px solid var(--line);color:var(--ink2);font-size:13.5px;transition:.15s}
+  a.btn:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+  a.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  a.btn.primary:hover{opacity:.9;color:#fff;background:var(--accent)}
+  form{margin-top:22px;display:flex;gap:8px}
+  input{flex:1;padding:9px 12px;border:1px solid var(--line);border-radius:10px;
+        background:transparent;color:var(--ink);font:inherit;font-size:13.5px}
+  input:focus{outline:none;border-color:var(--accent)}
+  button{padding:9px 16px;border-radius:10px;border:1px solid var(--accent);
+         background:var(--accent);color:#fff;font:inherit;font-size:13.5px;cursor:pointer}
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="code">404</div>
+    <h1>这个页面不存在</h1>
+    <p>链接可能过期了，或者地址打错了一个字符。</p>
+    <div class="links">
+      <a class="btn primary" href="/">回到首页</a>
+      <a class="btn" href="/papers/">历年真题</a>
+      <a class="btn" href="/notes/">学习笔记</a>
+      <a class="btn" href="/archives/">全部文章</a>
+    </div>
+    <form action="/search/" method="get">
+      <input type="search" name="q" placeholder="搜索文章、真题或笔记…" aria-label="搜索">
+      <button type="submit">搜索</button>
+    </form>
+  </div>
+</body>
+</html>
