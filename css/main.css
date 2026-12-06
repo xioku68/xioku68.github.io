@@ -18,6 +18,34 @@
   --btn-default-hover-color: #222;
   --btn-default-hover-border-color: #222;
 }
+@media (prefers-color-scheme: dark) {
+  :root {
+    --body-bg-color: #282828;
+    --content-bg-color: #333;
+    --card-bg-color: #555;
+    --text-color: #ccc;
+    --blockquote-color: #bbb;
+    --link-color: #ccc;
+    --link-hover-color: #eee;
+    --brand-color: #ddd;
+    --brand-hover-color: #ddd;
+    --table-row-odd-bg-color: #282828;
+    --table-row-hover-bg-color: #363636;
+    --menu-item-bg-color: #555;
+    --btn-default-bg: #222;
+    --btn-default-color: #ccc;
+    --btn-default-border-color: #555;
+    --btn-default-hover-bg: #666;
+    --btn-default-hover-color: #ccc;
+    --btn-default-hover-border-color: #666;
+  }
+  img {
+    opacity: 0.75;
+  }
+  img:hover {
+    opacity: 0.9;
+  }
+}
 html {
   line-height: 1.15; /* 1 */
   -webkit-text-size-adjust: 100%; /* 2 */
@@ -1168,7 +1196,7 @@ pre .javascript .function {
 }
 .links-of-author a::before,
 .links-of-author span.exturl::before {
-  background: #0aff7f;
+  background: #0f0f37;
   border-radius: 50%;
   content: ' ';
   display: inline-block;
@@ -2603,6 +2631,11 @@ aside.sidebar {
   color: var(--red) !important;
   border-color: var(--red) !important;
 }
+.sidebar-nav .active > a,
+.sidebar-nav a.active {
+  color: var(--red) !important;
+  border-color: var(--red) !important;
+}
 .sidebar-title {
   font-family: var(--serif) !important;
   color: var(--ink) !important;
@@ -2733,4 +2766,193 @@ aside.sidebar {
   .lib-hero {
     padding: 18px;
   }
+}
+/* ============================================================
+   第二批：二级页面（标签/分类/归档）+ 暗色模式 + 图片放大
+   ============================================================ */
+/* 统一的页面顶部留白（归档/分类/标签/关于） */
+.content-wrap .content {
+  padding-top: 0 !important;
+}
+/* ---------- 标签云 ---------- */
+.tag-cloud {
+  text-align: left;
+}
+.tag-cloud-title {
+  color: var(--muted) !important;
+  font-size: 12.5px !important;
+  letter-spacing: 0.04em;
+  margin-bottom: 16px !important;
+}
+.tag-cloud-tags {
+  line-height: 2.2 !important;
+}
+.tag-cloud-tags a {
+  display: inline-block;
+  margin: 3px 4px 3px 0;
+  padding: 4px 10px;
+  font-size: 13px !important;
+  color: var(--ink-2) !important;
+  border: 1px solid var(--rule-2) !important;
+  border-radius: 3px;
+  border-bottom: 1px solid var(--rule-2) !important;
+  transition: color 0.15s, background 0.15s, border-color 0.15s;
+}
+.tag-cloud-tags a:hover {
+  color: var(--red) !important;
+  background: rgba(161,59,43,0.07);
+}
+/* ---------- 分类 ---------- */
+.category-all {
+  margin-top: 10px;
+}
+.category-all-title {
+  color: var(--muted) !important;
+  font-size: 12.5px !important;
+  margin-bottom: 16px !important;
+}
+.category-list {
+  list-style: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.category-list-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--rule-2);
+  border-radius: 3px;
+  padding: 5px 12px;
+  transition: border-color 0.15s, background 0.15s;
+}
+.category-list-item:hover {
+  border-color: var(--red);
+  background: rgba(161,59,43,0.04);
+}
+.category-list-link {
+  color: var(--ink-2) !important;
+  border-bottom: none !important;
+  font-size: 13.5px !important;
+}
+.category-list-item:hover .category-list-link {
+  color: var(--red) !important;
+}
+.category-list-count {
+  color: var(--muted) !important;
+  font-size: 11.5px !important;
+}
+.category-list-count::before,
+.category-list-count::after {
+  display: none;
+}
+/* ---------- 归档 ---------- */
+.posts-collapse .collection-title {
+  margin: 0 0 14px !important;
+}
+.posts-collapse .collection-header {
+  font-family: var(--serif) !important;
+  color: var(--ink) !important;
+  font-size: 14px !important;
+  letter-spacing: 0.02em;
+}
+.posts-collapse .collection-year {
+  margin: 20px 0 10px !important;
+}
+.posts-collapse .collection-year .collection-header {
+  font-size: 20px !important;
+  color: var(--ink) !important;
+}
+.posts-collapse .post-title {
+  font-family: var(--serif) !important;
+  font-size: 15px !important;
+  font-weight: 400 !important;
+}
+.posts-collapse .post-title a {
+  color: var(--ink) !important;
+  border-bottom: none !important;
+}
+.posts-collapse .post-title a:hover {
+  color: var(--red) !important;
+}
+.posts-collapse .post-meta {
+  font-size: 12px !important;
+  color: var(--muted) !important;
+}
+/* ---------- 图片放大遮罩 ---------- */
+.medium-zoom-overlay {
+  background: var(--paper) !important;
+}
+.medium-zoom-image--opened {
+  border-radius: 4px;
+  box-shadow: 0 24px 70px rgba(30,24,16,0.28);
+}
+/* ---------- 暗色模式（跟随系统 / 手动切换） ---------- */
+html[data-theme="dark"] {
+  --paper: #17140f;
+  --paper-2: #1e1a14;
+  --rule: #352e25;
+  --rule-2: #2a241c;
+  --ink: #efe8db;
+  --ink-2: #cbc2b1;
+  --muted: #948a79;
+  --red: #d9715f;
+  --indigo: #93aee6;
+}
+html[data-theme="dark"] body::before {
+  background-image: linear-gradient(0deg, rgba(255,238,205,0.045) 1px, transparent 1px);
+}
+html[data-theme="dark"] aside.sidebar {
+  background: #1c1813 !important;
+  border-right-color: #352e25 !important;
+}
+html[data-theme="dark"] .post-body code {
+  background: #2b2419 !important;
+  color: #e6a891 !important;
+  border-color: #3a3227 !important;
+}
+html[data-theme="dark"] .highlight,
+html[data-theme="dark"] .codeblock,
+html[data-theme="dark"] pre {
+  background: #221d16 !important;
+  border-color: #352e25 !important;
+}
+html[data-theme="dark"] .lib-hero,
+html[data-theme="dark"] .posts-expand .post-block {
+  background: var(--paper-2) !important;
+}
+html[data-theme="dark"] ::selection {
+  background: rgba(217,113,95,0.28);
+  color: #fff;
+}
+html[data-theme="dark"] ::-webkit-scrollbar-thumb {
+  background: #3a3327;
+  border-color: var(--paper);
+}
+html[data-theme="dark"] .post-body blockquote {
+  background: rgba(217,113,95,0.08) !important;
+}
+/* 主题切换按钮 */
+.theme-switch a {
+  cursor: pointer;
+}
+.theme-switch a .fa {
+  transition: transform 0.3s;
+}
+html[data-theme="dark"] .theme-switch a .fa {
+  transform: rotate(180deg);
+}
+html[data-theme="dark"] .theme-switch a {
+  color: var(--red) !important;
+}
+/* 深浅色切换的过渡 */
+body,
+#header,
+.post-block,
+.lib-hero,
+aside.sidebar,
+.footer {
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
 }
