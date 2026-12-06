@@ -1196,7 +1196,7 @@ pre .javascript .function {
 }
 .links-of-author a::before,
 .links-of-author span.exturl::before {
-  background: #4a0d5b;
+  background: #7c184f;
   border-radius: 50%;
   content: ' ';
   display: inline-block;
@@ -3278,5 +3278,124 @@ a[data-cat="工具"] {
 @media (max-width: 767px) {
   .res-grid {
     grid-template-columns: 1fr;
+  }
+}
+/* ---------- 搜索弹层 ---------- */
+.search-pop-overlay {
+  background: rgba(24,19,13,0.55) !important;
+}
+.search-popup {
+  width: 660px !important;
+  max-width: calc(100vw - 28px) !important;
+  height: auto !important;
+  max-height: 74vh !important;
+  margin: 11vh auto 0 !important;
+  border-radius: 6px !important;
+  background: var(--paper-2) !important;
+  border: 1px solid var(--rule) !important;
+  box-shadow: 0 30px 80px rgba(30,24,16,0.3) !important;
+  display: flex !important;
+  flex-direction: column;
+  overflow: hidden;
+}
+.search-popup .search-header {
+  background: transparent !important;
+  border-bottom: 1px solid var(--rule) !important;
+  border-radius: 0 !important;
+  padding: 10px 12px !important;
+  align-items: center;
+}
+.search-popup .search-icon,
+.search-popup .popup-btn-close {
+  color: var(--muted) !important;
+  font-size: 15px !important;
+}
+.search-popup .popup-btn-close:hover {
+  color: var(--red) !important;
+}
+.search-popup .search-input {
+  font-size: 15px !important;
+  color: var(--ink) !important;
+  background: transparent !important;
+  height: 38px !important;
+  letter-spacing: 0.01em;
+}
+.search-popup .search-input::placeholder {
+  color: var(--muted) !important;
+}
+#search-result {
+  flex: 1;
+  overflow-y: auto;
+  max-height: calc(74vh - 62px);
+}
+.search-result-list {
+  list-style: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+.search-result-list > li {
+  padding: 11px 16px;
+  border-bottom: 1px solid var(--rule-2);
+  transition: background 0.15s;
+}
+.search-result-list > li:last-child {
+  border-bottom: 0;
+}
+.search-result-list > li:hover {
+  background: rgba(161,59,43,0.05);
+}
+.search-result-title {
+  display: block;
+  font-family: var(--serif);
+  font-size: 14.5px;
+  color: var(--ink) !important;
+  text-decoration: none !important;
+  border-bottom: 0 !important;
+  margin-bottom: 3px;
+  line-height: 1.5;
+}
+.search-result {
+  margin: 0 !important;
+  font-size: 12.5px !important;
+  color: var(--muted) !important;
+  line-height: 1.7 !important;
+}
+.search-keyword {
+  color: var(--red) !important;
+  background: transparent !important;
+  font-weight: 600;
+}
+#no-result {
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 220px;
+  color: var(--muted);
+}
+#no-result i {
+  font-size: 32px !important;
+  color: var(--rule) !important;
+}
+#no-result::after {
+  content: "输入关键词，搜索文章、真题与笔记";
+  font-size: 12.5px;
+  letter-spacing: 0.02em;
+}
+#no-result:has(.fa-frown)::after {
+  content: "没有找到相关内容，换个关键词试试";
+}
+@media (max-width: 767px) {
+  .search-popup {
+    width: 100% !important;
+    height: 100% !important;
+    max-height: none !important;
+    margin: 0 !important;
+    border-radius: 0 !important;
+    border: 0 !important;
+  }
+  #search-result {
+    max-height: none;
   }
 }
