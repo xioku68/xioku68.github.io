@@ -642,6 +642,26 @@ window.addEventListener('pjax:success', () => {
     pick();
   }
 
+  /* 统一的复制实现：clipboard 失败时回退 */
+  function copyText(text, done) {
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      done();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else {
+      fallback();
+    }
+  }
+
   /* 代码复制 */
   function initCopy() {
     each('.highlight', function (block) {
@@ -660,17 +680,7 @@ window.addEventListener('pjax:success', () => {
           btn.classList.add('done');
           setTimeout(function () { btn.textContent = '复制'; btn.classList.remove('done'); }, 1600);
         };
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(done, function () {});
-        } else {
-          var ta = document.createElement('textarea');
-          ta.value = text;
-          document.body.appendChild(ta);
-          ta.select();
-          try { document.execCommand('copy'); } catch (e) {}
-          document.body.removeChild(ta);
-          done();
-        }
+        copyText(text, done);
       });
       block.appendChild(btn);
     });
@@ -688,17 +698,7 @@ window.addEventListener('pjax:success', () => {
           btn.classList.add('done');
           setTimeout(function () { btn.textContent = '复制'; btn.classList.remove('done'); }, 1600);
         };
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(code).then(done, function () {});
-        } else {
-          var ta = document.createElement('textarea');
-          ta.value = code;
-          document.body.appendChild(ta);
-          ta.select();
-          try { document.execCommand('copy'); } catch (e) {}
-          document.body.removeChild(ta);
-          done();
-        }
+        copyText(code, done);
       });
     });
   }
