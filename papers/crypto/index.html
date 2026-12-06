@@ -1,0 +1,1436 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-paper="cream">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="网络安全基础综合·密码学知识点清单：基础、流密码、分组密码、公钥密码、哈希与认证、数字签名、安全协议、攻击面全景">
+<title>密码学知识点清单 · 893 考纲整理</title>
+<style>
+  /* ================= 纸色主题 ================= */
+  :root{
+    --serif: "Songti SC", "Source Han Serif SC", "Noto Serif SC", SimSun, Georgia, serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    --mono: "Cascadia Code", Consolas, "SF Mono", Menlo, monospace;
+
+    --desk:#e8e1d2; --desk-2:#ded5c2;
+    --paper:#fbf7ec; --sheet:#fffdf7;
+    --ink:#2b2721; --ink-2:#514a3e; --ink-3:#8b8272; --ink-4:#b3aa96;
+    --red:#a13b2b; --red-soft:rgba(161,59,43,.09);
+    --indigo:#2f4a6d; --indigo-soft:rgba(47,74,109,.09);
+    --rule:#d9d0bb; --rule-2:#e7e0cf;
+    --gold:#9a7526;
+    --sheet-shadow:0 1px 2px rgba(80,64,40,.06), 0 14px 44px rgba(80,64,40,.13);
+  }
+  html[data-paper="white"]{
+    --desk:#eceef0; --desk-2:#e2e5e8;
+    --paper:#f8f9fa; --sheet:#ffffff;
+    --ink:#1f2226; --ink-2:#454a51; --ink-3:#7d848c; --ink-4:#aeb4bb;
+    --red:#8f3a30; --indigo:#2b4a70;
+    --rule:#dcdfe3; --rule-2:#e8eaee;
+  }
+  html[data-paper="mist"]{
+    --desk:#dfe6e4; --desk-2:#d3dcda;
+    --paper:#eef2f1; --sheet:#f9fbfa;
+    --ink:#242b2a; --ink-2:#48524f; --ink-3:#7b8682; --ink-4:#a9b3ae;
+    --red:#9c4034; --indigo:#33565c;
+    --rule:#d2dbd8; --rule-2:#e0e7e4;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--desk);
+    background-image:radial-gradient(circle at 20% 0%, var(--paper) 0%, transparent 55%),
+                     repeating-linear-gradient(90deg, rgba(120,100,70,.025) 0 1px, transparent 1px 26px);
+    color:var(--ink);
+    font-family:var(--sans);
+    -webkit-font-smoothing:antialiased;
+    font-size:15.5px;
+  }
+
+  /* ================= 阅读进度 ================= */
+  .progress{position:fixed;top:0;left:0;right:0;height:3px;background:transparent;z-index:100;}
+  .progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--red),#c96a4d);transition:width .12s linear;}
+
+  /* ================= 侧栏目录 ================= */
+  .side{
+    position:fixed; top:0; left:0; bottom:0; width:244px; z-index:60;
+    display:flex; flex-direction:column;
+    background:var(--paper);
+    border-right:1px solid var(--rule);
+  }
+  .side-head{padding:26px 24px 16px; position:relative;}
+  .seal{
+    position:absolute; top:24px; right:22px; width:40px; height:40px;
+    border:1.5px solid var(--red); border-radius:5px; color:var(--red);
+    display:flex; align-items:center; justify-content:center;
+    font-family:var(--serif); font-size:19px; font-weight:700; letter-spacing:.05em;
+    opacity:.9; transform:rotate(-3deg);
+    box-shadow:inset 0 0 0 2px rgba(161,59,43,.12);
+  }
+  .side-title{font-family:var(--serif); font-size:21px; font-weight:700; letter-spacing:.04em; line-height:1.35;}
+  .side-title small{display:block; font-family:var(--sans); font-size:10.5px; font-weight:600; letter-spacing:.24em; color:var(--ink-3); margin-bottom:8px;}
+  .side-sub{margin-top:9px; font-size:11.5px; color:var(--ink-3); letter-spacing:.03em; line-height:1.7;}
+  .side-sub b{color:var(--red); font-weight:700;}
+
+  .side-tools{padding:0 20px 14px; display:flex; flex-direction:column; gap:10px;}
+  .search{
+    display:flex; align-items:center; gap:7px; height:34px; padding:0 10px;
+    border:1px solid var(--rule); border-radius:3px; background:var(--sheet);
+    transition:border-color .18s, box-shadow .18s;
+  }
+  .search:focus-within{border-color:var(--red); box-shadow:0 0 0 2px var(--red-soft);}
+  .search svg{flex:0 0 auto; opacity:.5;}
+  .search input{flex:1; border:0; outline:0; background:transparent; font-family:inherit;
+    font-size:12.5px; color:var(--ink);}
+  .search input::placeholder{color:var(--ink-4);}
+
+  .tool-row{display:flex; gap:6px;}
+  .tbtn{
+    flex:1; height:30px; border:1px solid var(--rule); background:transparent; border-radius:3px;
+    font-family:inherit; font-size:11.5px; color:var(--ink-2); cursor:pointer;
+    display:inline-flex; align-items:center; justify-content:center; gap:5px;
+    transition:.16s; white-space:nowrap;
+  }
+  .tbtn:hover{border-color:var(--ink-3); color:var(--ink);}
+  .tbtn.on{background:var(--ink); color:var(--paper); border-color:var(--ink);}
+  .tbtn.paper-btn{flex:0 0 34px; padding:0;}
+  .dot{width:13px;height:13px;border-radius:50%;border:1px solid rgba(0,0,0,.18);display:inline-block;}
+
+  .toc{flex:1; overflow-y:auto; padding:6px 12px 24px;
+    -webkit-mask-image:linear-gradient(180deg,#000 0,#000 88%,transparent 100%);
+    mask-image:linear-gradient(180deg,#000 0,#000 88%,transparent 100%);}
+  .toc::-webkit-scrollbar{width:6px;}
+  .toc::-webkit-scrollbar-thumb{background:var(--rule); border-radius:9px;}
+  .toc-ch{
+    display:block; padding:9px 12px 6px; margin-top:4px; text-decoration:none;
+    font-family:var(--serif); font-size:14px; font-weight:700; color:var(--ink);
+    border-top:1px solid var(--rule-2); transition:.15s; line-height:1.45;
+  }
+  .toc-ch:first-child{border-top:0;}
+  .toc-ch .n{color:var(--red); margin-right:6px; font-size:12px; letter-spacing:.06em;}
+  .toc-ch:hover{color:var(--red);}
+  .toc-sub{
+    display:block; padding:4px 12px 4px 24px; text-decoration:none;
+    font-size:12.5px; color:var(--ink-2); line-height:1.5; border-left:2px solid transparent;
+    transition:.15s;
+  }
+  .toc-sub:hover{color:var(--red); background:var(--red-soft);}
+  .toc-sub.on{color:var(--red); border-left-color:var(--red); background:var(--red-soft); font-weight:600;}
+  .side-foot{padding:10px 22px 16px; border-top:1px solid var(--rule-2); font-size:10.5px; color:var(--ink-4); line-height:1.7;}
+
+  /* ================= 主区 ================= */
+  .main{
+    margin-left:244px; padding:20px 22px 80px;
+    display:flex; flex-direction:column; align-items:center;
+  }
+  .sheet{
+    width:100%; max-width:1120px; min-width:0; background:var(--sheet);
+    border:1px solid var(--rule-2); border-radius:2px;
+    box-shadow:var(--sheet-shadow);
+    padding:34px 46px 44px; position:relative;
+  }
+  #doc, .chapter, .sec{min-width:0;}
+  .sheet::before{  /* 装订线 */
+    content:''; position:absolute; top:0; bottom:0; left:26px; width:1px;
+    background:repeating-linear-gradient(180deg, var(--rule-2) 0 6px, transparent 6px 12px);
+    opacity:.85;
+  }
+
+  /* ================= 标题 ================= */
+  .paper-head{margin-bottom:24px; padding-bottom:18px; border-bottom:1px solid var(--rule);}
+  .paper-head .kicker{font-size:11px; letter-spacing:.28em; color:var(--ink-3); font-weight:600;}
+  .paper-head h1{
+    font-family:var(--serif); font-size:32px; font-weight:700; letter-spacing:.06em;
+    margin:9px 0 7px; line-height:1.25;
+  }
+  .paper-head h1 em{font-style:normal; color:var(--red);}
+  .paper-head .lead{font-size:13px; color:var(--ink-2); line-height:1.9; max-width:none;}
+  .paper-head .meta{margin-top:10px; display:flex; gap:18px; flex-wrap:wrap; font-size:11.5px; color:var(--ink-3);}
+  .paper-head .meta b{color:var(--ink); font-weight:700;}
+
+  .chapter{margin-top:30px;}
+  .chapter:first-of-type{margin-top:0;}
+  h2{
+    font-family:var(--serif); font-size:22px; font-weight:700; letter-spacing:.03em;
+    padding-top:12px; border-top:2px solid var(--ink); line-height:1.4;
+    display:flex; align-items:baseline; gap:9px; scroll-margin-top:24px;
+  }
+  h2 .num{color:var(--red); font-size:16px; letter-spacing:.04em; font-weight:700; flex:0 0 auto;}
+  h2 .h2s{display:block; font-family:var(--sans); font-size:11.5px; color:var(--ink-3); font-weight:400; letter-spacing:.06em; margin-top:7px;}
+
+  .sec{scroll-margin-top:20px; padding-top:2px;}
+  h3{
+    font-family:var(--serif); font-size:17px; font-weight:700; letter-spacing:.02em;
+    margin:20px 0 7px; display:flex; align-items:baseline; gap:9px; line-height:1.5;
+    cursor:pointer; transition:color .15s;
+  }
+  h3:hover{color:var(--red);}
+  h3::before{content:''; flex:0 0 auto; width:7px; height:7px; background:var(--red); transform:translateY(-3px);}
+  h3 .h3n{font-family:var(--sans); font-size:12px; color:var(--red); font-weight:700; letter-spacing:.08em;}
+  h3::after{
+    content:'⌄'; margin-left:auto; font-size:13px; color:var(--ink-3); font-weight:400;
+    transition:transform .2s; transform-origin:center;
+  }
+  .sec.collapsed h3::after{transform:rotate(-90deg);}
+  .sec.collapsed > :not(h3){display:none;}
+
+  /* ================= 正文排版 ================= */
+  .sec p{font-size:15px; line-height:1.85; margin:7px 0; color:var(--ink); text-align:justify;}
+  .sec p, .sec li, .sec td, .sec th, .note, .paper-head .lead{overflow-wrap:break-word;}
+  .formula{overflow-wrap:anywhere;}
+  .sec code{word-break:break-word;}
+  .sec p strong, .sec li strong{font-weight:700; color:var(--ink);}
+  .sec code{
+    font-family:var(--mono); font-size:.88em; background:var(--paper);
+    border:1px solid var(--rule-2); border-radius:3px; padding:1px 5px;
+    color:var(--indigo); word-break:break-word;
+  }
+  sup,sub{font-size:.72em; line-height:0;}
+
+  .sec ul, .sec ol{margin:7px 0 9px; padding-left:2px; list-style:none;}  .sec li{position:relative; padding-left:20px; margin:4px 0; font-size:14.5px; line-height:1.8; color:var(--ink); text-align:left;}
+  .sec ul > li::before{
+    content:'·'; position:absolute; left:5px; top:-1px; color:var(--red);
+    font-weight:800; font-size:17px;
+  }
+  .sec ol{counter-reset:item;}
+  .sec ol > li{counter-increment:item;}
+  .sec ol > li::before{
+    content:counter(item); position:absolute; left:0; top:3px;
+    width:15px; text-align:right; font-size:11px; color:var(--red); font-weight:700; font-family:var(--sans);
+  }
+  .sec li ul{margin:4px 0;}
+  .sec li li{font-size:14.5px; padding-left:20px;}
+  .sec ul ul > li::before{content:'–'; left:4px; font-size:13px; color:var(--ink-3); top:0;}
+
+  /* 整行加粗的段落 = 小标题 */
+  .sec p:has(> strong:only-child){
+    font-family:var(--serif); font-size:15px; color:var(--indigo);
+    margin:20px 0 6px; letter-spacing:.03em;
+  }
+  .sec p:has(> strong:only-child) > strong{font-weight:700;}
+
+  /* 表格：三线表 */
+  .tbl-wrap{margin:12px 0 14px; overflow-x:auto; max-width:100%; -webkit-overflow-scrolling:touch;}
+  .formula{overflow-wrap:anywhere;}
+  table{width:100%; border-collapse:collapse; font-size:13.5px; line-height:1.7;}
+  thead th{
+    border-top:1.8px solid var(--ink); border-bottom:1px solid var(--ink);
+    padding:8px 10px; text-align:left; font-weight:700; color:var(--ink);
+    font-size:12.5px; letter-spacing:.02em; white-space:nowrap; background:transparent;
+  }
+  tbody td{border-bottom:1px solid var(--rule); padding:8px 10px; vertical-align:top; color:var(--ink-2);}
+  tbody td:first-child, thead th:first-child{min-width:4.5em;}
+  tbody td:first-child{color:var(--ink); font-weight:600;}
+  tbody tr:last-child td{border-bottom:1.8px solid var(--ink);}
+  tbody tr:hover td{background:rgba(161,59,43,.025);}
+
+  /* 公式 */
+  .formula{
+    margin:10px 0; padding:10px 16px; text-align:center;
+    font-family:var(--serif); font-size:16px; letter-spacing:.01em; color:var(--ink);
+    background:var(--paper); border-top:1px solid var(--rule); border-bottom:1px solid var(--rule);
+    line-height:2.05;
+  }
+  .formula .lbl{display:block; font-family:var(--sans); font-size:10.5px; color:var(--ink-3); letter-spacing:.16em; margin-bottom:5px;}
+  /* 数学排版：变量斜体、上下标对齐、运算符间距 */
+  .m{font-style:italic; font-family:var(--serif);}
+  sub,sup{font-size:.72em; line-height:0;}
+  sub{vertical-align:-.22em;}
+  sup{vertical-align:.48em;}
+  .formula sub, .formula sup{font-size:.7em;}
+  .op{padding:0 .12em;}                 /* ⊕ ≡ ≠ 等运算符左右留白 */
+  .frac{display:inline-flex; flex-direction:column; vertical-align:-.55em;
+        text-align:center; margin:0 .18em; line-height:1.15; font-size:.94em;}
+  .frac>.fn{border-bottom:1px solid currentColor; padding:0 .3em .1em;}
+  .frac>.fd{padding:.1em .3em 0;}
+  .bigop{display:inline-flex; flex-direction:column; align-items:center; justify-content:center;
+         vertical-align:middle; margin:0 .22em; line-height:1.05; font-size:.95em;}
+  .bigop>.sig{font-size:1.5em; line-height:1;}
+  .bigop>.up,.bigop>.lo{font-size:.62em; line-height:1.15; color:var(--ink-2);}
+  /* 矩阵 */
+  .mat{display:inline-grid; vertical-align:middle; margin:0 .3em; padding:.1em .35em;
+       border-left:1.4px solid currentColor; border-right:1.4px solid currentColor; border-radius:1px;}
+  .mat>.mr{display:grid; grid-auto-flow:column; gap:.6em; justify-items:center;}
+  .mat>.mr>span{font-family:var(--mono); font-size:.78em; line-height:1.35; letter-spacing:.02em;}
+
+  /* 提示框 */
+  .note{
+    margin:10px 0; padding:9px 14px; font-size:13.5px; line-height:1.8; color:var(--ink-2);
+    border-left:3px solid var(--red); background:linear-gradient(90deg,var(--red-soft),transparent 75%);
+  }
+  .note b{color:var(--red);}
+  .note.blue{border-left-color:var(--indigo); background:linear-gradient(90deg,var(--indigo-soft),transparent 75%);}
+  .note.blue b{color:var(--indigo);}
+
+  /* 标签 */
+  .tag{
+    display:inline-block; font-family:var(--sans); font-size:10.5px; font-weight:700;
+    letter-spacing:.08em; padding:1.5px 7px; border-radius:2px; margin-right:6px;
+    vertical-align:1px; white-space:nowrap;
+  }
+  .tag-must{background:var(--red); color:#fff;}
+  .tag-kao{background:var(--indigo); color:#fff;}
+  .tag-err{background:var(--gold); color:#fff;}
+  .tag-info{background:transparent; color:var(--ink-3); border:1px solid var(--rule);}
+
+  /* 背诵模式（挖空） */
+  body.recite .sec strong{
+    filter:blur(5px); background:rgba(161,59,43,.10); border-radius:2px;
+    cursor:pointer; transition:filter .18s ease, background .18s ease;
+  }
+  body.recite .sec strong:hover, body.recite .sec strong.shown{filter:none; background:transparent;}
+  body.recite .sec table strong{filter:blur(5px);}
+  body.recite .sec table strong:hover{filter:none;}
+  /* 小标题不参与挖空 */
+  body.recite .sec p:has(> strong:only-child) > strong{filter:none; background:transparent; cursor:default;}
+
+  /* 搜索结果标记 */
+  mark{background:#f6e2a0; color:inherit; padding:0 1px; border-radius:2px;}
+  .hidden{display:none !important;}
+  .search-count{
+    font-size:11px; color:var(--ink-3); padding:0 22px 10px; display:none;
+  }
+  .search-count.on{display:block;}
+  .search-count b{color:var(--red);}
+
+  /* 回到顶部 */
+  .totop{
+    position:fixed; right:26px; bottom:26px; width:40px; height:40px; z-index:50;
+    border:1px solid var(--rule); background:var(--sheet); color:var(--ink-2);
+    border-radius:50%; cursor:pointer; font-size:15px; display:flex; align-items:center; justify-content:center;
+    box-shadow:0 4px 14px rgba(80,64,40,.12); opacity:0; pointer-events:none; transition:.25s;
+  }
+  .totop.on{opacity:1; pointer-events:auto;}
+  .totop:hover{border-color:var(--red); color:var(--red);}
+
+  /* 手机端目录按钮 */
+  .mobile-bar{display:none;}
+
+  /* ================= 手写笔记插图 ================= */
+  .note-fig{
+    margin:14px 0 16px; padding:10px 10px 8px;
+    background:var(--paper); border:1px solid var(--rule-2); border-radius:2px;
+  }
+  .note-fig img{
+    display:block; width:100%; height:auto; cursor:zoom-in;
+    border:1px solid var(--rule-2); background:#fff;
+  }
+  .note-fig figcaption{
+    margin-top:7px; font-family:var(--sans); font-size:11.5px; color:var(--ink-3);
+    line-height:1.6; display:flex; align-items:baseline; gap:8px;
+  }
+  .note-fig .fign{font-family:var(--serif); font-size:12px; font-weight:700; color:var(--red); flex:0 0 auto;}
+  .note-fig .zoom{margin-left:auto; color:var(--ink-4); font-size:10.5px; flex:0 0 auto;}
+  .fig-modal{
+    position:fixed; inset:0; z-index:200; display:none; overflow:auto;
+    background:rgba(20,16,10,.88); padding:20px; cursor:zoom-out;
+    -webkit-overflow-scrolling:touch;
+  }
+  .fig-modal.on{display:block;}
+  .fig-modal img{
+    display:block; margin:0 auto; max-width:none; height:auto;
+    box-shadow:0 20px 60px rgba(0,0,0,.5); background:#fff;
+  }
+
+  /* ================= 响应式 ================= */
+  @media (max-width:1180px){
+    .side{width:222px;}
+    .main{margin-left:222px; padding:16px 16px 64px;}
+    .sheet{padding:28px 30px 36px;}
+    .paper-head h1{font-size:28px;}
+    h2{font-size:21px;}
+  }
+  @media (max-width:820px){
+    .side{
+      transform:translateX(-102%); transition:transform .3s cubic-bezier(.4,0,.2,1);
+      box-shadow:8px 0 40px rgba(0,0,0,.16); width:280px;
+    }
+    body.nav-open .side{transform:none;}
+    .main{margin-left:0; padding:16px 12px 60px;}
+    .sheet{padding:30px 22px 44px;}
+    .sheet::before{display:none;}
+    .paper-head h1{font-size:27px;}
+    .paper-head .lead{font-size:12.5px;}
+    h2{font-size:20px; gap:9px;}
+    h2 .num{font-size:14px;}
+    .sec p{font-size:14.5px; line-height:1.92;}
+    .sec li{font-size:14px;}
+    table{font-size:12.5px;}
+    thead th, tbody td{padding:6px 7px;}
+    .mobile-bar{
+      display:flex; align-self:stretch; position:sticky; top:0; z-index:55; align-items:center; gap:10px;
+      padding:10px 14px; background:var(--paper); border-bottom:1px solid var(--rule);
+      margin:-16px -12px 14px;
+    }
+    .mobile-bar .mb-title{font-family:var(--serif); font-size:14px; font-weight:700; letter-spacing:.04em;}
+    .mb-btn{
+      margin-left:auto; height:30px; padding:0 12px; border:1px solid var(--rule);
+      background:var(--sheet); border-radius:3px; font-family:inherit; font-size:12px;
+      color:var(--ink-2); cursor:pointer;
+    }
+    body.nav-open::after{
+      content:''; position:fixed; inset:0; background:rgba(30,24,16,.34); z-index:59;
+    }
+  }
+  /* 攻击矩阵配色 */
+  tbody td.c-ok{color:#2f6b4f; font-weight:700;}
+  tbody td.c-mid{color:#9a7526; font-weight:600;}
+  tbody td.c-no{color:#a03827; font-weight:700;}
+  #ch9 .tbl-wrap table{font-size:12.5px;}
+  #ch9 .tbl-wrap th, #ch9 .tbl-wrap td{padding:6px 7px;}
+
+  @media print{
+    body{background:#fff;}
+    .side,.progress,.totop,.mobile-bar{display:none !important;}
+    .main{margin:0;padding:0;}
+    .sheet{box-shadow:none; border:0; padding:0; max-width:none;}
+    h2{break-before:page; break-after:avoid;}
+    h3{break-after:avoid;}
+    table,.formula,.note{break-inside:avoid;}
+    .sec p{font-size:11pt;}
+    body.recite .sec strong{filter:none; background:none;}
+  }
+</style>
+</head>
+<body>
+<div class="progress"><i id="prog"></i></div>
+
+<aside class="side" id="side">
+  <div class="side-head">
+    <div class="seal">密</div>
+    <div class="side-title"><small>现代密码学</small>知识点清单</div>
+    <div class="side-sub">网络空间安全基础综合 · 密码学<br>按考纲六大模块编排 · 共 76 节</div>
+  </div>
+
+  <div class="side-tools">
+    <label class="search">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      <input id="q" type="search" placeholder="查考点 / 关键词…" autocomplete="off">
+    </label>
+    <div class="tool-row">
+      <button class="tbtn" id="recite" title="把加粗的关键词模糊掉，自己回想">◐ 背诵模式</button>
+      <button class="tbtn paper-btn" id="paper" title="切换纸色"><span class="dot" id="dot" style="background:#fbf7ec"></span></button>
+    </div>
+    <div class="tool-row">
+      <button class="tbtn" id="expandAll">折叠全部</button>
+      <button class="tbtn" id="printBtn">打印 / PDF</button>
+    </div>
+  </div>
+  <div class="search-count" id="scount"></div>
+  <nav class="toc" id="toc"><a class="toc-ch" href="#ch1"><span class="n">一、</span>密码学基础</a>
+<a class="toc-sub" href="#sec1-1" data-id="sec1-1">1.1 密码学与保密系统</a>
+<a class="toc-sub" href="#sec1-2" data-id="sec1-2">1.2 密码体制的分类</a>
+<a class="toc-sub" href="#sec1-3" data-id="sec1-3">1.3 安全性与一次一密</a>
+<a class="toc-sub" href="#sec1-4" data-id="sec1-4">1.4 密码分析与攻击类型</a>
+<a class="toc-sub" href="#sec1-5" data-id="sec1-5">1.5 古典密码</a>
+<a class="toc-sub" href="#sec1-6" data-id="sec1-6">1.6 发展脉络（简答题常作背景）</a>
+<a class="toc-ch" href="#ch2"><span class="n">二、</span>流密码</a>
+<a class="toc-sub" href="#sec2-1" data-id="sec2-1">2.1 流密码模型与两类同步方式</a>
+<a class="toc-sub" href="#sec2-2" data-id="sec2-2">2.2 线性反馈移位寄存器（LFSR）</a>
+<a class="toc-sub" href="#sec2-3" data-id="sec2-3">2.3 m 序列的性质（考点密集）</a>
+<a class="toc-sub" href="#sec2-4" data-id="sec2-4">2.4 m 序列的破译（2n bit 定生死）</a>
+<a class="toc-sub" href="#sec2-5" data-id="sec2-5">2.5 非线性序列生成器（四种必记）</a>
+<a class="toc-sub" href="#sec2-6" data-id="sec2-6">2.6 现代流密码（了解）</a>
+<a class="toc-ch" href="#ch3"><span class="n">三、</span>分组密码</a>
+<a class="toc-sub" href="#sec3-1" data-id="sec3-1">3.1 分组密码概述与设计准则</a>
+<a class="toc-sub" href="#sec3-2" data-id="sec3-2">3.2 Feistel 结构</a>
+<a class="toc-sub" href="#sec3-3" data-id="sec3-3">3.3 DES：总体参数与流程</a>
+<a class="toc-sub" href="#sec3-4" data-id="sec3-4">3.4 DES 的 f 函数与 S 盒</a>
+<a class="toc-sub" href="#sec3-5" data-id="sec3-5">3.5 DES 的密钥调度与解密</a>
+<a class="toc-sub" href="#sec3-6" data-id="sec3-6">3.6 DES 的安全性</a>
+<a class="toc-sub" href="#sec3-7" data-id="sec3-7">3.7 二重 DES 与中途相遇攻击</a>
+<a class="toc-sub" href="#sec3-8" data-id="sec3-8">3.8 三重 DES 与 IDEA</a>
+<a class="toc-sub" href="#sec3-9" data-id="sec3-9">3.9 AES：参数与状态</a>
+<a class="toc-sub" href="#sec3-10" data-id="sec3-10">3.10 AES 轮函数：四步</a>
+<a class="toc-sub" href="#sec3-11" data-id="sec3-11">3.11 AES 密钥编排</a>
+<a class="toc-sub" href="#sec3-12" data-id="sec3-12">3.12 AES 与 DES 的比较（必考简答）</a>
+<a class="toc-sub" href="#sec3-13" data-id="sec3-13">3.13 工作模式：为什么需要</a>
+<a class="toc-sub" href="#sec3-14" data-id="sec3-14">3.14 五种模式对比与填充</a>
+<a class="toc-sub" href="#sec3-15" data-id="sec3-15">3.15 差分密码分析与线性密码分析</a>
+<a class="toc-ch" href="#ch4"><span class="n">四、</span>公钥密码</a>
+<a class="toc-sub" href="#sec4-1" data-id="sec4-1">4.1 数学基础：群、环、域</a>
+<a class="toc-sub" href="#sec4-2" data-id="sec4-2">4.2 模运算与四大定理</a>
+<a class="toc-sub" href="#sec4-3" data-id="sec4-3">4.3 单向函数、陷门与公钥设计原理</a>
+<a class="toc-sub" href="#sec4-4" data-id="sec4-4">4.4 三大数学困难问题</a>
+<a class="toc-sub" href="#sec4-5" data-id="sec4-5">4.5 RSA 密码体制</a>
+<a class="toc-sub" href="#sec4-6" data-id="sec4-6">4.6 RSA 的解密加速与典型攻击</a>
+<a class="toc-sub" href="#sec4-7" data-id="sec4-7">4.7 Rabin 密码体制</a>
+<a class="toc-sub" href="#sec4-8" data-id="sec4-8">4.8 ElGamal 密码体制</a>
+<a class="toc-sub" href="#sec4-9" data-id="sec4-9">4.9 Diffie-Hellman 密钥交换与中间人攻击</a>
+<a class="toc-sub" href="#sec4-10" data-id="sec4-10">4.10 椭圆曲线：方程与点运算</a>
+<a class="toc-sub" href="#sec4-11" data-id="sec4-11">4.11 ECC 上的 DH 与 ElGamal</a>
+<a class="toc-sub" href="#sec4-12" data-id="sec4-12">4.12 ECC 与 RSA 的对比、SM2</a>
+<a class="toc-sub" href="#sec4-13" data-id="sec4-13">4.13 背包与 NTRU（了解）</a>
+<a class="toc-sub" href="#sec4-14" data-id="sec4-14">4.14 计算题套路（务必动手）</a>
+<a class="toc-ch" href="#ch5"><span class="n">五、</span>哈希函数与消息认证码</a>
+<a class="toc-sub" href="#sec5-1" data-id="sec5-1">5.1 定义与安全性质</a>
+<a class="toc-sub" href="#sec5-2" data-id="sec5-2">5.2 生日攻击</a>
+<a class="toc-sub" href="#sec5-3" data-id="sec5-3">5.3 迭代结构与长度扩展攻击</a>
+<a class="toc-sub" href="#sec5-4" data-id="sec5-4">5.4 MD5 与 SHA 系列</a>
+<a class="toc-sub" href="#sec5-5" data-id="sec5-5">5.5 消息认证码：CBC-MAC 与 HMAC</a>
+<a class="toc-sub" href="#sec5-6" data-id="sec5-6">5.6 MAC、哈希、加密、签名的分工</a>
+<a class="toc-ch" href="#ch6"><span class="n">六、</span>数字签名</a>
+<a class="toc-sub" href="#sec6-1" data-id="sec6-1">6.1 基本概念与应满足的条件</a>
+<a class="toc-sub" href="#sec6-2" data-id="sec6-2">6.2 RSA 签名</a>
+<a class="toc-sub" href="#sec6-3" data-id="sec6-3">6.3 ElGamal 签名</a>
+<a class="toc-sub" href="#sec6-4" data-id="sec6-4">6.4 Schnorr 签名</a>
+<a class="toc-sub" href="#sec6-5" data-id="sec6-5">6.5 DSA 签名</a>
+<a class="toc-sub" href="#sec6-6" data-id="sec6-6">6.6 四种签名体制对比</a>
+<a class="toc-sub" href="#sec6-7" data-id="sec6-7">6.7 其他签名（了解）</a>
+<a class="toc-ch" href="#ch7"><span class="n">七、</span>密钥管理与安全协议</a>
+<a class="toc-sub" href="#sec7-1" data-id="sec7-1">7.1 密钥管理总览</a>
+<a class="toc-sub" href="#sec7-2" data-id="sec7-2">7.2 对称密钥分配：KDC 与 Needham-Schroeder</a>
+<a class="toc-sub" href="#sec7-3" data-id="sec7-3">7.3 基于公钥的密钥分配与中间人</a>
+<a class="toc-sub" href="#sec7-4" data-id="sec7-4">7.4 公钥管理的四种方式</a>
+<a class="toc-sub" href="#sec7-5" data-id="sec7-5">7.5 随机数与伪随机</a>
+<a class="toc-sub" href="#sec7-6" data-id="sec7-6">7.6 秘密分割与门限方案</a>
+<a class="toc-sub" href="#sec7-7" data-id="sec7-7">7.7 Kerberos</a>
+<a class="toc-sub" href="#sec7-8" data-id="sec7-8">7.8 X.509 证书与 PKI</a>
+<a class="toc-sub" href="#sec7-9" data-id="sec7-9">7.9 SSL / TLS</a>
+<a class="toc-sub" href="#sec7-10" data-id="sec7-10">7.10 IPsec 与 IKE</a>
+<a class="toc-sub" href="#sec7-11" data-id="sec7-11">7.11 协议分层与用途对照</a>
+<a class="toc-ch" href="#ch8"><span class="n">八、</span>考前速查</a>
+<a class="toc-sub" href="#sec8-1" data-id="sec8-1">8.1 关键数字表（默写用）</a>
+<a class="toc-sub" href="#sec8-2" data-id="sec8-2">8.2 公式墙</a>
+<a class="toc-sub" href="#sec8-3" data-id="sec8-3">8.3 二十组易混对照</a>
+<a class="toc-sub" href="#sec8-4" data-id="sec8-4">8.4 简答题的得分点写法</a>
+<a class="toc-sub" href="#sec8-5" data-id="sec8-5">8.5 复习路线与考纲优先级</a><a class="toc-ch" href="#ch9"><span class="n">九、</span>攻击面全景</a><a class="toc-sub" href="#sec9-1" data-id="sec9-1">9.1 攻击者能力谱系</a><a class="toc-sub" href="#sec9-2" data-id="sec9-2">9.2 攻击类型 ↔ 算法</a><a class="toc-sub" href="#sec9-3" data-id="sec9-3">9.3 各算法的专属攻击</a><a class="toc-sub" href="#sec9-4" data-id="sec9-4">9.4 抗攻击能力矩阵</a><a class="toc-sub" href="#sec9-5" data-id="sec9-5">9.5 参数与实现清单</a><a class="toc-sub" href="#sec9-6" data-id="sec9-6">9.6 答题模板与易错</a></nav>
+  <div class="side-foot">整理自公开考纲与教材<br>共 76 个知识点小节（含「攻击面全景」6 节）<br><a href="/" style="color:var(--red);text-decoration:none;border-bottom:1px dotted">← 返回博客</a></div>
+</aside>
+
+<main class="main">
+  <div class="mobile-bar">
+    <span class="mb-title">密码学知识点清单</span>
+    <button class="mb-btn" id="navBtn">目录</button>
+  </div>
+
+  <div class="sheet">
+    <header class="paper-head">
+      <div class="kicker">STUDY NOTES · CRYPTOGRAPHY</div>
+      <h1>密码学<em>知识点清单</em></h1>
+      <p class="lead">按 893 考纲六大模块重排：基础 → 对称 → 公钥 → 哈希认证 → 数字签名 → 安全协议，附考前速查。标注 <span class="tag tag-must">必背</span><span class="tag tag-kao">考点</span><span class="tag tag-err">易错</span>，公式与参数单位已统一。</p>
+      <div class="meta"><span>整理自：<b>考纲</b> · <b>教材</b> · <b>笔记</b></span><span>共 <b>76</b> 节</span><span>更新 <b>2026.12</b></span></div>
+    </header>
+    <div id="doc"><div class="preface"><div class="note">体例说明：按 893 考纲六大模块重排，整合「考纲 + 教材 + 笔记」三处内容。每节按「概念 → 结构 → 参数 → 考点/易错」组织，公式统一用 ⊕、mod 与上下标表示。标<span class="tag tag-must">必背</span>的是简答题高频得分点，标<span class="tag tag-kao">考点</span>的是出题点，标<span class="tag tag-err">易错</span>的是常见的坑。侧栏可开「背诵模式」，把加粗的关键词糊掉自测。</div></div>
+<figure class="note-fig">
+<img src="assets/note-01.jpg" alt="手写思维导图：密码学整体框架" loading="lazy" decoding="async" width="1600" height="736">
+<figcaption><span class="fign">笔记</span><span>手写总览 —— 一张图把「密码体制 / 密钥分配 / 消息认证 / 数字签名」串起来，方括号里是每块的抓手问题。</span><span class="zoom">点击放大</span></figcaption>
+</figure>
+
+<div class="chapter" id="ch1">
+<h2><span class="num">一、</span><span>密码学基础<span class="h2s">概念·分类·古典密码·安全性</span></span></h2>
+<section class="sec" id="sec1-1">
+<h3><span class="h3n">1.1</span><span>密码学与保密系统</span></h3>
+<ul><li><span class="tag tag-must">必背</span><strong>保密学（Cryptology）</strong>含两支：<strong>密码编码学（Cryptography）</strong>研究把消息变成隐蔽形式；<strong>密码分析学（Cryptanalytics）</strong>研究破译。二者对立又互相促进。</li><li>基本术语：明文 <i class="m">m</i>、密文 <i class="m">c</i>、加密 <i class="m">m</i>→<i class="m">c</i>、解密 <i class="m">c</i>→<i class="m">m</i>、密钥 <i class="m">k</i>（控制加解密的数据）、截收者（Eavesdropper，搭线/电磁/声音窃听）、密码分析员。</li><li><span class="tag tag-must">必背</span><strong>密码体制的 5 个要素</strong>：明文空间 <i class="m">M</i>、密文空间 <i class="m">C</i>、密钥空间 <i class="m">K</i>、加密算法 <i class="m">E</i>、解密算法 <i class="m">D</i>。写作 (<i class="m">M</i>, <i class="m">C</i>, <i class="m">K</i>, <i class="m">E</i>, <i class="m">D</i>)。</li><li>加密变换 <i class="m">E</i><sub><i class="m">k</i>1</sub>: <i class="m">m</i>→<i class="m">c</i>=<i class="m">E</i><sub><i class="m">k</i>1</sub>(<i class="m">m</i>)；解密变换 <i class="m">D</i><sub><i class="m">k</i>2</sub>: <i class="m">c</i>→<i class="m">m</i>=<i class="m">D</i><sub><i class="m">k</i>2</sub>(<i class="m">c</i>)。单钥体制下 <i class="m">K</i>1=<i class="m">K</i>2=<i class="m">K</i>，密钥须经<strong>安全信道</strong>由发方传给收方。</li><li><span class="tag tag-must">必背</span><strong>保密系统应满足的 4 点要求</strong>：<ol><li>即使达不到理论不可破（教材写作 Pr(<i class="m">m</i>′=<i class="m">m</i>)=0，严格说应为"密文不泄漏任何信息"的完善保密），也应当是实际上不可破的——从密文或已知明密文对决定密钥或明文，在计算上不可行；</li><li>保密性<strong>不依赖算法保密，而依赖密钥</strong>——即 Kerckhoff 原则；</li><li>加解密算法适用于密钥空间中的所有元素；</li><li>系统便于实现和使用。</li></ol></li><li><span class="tag tag-must">必背</span><strong>Kerckhoff 原则</strong>：密码系统的安全性只取决于密钥的保密，算法可以公开。这是现代密码学的基本前提。</li><li><span class="tag tag-kao">考点</span><strong>认证系统</strong>：防止消息被窜改、删除、重放、伪造，使接收者或第三者能识别消息真伪。应满足 4 条：意定接收者可检验消息真实性；发送者不能抵赖；他人不能伪造；必要时可由第三者仲裁。</li><li>三个易混概念：<strong>保密性</strong>＝不知密钥者不能解读密文；<strong>认证性</strong>＝不知密钥者不能构造出被解成合法消息的密文；<strong>完整性</strong>＝能检测错误并使恢复的消息与原发一致。</li></ul>
+</section>
+<figure class="note-fig">
+<img src="assets/note-02.jpg" alt="第 1 页 · 密码体制的 5 要素与保密系统模型" loading="lazy" decoding="async" width="950" height="1371">
+<figcaption><span class="fign">笔记</span><span>第 1 页 · 密码体制的 5 要素与保密系统模型</span><span class="zoom">点击放大</span></figcaption>
+</figure>
+<section class="sec" id="sec1-2">
+<h3><span class="h3n">1.2</span><span>密码体制的分类</span></h3>
+<ul><li><span class="tag tag-must">必背</span>按密钥分两大类：<ul><li><strong>单钥体制（对称）</strong>：加密密钥 = 解密密钥，密钥保密。两个核心问题是<strong>密钥产生</strong>与<strong>密钥管理</strong>。</li><li><strong>双钥体制（非对称/公钥）</strong>：加密密钥 ≠ 解密密钥，公钥公开、私钥自留。1976 年由 Diffie 与 Hellman 提出。</li></ul></li><li>单钥体制内部再分：<ul><li><strong>分组密码</strong>：按 <i class="m">L</i>&gt;1 个符号分组加密，需要填充，一位错影响整组，适合软件与块数据。</li><li><strong>流密码</strong>：逐位（逐符号）加密，无数据扩展、时延小，适合实时与硬件实现。</li></ul></li><li><span class="tag tag-must">必背</span>双钥体制的三大能力（加解密能力分离带来的）：<ol><li>多用户加密的消息只有一个用户能解读 → 公共网上的保密通信；</li><li>只有一个用户能"加密"而多用户可解读 → 数字签名/认证；</li><li>通信前<strong>无需分配密钥</strong>。</li></ol></li><li>双钥保密：<i class="m">c</i> = <i class="m">E</i><sub>kB1</sub>(<i class="m">m</i>)，<i class="m">m</i> = <i class="m">D</i><sub>kB2</sub>(<i class="m">c</i>)；缺点是任何人可用 <i class="m">B</i> 的公钥发密文，故密文<strong>不具备认证性</strong>。</li><li>双钥认证：<i class="m">A</i> 用私钥做变换 <i class="m">c</i> = <i class="m">D</i><sub>kA2</sub>(<i class="m">m</i>)，<i class="m">B</i> 验证 <i class="m">m</i> = <i class="m">E</i><sub>kA1</sub>(<i class="m">c</i>)。</li><li><span class="tag tag-must">必背</span>同时保密 + 认证（<strong>先签名后加密</strong>）：<i class="m">c</i> = <i class="m">E</i><sub>kB1</sub>(<i class="m">D</i><sub>kA2</sub>(<i class="m">m</i>))，<i class="m">B</i> 计算 <i class="m">m</i> = <i class="m">E</i><sub>kA1</sub>(<i class="m">D</i><sub>kB2</sub>(<i class="m">c</i>))。</li><li><span class="tag tag-kao">考点</span>双钥体制的代价：运算慢（约为对称的千分之一）、密钥长、有数据膨胀，因此实际系统用<strong>混合加密</strong>——公钥传会话密钥，对称密钥加密数据。</li></ul>
+</section>
+<section class="sec" id="sec1-3">
+<h3><span class="h3n">1.3</span><span>安全性与一次一密</span></h3>
+<ul><li><span class="tag tag-must">必背</span><strong>无条件安全（完善保密）</strong>：无论攻击者有多少计算资源与时间都无法破译，即密文不提供明文的任何信息。</li><li><span class="tag tag-must">必背</span><strong>计算安全</strong>分三级：<ol><li>任何攻击虽优于盲猜，但超出攻击者的计算能力（最高级）；</li><li>攻击未超出计算能力，但破译代价远大于所得利益；</li><li>攻击未超出计算能力，但破译时间远大于消息有效期。</li></ol></li><li><span class="tag tag-must">必背</span><strong>一次一密（One-Time Pad，1917 Vernam）</strong>：密钥是真随机的二元序列，长度不短于明文，<strong>每位只用一次</strong>。加密 <i class="m">c</i> = <i class="m">m</i>⊕<i class="m">k</i>，解密 <i class="m">m</i> = <i class="m">c</i>⊕<i class="m">k</i>。</li><li><span class="tag tag-kao">考点</span>为什么无条件安全：密钥等概且只用一次，对任意 <i class="m">m</i>、<i class="m">c</i> 有 <i class="m">P</i>(<i class="m">C</i>=<i class="m">c</i>|<i class="m">M</i>=<i class="m">m</i>)=1/2<sup><i class="m">n</i></sup>，于是 <i class="m">P</i>(<i class="m">M</i>=<i class="m">m</i>|<i class="m">C</i>=<i class="m">c</i>)=<i class="m">P</i>(<i class="m">M</i>=<i class="m">m</i>)，密文不改变明文的后验概率。Shannon 证明：完善保密的必要条件是 <strong><i class="m">H</i>(<i class="m">K</i>) ≥ <i class="m">H</i>(<i class="m">M</i>)</strong>（密钥熵不小于明文熵）。</li><li><span class="tag tag-err">易错</span>一次一密的缺点（常考简答）：①密钥必须真随机；②密钥量 ≥ 明文量，生成、存储、分配困难；③密钥绝不能重用——重用则 <i class="m">c</i>1⊕<i class="m">c</i>2 = <i class="m">m</i>1⊕<i class="m">m</i>2，可用"两次一密"分析；④无认证，密文可被篡改；⑤需严格同步。</li><li><span class="tag tag-kao">考点</span>流密码的出发点：用短种子密钥经<strong>密钥流生成器</strong>扩展出长密钥流，以仿效一次一密——这正是"用计算安全逼近无条件安全"的基本思路。</li></ul>
+</section>
+<section class="sec" id="sec1-4">
+<h3><span class="h3n">1.4</span><span>密码分析与攻击类型</span></h3>
+<ul><li><span class="tag tag-must">必背</span>四类攻击（能力由弱到强）：<ol><li><strong>唯密文攻击</strong>：只有算法 + 部分密文；</li><li><strong>已知明文攻击</strong>：另有一些明密文对；</li><li><strong>选择明文攻击</strong>：有加密黑盒，可加密任意明文；</li><li><strong>选择密文攻击</strong>：有解密黑盒，可解密任意密文。</li></ol></li><li>破译方法两类：<strong>穷举法</strong>（暴力搜索密钥空间，原理上必成功，实用密码须让它不可行）与<strong>分析法</strong>（确定性分析：用数学式求解密钥；统计分析：利用明文统计规律）。</li><li><span class="tag tag-kao">考点</span>统计分析的根据是明文的<strong>多余度（redundancy）</strong>——这正是 Shannon 1949 年用信息论度量安全性的出发点。</li><li>破译的基本思路：密钥空间 2<sup><i class="m">k</i></sup> 对应穷举；结构缺陷（线性、周期性、统计偏差）对应分析。</li></ul>
+</section>
+<section class="sec" id="sec1-5">
+<h3><span class="h3n">1.5</span><span>古典密码</span></h3>
+<p><strong>代换密码的分类</strong></p>
+<ul><li>按分组长度 <i class="m">L</i>：<i class="m">L</i>=1 称<strong>单字母（单码）代换</strong>，即流密码；<i class="m">L</i>&gt;1 称<strong>多字母（多码）代换</strong>，即分组密码。</li><li>按代换表个数：<strong>单表代换</strong>（一张固定表）与<strong>多表代换</strong>（多张表轮流用）。</li><li><i class="m">L</i>&lt;<i class="m">L</i>′ 有数据扩展（一对多，称同音代换）；<i class="m">L</i>&gt;<i class="m">L</i>′ 压缩且不可逆（不能用于保密通信，可用于认证）。</li></ul>
+<p><strong>几种必背古典密码</strong></p>
+<div class="tbl-wrap"><table><thead><tr><th>密码</th><th>加密规则</th><th>密钥空间（<i class="m">q</i>=26）</th><th>破法</th></tr></thead><tbody><tr><td>棋盘（Polybius）</td><td>5×5 方阵，字母→行列坐标两位</td><td>约 25!</td><td>频率分析</td></tr><tr><td>移位（凯撒 <i class="m">q</i>=26,<i class="m">k</i>=3）</td><td><i class="m">E</i><sub><i class="m">k</i></sub>(<i class="m">i</i>)=<i class="m">i</i>+<i class="m">k</i> mod <i class="m">q</i></td><td>26（<i class="m">k</i>=0 为恒等）</td><td>频率分析</td></tr><tr><td>乘数（采样）</td><td><i class="m">E</i><sub><i class="m">k</i></sub>(<i class="m">i</i>)=<i class="m">i</i>·<i class="m">k</i> mod <i class="m">q</i>，(<i class="m">k</i>,<i class="m">q</i>)=1</td><td>φ(26)−1=11</td><td>频率分析</td></tr><tr><td>仿射</td><td><i class="m">E</i><sub><i class="m">k</i></sub>(<i class="m">i</i>)=<i class="m">k</i><sub>1</sub><i class="m">i</i>+<i class="m">k</i><sub>0</sub> mod <i class="m">q</i>，(<i class="m">k</i><sub>1</sub>,<i class="m">q</i>)=1</td><td>26×12−1=311</td><td>频率分析</td></tr><tr><td>密钥短语</td><td>用短语去重构造替代表</td><td>≤26!≈4×10<sup>26</sup></td><td>频率分析</td></tr><tr><td>维吉尼亚</td><td><i class="m">c</i><sub><i class="m">i</i></sub> = <i class="m">m</i><sub><i class="m">i</i></sub> + <i class="m">k</i><sub><i class="m">i</i></sub> mod 26，密钥周期 <i class="m">d</i></td><td>26<sup><i class="m">d</i></sup></td><td>Kasiski + 重合指数</td></tr><tr><td>希尔（Hill）</td><td><i class="m">c</i> = mK + <i class="m">b</i>，<i class="m">K</i> 为 <i class="m">L</i>×<i class="m">L</i> 满秩阵</td><td>满秩矩阵数</td><td>已知明文解线性方程</td></tr><tr><td>置换（换位）</td><td>只重排位置不改字母</td><td><i class="m">L</i>!</td><td>字母频率不变，可猜</td></tr></tbody></table></div>
+<ul><li><span class="tag tag-kao">考点</span><strong>凯撒密码</strong>：<i class="m">q</i>=26、<i class="m">k</i>=3，<i class="m">a</i>→<i class="m">D</i>。例 "caesar cipher" → "FDVHDU FLSKHU"；解密用 <i class="m">k</i>=23 的加密表（<i class="m">D</i><sub>3</sub>=<i class="m">E</i><sub>23</sub>）。</li><li><span class="tag tag-kao">考点</span><strong>乘数密码</strong>：仅当 gcd(<i class="m">k</i>,<i class="m">q</i>)=1 时才是一一映射；<i class="m">q</i> 为素数时有 <i class="m">q</i>−2 个密钥，否则 φ(<i class="m">q</i>)−1 个。</li><li><span class="tag tag-kao">考点</span><strong>仿射密码</strong>：<i class="m">k</i><sub>0</sub>=0 退化为乘数密码，<i class="m">k</i><sub>1</sub>=1 退化为移位密码；是移位密码的推广（多了乘法）。</li><li><span class="tag tag-kao">考点</span><strong>维吉尼亚密码</strong>（16 世纪提出：Bellaso 1553、Vigenère 1586；1854 年 Babbage、1863 年 Kasiski 给出破译）：密钥字 <i class="m">k</i>=(<i class="m">k</i><sub>1</sub>…<i class="m">k</i><sub><i class="m">d</i></sub>) 周期为 <i class="m">d</i>，等价于用 <i class="m">d</i> 张凯撒表轮流加密。<strong>破译四步</strong>：①Kasiski 测试找重复串间距的公约数定 <i class="m">d</i>（或用 Friedman 重合指数，英文 IC≈0.065，随机≈0.038）；②按 <i class="m">d</i> 分组，每组退化为单表（凯撒）密文；③各组分别做频率分析求位移量；④合成密钥解密。</li><li><span class="tag tag-kao">考点</span><strong>弗纳姆密码（Vernam, 1917, AT&amp;<i class="m">T</i>）</strong>：<i class="m">q</i>=2 的滚动密钥密码，字母编成 5 bit 博多电码，<i class="m">c</i><sub><i class="m">i</i></sub> = <i class="m">m</i><sub><i class="m">i</i></sub>⊕<i class="m">k</i><sub><i class="m">i</i></sub>。密钥与明文等长且不重复时，就是一次一密。</li><li><span class="tag tag-kao">考点</span><strong>希尔密码（Hill, 1929）</strong>：<i class="m">c</i> ≡ mK + <i class="m">b</i> (mod 26)，解密 <i class="m">m</i> ≡ (<i class="m">c</i>−<i class="m">b</i>)<i class="m">K</i><sup>−1</sup>。它是线性变换，<strong>抗频率分析但不抗已知明文攻击</strong>（无常数项 <i class="m">c</i>=mK 时 <i class="m">L</i> 组明密文即可解出 <i class="m">K</i>=<i class="m">M</i><sup>−1</sup><i class="m">C</i>；含常数项 <i class="m">c</i>=mK+<i class="m">b</i> 时需 <i class="m">L</i>+1 组）。</li><li><span class="tag tag-kao">考点</span><strong>置换密码</strong>：只改变字母位置（矩阵转置/列置换），字母频率不变，密钥空间 <i class="m">L</i>!。</li><li><strong>转轮密码（Enigma）</strong>：接线板 + 多个转子实现长周期多表代换，密钥空间约 10<sup>20</sup>（含接线板；仅算转子约 10<sup>5</sup>）；被图灵用 Bombe + 已知明文 + "字母不会加密成自己"的结构缺陷所破。<strong>教训：密钥空间大 ≠ 安全，结构缺陷才是命门。</strong></li><li><span class="tag tag-must">必背</span>古典密码的总体评价：手工/机械可实现的单表代换密钥空间再大（26!）也挡不住频率分析；多表代换打散了频率，但只要密钥周期有限，周期性又会暴露——这两条正是现代分组密码"扩散 + 混淆 + 迭代"要解决的问题。</li></ul>
+</section>
+<figure class="note-fig">
+<img src="assets/note-03.jpg" alt="第 2 页 · 古典密码：单表/多表代换、凯撒与仿射的公式" loading="lazy" decoding="async" width="950" height="1395">
+<figcaption><span class="fign">笔记</span><span>第 2 页 · 古典密码：单表/多表代换、凯撒与仿射的公式</span><span class="zoom">点击放大</span></figcaption>
+</figure>
+<section class="sec" id="sec1-6">
+<h3><span class="h3n">1.6</span><span>发展脉络（简答题常作背景）</span></h3>
+<div class="tbl-wrap"><table><thead><tr><th>时期</th><th>代表</th><th>被什么打破</th><th>教训</th></tr></thead><tbody><tr><td>公元前</td><td>斯巴达天书、Polybius 方阵、凯撒移位</td><td>频率分析</td><td>同一明文字母总对应同一密文字母 → 必被统计破</td></tr><tr><td>16 世纪</td><td>维吉尼亚等多表代换</td><td>Kasiski + 重合指数</td><td>密钥周期有限 → 周期会暴露</td></tr><tr><td>1918</td><td>Enigma 转轮</td><td>Bombe + 已知明文 + 结构缺陷</td><td>密钥空间大不等于安全</td></tr><tr><td>1949</td><td>Shannon《保密系统的通信理论》</td><td>—</td><td>安全性可用信息论度量（无条件安全）</td></tr><tr><td>1976/1977</td><td>Diffie-Hellman / DES / RSA</td><td>算力与数学分析</td><td>算法公开、密钥保密；公钥解决密钥分发</td></tr><tr><td>1990<i class="m">s</i>–2001</td><td>MD5、SHA-1、AES</td><td>王小云碰撞攻击（2004）</td><td>抗碰撞性会随算力退化，需换 SHA-2/3</td></tr><tr><td>2024</td><td>NIST 后量子标准（Kyber/Dilithium）</td><td>量子威胁（Shor/Grover）</td><td>公钥算法要提前迁移</td></tr></tbody></table></div>
+<ul><li><span class="tag tag-kao">考点</span>这条脉络要能一句话串起来：<strong>单表 → 多表 → 机械 → 现代对称（扩散混淆）→ 公钥（解决密钥分发）→ 哈希/签名（解决认证）→ 后量子</strong>。</li><li><span class="tag tag-err">易错</span>DES 1977 年成为标准、RSA 1977 年发表、DH 1976 年提出——三者常被混在一句话里，注意年份对应。</li></ul>
+</section>
+</div>
+<div class="chapter" id="ch2">
+<h2><span class="num">二、</span><span>流密码<span class="h2s">LFSR·<i class="m">m</i> 序列·非线性组合</span></span></h2>
+<section class="sec" id="sec2-1">
+<h3><span class="h3n">2.1</span><span>流密码模型与两类同步方式</span></h3>
+<ul><li><span class="tag tag-must">必背</span><strong>二元加法流密码</strong>：明文 <i class="m">x</i>=<i class="m">x</i><sub>0</sub><i class="m">x</i><sub>1</sub>…，密钥流 <i class="m">z</i>=<i class="m">z</i><sub>0</sub><i class="m">z</i><sub>1</sub>…，密文 <i class="m">y</i>=<i class="m">y</i><sub>0</sub><i class="m">y</i><sub>1</sub>…，都在 GF(2) 上。加密 <i class="m">y</i><sub><i class="m">i</i></sub> = <i class="m">x</i><sub><i class="m">i</i></sub>⊕<i class="m">z</i><sub><i class="m">i</i></sub>，解密 <i class="m">x</i><sub><i class="m">i</i></sub> = <i class="m">y</i><sub><i class="m">i</i></sub>⊕<i class="m">z</i><sub><i class="m">i</i></sub>。</li><li><span class="tag tag-must">必背</span>模型 = <strong>密钥流生成器 + 加解密器</strong>。生成器以短种子密钥 <i class="m">k</i> 与初始状态驱动，输出密钥流；加解密只是逐位异或。</li><li>生成器一般由两部分构成：<strong>驱动部分</strong>（如 LFSR，保证长周期与好的统计特性）+ <strong>非线性组合/过滤部分</strong>（保证线性复杂度与不可预测性）。</li><li><span class="tag tag-must">必背</span>两类流密码的区别（高频简答）：</li></ul>
+<div class="tbl-wrap"><table><thead><tr><th></th><th>同步流密码</th><th>自同步流密码</th></tr></thead><tbody><tr><td>密钥流取决于</td><td>只取决于种子密钥与状态，<strong>与明文/密文无关</strong></td><td>取决于<strong>前若干位密文</strong>（反馈）</td></tr><tr><td>错误传播</td><td>无（1 bit 错只错 1 bit）</td><td>有（影响后续有限位，<i class="m">n</i> 级约 <i class="m">n</i> bit）</td></tr><tr><td>失步</td><td>极敏感，丢 1 bit 之后全乱码，需重新同步</td><td>能<strong>自恢复同步</strong></td></tr><tr><td>预处理</td><td>可预先生成密钥流</td><td>不能</td></tr></tbody></table></div>
+<ul><li>流密码优点：速度快、硬件门数少功耗低、无数据扩展、时延小，适合实时流式与资源受限环境。</li><li><span class="tag tag-err">易错</span>流密码的软肋：密钥流一旦重复使用即等价于"两次一密"（<i class="m">c</i><sub>1</sub>⊕<i class="m">c</i><sub>2</sub>=<i class="m">m</i><sub>1</sub>⊕<i class="m">m</i><sub>2</sub>）；线性复杂度低就易被破；不提供完整性与认证。</li></ul>
+</section>
+<section class="sec" id="sec2-2">
+<h3><span class="h3n">2.2</span><span>线性反馈移位寄存器（LFSR）</span></h3>
+<ul><li><i class="m">n</i> 级反馈移位寄存器 = <i class="m">n</i> 个二元存储器 + 一个反馈函数 <i class="m">f</i>(<i class="m">a</i><sub>1</sub>,…,<i class="m">a</i><sub><i class="m">n</i></sub>)；状态数最多 2<sup><i class="m">n</i></sup> 个。</li><li><span class="tag tag-must">必背</span><i class="m">n</i> 级<strong>线性</strong>反馈移位寄存器的反馈函数：<i class="m">f</i> = <i class="m">c</i><sub>1</sub><i class="m">a</i><sub><i class="m">n</i></sub> ⊕ <i class="m">c</i><sub>2</sub><i class="m">a</i><sub><i class="m">n</i>−1</sub> ⊕ … ⊕ <i class="m">c</i><sub><i class="m">n</i></sub> <i class="m">a</i><sub>1</sub>，输出序列满足递推</li></ul>
+<div class="formula"><i class="m">a</i><sub><i class="m">k</i>+<i class="m">n</i></sub> = <i class="m">c</i><sub>1</sub><i class="m">a</i><sub><i class="m">k</i>+<i class="m">n</i>−1</sub> ⊕ <i class="m">c</i><sub>2</sub><i class="m">a</i><sub><i class="m">k</i>+<i class="m">n</i>−2</sub> ⊕ … ⊕ <i class="m">c</i><sub><i class="m">n</i></sub> <i class="m">a</i><sub><i class="m">k</i></sub></div>
+<ul><li><span class="tag tag-must">必背</span><strong>状态周期 ≤ 2<sup><i class="m">n</i></sup>−1</strong>：全 0 状态一旦出现就永远为 0，必须排除，故最长周期为 2<sup><i class="m">n</i></sup>−1。</li><li><span class="tag tag-must">必背</span><strong>特征多项式</strong>：<i class="m">p</i>(<i class="m">x</i>) = 1 + <i class="m">c</i><sub>1</sub><i class="m">x</i> + <i class="m">c</i><sub>2</sub><i class="m">x</i><sup>2</sup> + … + <i class="m">c</i><sub><i class="m">n</i></sub> <i class="m">x</i><sup><i class="m">n</i></sup>（<i class="m">c</i><sub><i class="m">n</i></sub>=1），完全决定输出序列的性质。</li><li><span class="tag tag-must">必背</span><strong><i class="m">m</i> 序列</strong>：由 <i class="m">n</i> 级 LFSR 产生、周期达到最大值 2<sup><i class="m">n</i></sup>−1 的序列。</li><li><span class="tag tag-must">必背</span><strong><i class="m">m</i> 序列产生的充要条件</strong>：特征多项式 <i class="m">p</i>(<i class="m">x</i>) 是本原多项式（不可约，且其根是 GF(2<sup><i class="m">n</i></sup>) 的本原元）。</li><li><span class="tag tag-must">必背</span><strong>线性复杂度</strong>：生成该序列所需最短 LFSR 的级数；该最短 LFSR 的特征多项式称<strong>极小特征多项式</strong>。<i class="m">n</i> 级 <i class="m">m</i> 序列的线性复杂度 = <i class="m">n</i>。</li><li><span class="tag tag-kao">考点</span>伪随机性要求：截获一段推不出后面。周期序列不可能是真随机，只要求"短于周期的一段不泄露更多信息"，故称<strong>伪随机序列</strong>。</li><li><span class="tag tag-err">易错</span><i class="m">m</i> 序列只解决了"周期 + 统计特性"，它的<strong>线性复杂度只有 <i class="m">n</i></strong>——这正是它不能直接当密钥流的原因。</li></ul>
+</section>
+<figure class="note-fig">
+<img src="assets/note-04.jpg" alt="第 4 页 · n 级线性反馈移位寄存器的结构与输出序列" loading="lazy" decoding="async" width="950" height="1449">
+<figcaption><span class="fign">笔记</span><span>第 4 页 · <i class="m">n</i> 级线性反馈移位寄存器的结构与输出序列</span><span class="zoom">点击放大</span></figcaption>
+</figure>
+<section class="sec" id="sec2-3">
+<h3><span class="h3n">2.3</span><span><i class="m">m</i> 序列的性质（考点密集）</span></h3>
+<ul><li><span class="tag tag-must">必背</span><strong>Golomb 三条随机性公设</strong>：①一周期内 0 与 1 的个数相差至多 1；②长为 <i class="m">i</i> 的游程占游程总数的 1/2<sup><i class="m">i</i></sup>，且等长的 0、1 游程个数相等；③异相自相关函数为常数。</li><li><span class="tag tag-must">必背</span><i class="m">n</i> 长 <i class="m">m</i> 序列的具体性质：<ol><li>一周期内 <strong>1 出现 2<sup><i class="m">n</i>−1</sup> 次，0 出现 2<sup><i class="m">n</i>−1</sup>−1 次</strong>；</li><li>一周期总游程数 2<sup><i class="m">n</i>−1</sup>；对 1≤<i class="m">i</i>≤<i class="m">n</i>−2，长为 <i class="m">i</i> 的游程有 2<sup><i class="m">n</i>−<i class="m">i</i>−1</sup> 个且 0/1 各半；另有长为 <i class="m">n</i>−1 的 0 游程 1 个、长为 <i class="m">n</i> 的 1 游程 1 个；</li><li>自相关函数 <i class="m">R</i>(0)=1，<i class="m">R</i>(τ) = −1/(2<sup><i class="m">n</i></sup>−1)（1≤τ≤2<sup><i class="m">n</i></sup>−2）。</li></ol></li><li>自相关函数定义：<i class="m">R</i>(τ) = (1/<i class="m">T</i>)·Σ(−1)<sup><i class="m">a</i><sub><i class="m">k</i></sub>⊕<i class="m">a</i><sub><i class="m">k</i>+τ</sub></sup>。</li><li><span class="tag tag-must">必背</span><strong>移位相加特性</strong>：<i class="m">m</i> 序列与它的任一移位序列逐位模 2 相加，所得序列仍是该 <i class="m">m</i> 序列的某个移位（即 <i class="m">m</i><sub>1</sub>⊕<i class="m">m</i><sub>2</sub> = <i class="m">m</i><sub>3</sub>）。这条与"0/1 平衡、游程分布、自相关"并列为 <i class="m">m</i> 序列的四大性质，证明题常用。</li><li><span class="tag tag-kao">考点</span>例：<strong>特征多项式取本原多项式 <i class="m">x</i><sup>5</sup>+<i class="m">x</i><sup>2</sup>+1</strong> 时，5 级 LFSR 初态 (1,0,0,1,1) 输出序列周期为 31 = 2<sup>5</sup>−1，是 <i class="m">m</i> 序列。</li></ul>
+</section>
+<section class="sec" id="sec2-4">
+<h3><span class="h3n">2.4</span><span><i class="m">m</i> 序列的破译（2<i class="m">n</i> bit 定生死）</span></h3>
+<ul><li><span class="tag tag-must">必背</span>已知 <strong>2<i class="m">n</i> bit</strong> 明密文对 → 由 <i class="m">z</i>=<i class="m">x</i>⊕<i class="m">y</i> 得 2<i class="m">n</i> bit 密钥流 → 取 <i class="m">n</i> 个错位的 <i class="m">n</i>+1 位窗口建立 <i class="m">n</i> 个方程（这正需要 2<i class="m">n</i> 位）→ 解出 <i class="m">c</i><sub>1</sub>…<i class="m">c</i><sub><i class="m">n</i></sub> → 重构 LFSR → 后续明文全部可解。</li><li>要点：<i class="m">n</i> 级 LFSR 只有 <i class="m">n</i> 个未知系数，<i class="m">n</i> 个线性无关方程即可确定；故<strong>单纯 LFSR 绝对不能直接用作密钥流生成器</strong>。</li><li><span class="tag tag-kao">考点</span>破译思路本身就是一道证明题：为什么 LFSR 不安全？因为线性复杂度 = <i class="m">n</i>，而攻击者只需 2<i class="m">n</i> bit 就能求出这 <i class="m">n</i> 个系数。</li></ul>
+</section>
+<figure class="note-fig">
+<img src="assets/note-05.jpg" alt="手写推演：m 序列破译与非线性反馈移位寄存器" loading="lazy" decoding="async" width="1300" height="2176">
+<figcaption><span class="fign">笔记</span><span>上：非线性反馈移位寄存器的状态表与周期；下：已知 2<i class="m">n</i> bit 明密文时用矩阵求反馈系数（红字是「可逆性判断」的关键）。</span><span class="zoom">点击放大</span></figcaption>
+</figure>
+<section class="sec" id="sec2-5">
+<h3><span class="h3n">2.5</span><span>非线性序列生成器（四种必记）</span></h3>
+<div class="tbl-wrap"><table><thead><tr><th>生成器</th><th>结构</th><th>周期 / 线性复杂度</th><th>弱点</th></tr></thead><tbody><tr><td>Geffe</td><td>3 个 LFSR，LFSR2 当选择器：<i class="m">a</i><sub>2</sub>=1 输出 <i class="m">a</i><sub>1</sub>，否则输出 <i class="m">a</i><sub>3</sub></td><td><i class="m">T</i>=∏(2<sup><i class="m">n</i><sub><i class="m">i</i></sub></sup>−1)；LC = <i class="m">n</i><sub>1</sub><i class="m">n</i><sub>2</sub>+<i class="m">n</i><sub>2</sub><i class="m">n</i><sub>3</sub>+<i class="m">n</i><sub>1</sub><i class="m">n</i><sub>3</sub></td><td><strong>相关攻击</strong>：输出与 <i class="m">a</i><sub>1</sub>、<i class="m">a</i><sub>3</sub> 的符合率均为 3/4</td></tr><tr><td><i class="m">J</i>-<i class="m">K</i> 触发器</td><td>输出依赖前一位 <i class="m">c</i><sub><i class="m">k</i>−1</sub>：<i class="m">c</i><sub><i class="m">k</i></sub>=(<i class="m">a</i><sub><i class="m">k</i></sub>⊕<i class="m">b</i><sub><i class="m">k</i></sub>+1)<i class="m">c</i><sub><i class="m">k</i>−1</sub>⊕<i class="m">a</i><sub><i class="m">k</i></sub></td><td>(2<sup><i class="m">m</i></sup>−1)(2<sup><i class="m">n</i></sup>−1)（gcd(<i class="m">m</i>,<i class="m">n</i>)=1 时）</td><td>由相邻两位可反推 <i class="m">a</i><sub><i class="m">k</i></sub> 或 <i class="m">b</i><sub><i class="m">k</i></sub> 之一</td></tr><tr><td>Pless</td><td>8 个 LFSR + 4 个 <i class="m">J</i>-<i class="m">K</i> + 模 4 计数器选通</td><td>高</td><td>结构复杂，仍属组合类</td></tr><tr><td>钟控</td><td>一个 LFSR 的输出控制另一个 LFSR 的时钟</td><td>高（停走/交替步进/缩减等变形）</td><td>控制序列泄露则退化</td></tr></tbody></table></div>
+<ul><li><span class="tag tag-must">必背</span><strong>Geffe 序列</strong>：<i class="m">b</i><sub><i class="m">k</i></sub> = <i class="m">a</i><sup>(1)</sup><sub><i class="m">k</i></sub>·<i class="m">a</i><sup>(2)</sup><sub><i class="m">k</i></sub> ⊕ (1⊕<i class="m">a</i><sup>(2)</sup><sub><i class="m">k</i></sub>)·<i class="m">a</i><sup>(3)</sup><sub><i class="m">k</i></sub>；三个 LFSR 级数两两互素且特征多项式为本原多项式时，周期 = ∏(2<sup><i class="m">n</i><sub><i class="m">i</i></sub></sup>−1)（一般情形取 lcm），线性复杂度 = <i class="m">n</i><sub>1</sub><i class="m">n</i><sub>2</sub>+<i class="m">n</i><sub>2</sub><i class="m">n</i><sub>3</sub>+<i class="m">n</i><sub>1</sub><i class="m">n</i><sub>3</sub>。</li><li><span class="tag tag-kao">考点</span><strong>钟控生成器</strong>的线性复杂度约为 <strong><i class="m">n</i><sub>2</sub>·2<sup><i class="m">n</i><sub>1</sub>−1</sup></strong>（<i class="m">n</i><sub>1</sub> 为控制序列级数、<i class="m">n</i><sub>2</sub> 为被控序列级数），远大于两个 LFSR 级数之和，故抗线性攻击能力明显增强。</li><li><span class="tag tag-must">必背</span>设计原则（"不可预测性"的 6 条）：长周期、高线性复杂度、良好统计性能、足够的混乱、足够的扩散、能抵抗各类攻击。</li><li>提高输出序列线性复杂度的思路：先用多个 LFSR 极大化周期，再用非线性函数组合。</li><li><span class="tag tag-err">易错</span>组合生成的周期上限是各驱动序列周期之<strong>积</strong>（不是和），且要求级数两两互素才能达到。</li></ul>
+</section>
+<figure class="note-fig">
+<img src="assets/note-06.jpg" alt="第 7 页 · Geffe 与 J-K 触发器：非线性组合生成器" loading="lazy" decoding="async" width="950" height="1350">
+<figcaption><span class="fign">笔记</span><span>第 7 页 · Geffe 与 <i class="m">J</i>-<i class="m">K</i> 触发器：非线性组合生成器</span><span class="zoom">点击放大</span></figcaption>
+</figure>
+<section class="sec" id="sec2-6">
+<h3><span class="h3n">2.6</span><span>现代流密码（了解）</span></h3>
+<ul><li>曾广泛使用的"事实标准"：<strong>RC4</strong>（软件快，但存在密钥流偏差，已被 RFC 7465 禁止用于 TLS，WEP/WPA 中亦已弃用）、<strong><i class="m">A</i>5</strong>（GSM 用，3 个稀疏 LFSR 共 64 级，密钥太短）、<strong>SEAL</strong>（软件友好）、<strong>CRYPTO1</strong>（MIFARE 卡，已破）。</li><li>欧洲 eSTREAM 计划（2004–2008）征集流密码，代表 HC-128、Grain 系列。</li><li><span class="tag tag-kao">考点</span><strong>祖冲之（ZUC）</strong>：我国设计，2011 年被批准为 LTE（4<i class="m">G</i>）国际标准；属"LFSR + 比特重组 + 非线性 <i class="m">F</i> 函数"结构。</li><li>现代趋势：多数场景已用<strong>分组密码 + CTR/OFB 模式</strong>来替代专用流密码，AES-CTR 就是最常用的"流密码"。</li></ul>
+</section>
+</div>
+<div class="chapter" id="ch3">
+<h2><span class="num">三、</span><span>分组密码<span class="h2s">Feistel·DES·AES·工作模式</span></span></h2>
+<section class="sec" id="sec3-1">
+<h3><span class="h3n">3.1</span><span>分组密码概述与设计准则</span></h3>
+<ul><li>定义：把明文流分成等长 <i class="m">n</i> 比特的组，各组用<strong>同一算法、同一密钥</strong>加密：<i class="m">c</i> = <i class="m">E</i>(<i class="m">m</i>, <i class="m">z</i>)，<i class="m">m</i> = <i class="m">D</i>(<i class="m">c</i>, <i class="m">z</i>)。</li><li><span class="tag tag-kao">考点</span>优点：算法简洁快速、资源占用小、软硬件都易实现、参数固定易标准化、分段加密易同步且<strong>传输错误不向后扩散</strong>。缺点：安全性难以证明，至多证局部安全。</li><li><span class="tag tag-kao">考点</span>主要威胁：密钥重复使用（多次一密）→ 以<strong>已知明文攻击</strong>为主；强化型是选择明文攻击。</li><li><span class="tag tag-must">必背</span><strong>设计准则 6 条</strong>：安全性、简洁性、有效性、透明性、灵活性、<strong>加解密相似性</strong>。<ul><li>简洁性：软件用 8/16/32 比特字长，<strong>避免按比特置换</strong>；硬件追求规则结构便于 VLSI。</li><li>有效性：避免"长密钥等效于短密钥"——如 <i class="m">y</i>=(<i class="m">x</i>⊕<i class="m">k</i><sub>1</sub>)⊕<i class="m">k</i><sub>2</sub> 中 2<i class="m">n</i> 位密钥只等效于 <i class="m">n</i> 位的 <i class="m">k</i><sub>1</sub>⊕<i class="m">k</i><sub>2</sub>。</li><li>透明性：算法可证明安全、尽量用通用部件、避免黑盒（DES 的 <i class="m">S</i> 盒不公开正因此被诟病）。</li></ul></li><li><span class="tag tag-must">必背</span><strong>加解密相似</strong>：要求 <i class="m">D</i>(·,<i class="m">z</i>)=<i class="m">E</i>(·,<i class="m">z</i>*) 且 <i class="m">z</i>* 只需由 <i class="m">z</i> 简单重排——这样加解密可共用同一硬件/软件，<strong>大幅节省存储与成本</strong>。</li><li><span class="tag tag-kao">考点</span>三个参数如何权衡：<ul><li>分组长度 <i class="m">n</i>：越大越安全但越慢；<i class="m">n</i> 过小受生日界限制（64 位分组约 2<sup>32</sup> 个分组就可能碰撞），故 AES 取 128 位。</li><li>密钥量 <i class="m">j</i>：要抗穷举 2<sup><i class="m">j</i></sup>，又不能大到影响效率。</li><li>复杂度：轮数、<i class="m">F</i> 函数、子密钥生成越复杂越难分析，但速度与简洁性下降——<strong>在安全性与简洁性之间折中</strong>。</li></ul></li></ul>
+</section>
+<section class="sec" id="sec3-2">
+<h3><span class="h3n">3.2</span><span>Feistel 结构</span></h3>
+<ul><li>一轮：(<i class="m">L</i>′,<i class="m">R</i>′) = (<i class="m">L</i><sub>0</sub>⊕<i class="m">F</i>(<i class="m">R</i><sub>0</sub>,<i class="m">k</i>), <i class="m">R</i><sub>0</sub>)，再左右交换。</li><li><span class="tag tag-must">必背</span>迭代公式（<i class="m">i</i>=1…<i class="m">n</i>）：</li></ul>
+<div class="formula">加密：<i class="m">L</i><sub><i class="m">i</i></sub> = <i class="m">R</i><sub><i class="m">i</i>−1</sub>，<i class="m">R</i><sub><i class="m">i</i></sub> = <i class="m">L</i><sub><i class="m">i</i>−1</sub> ⊕ <i class="m">F</i>(<i class="m">R</i><sub><i class="m">i</i>−1</sub>, <i class="m">K</i><sub><i class="m">i</i></sub>)</div>
+<div class="formula">解密：<i class="m">R</i><sub><i class="m">i</i>−1</sub> = <i class="m">L</i><sub><i class="m">i</i></sub>，<i class="m">L</i><sub><i class="m">i</i>−1</sub> = <i class="m">R</i><sub><i class="m">i</i></sub> ⊕ <i class="m">F</i>(<i class="m">L</i><sub><i class="m">i</i></sub>, <i class="m">K</i><sub><i class="m">i</i></sub>)</div>
+<ul><li><span class="tag tag-must">必背</span><strong>解密方法</strong>：用<strong>完全相同的算法</strong>，子密钥<strong>逆序</strong>使用（先 <i class="m">K</i><sub><i class="m">n</i></sub>，最后 <i class="m">K</i><sub>1</sub>），最后左右交换。</li><li><span class="tag tag-must">必背</span><strong>为什么轮函数不必可逆</strong>：<i class="m">F</i> 只参与异或，解密时用同一个 <i class="m">F</i> 正向计算，从不需要 <i class="m">F</i><sup>−1</sup>；<i class="m">F</i> 可以任意设计甚至非双射——这是 Feistel 最大的工程优势。</li><li><span class="tag tag-err">易错</span>Feistel 网络<strong>本身不是对合变换</strong>（虽然其中两步是对合），不要与"加解密相似"混淆。</li><li><span class="tag tag-kao">考点</span>单层 Feistel 为什么不能直接用：①明密文有直接关系 <strong><i class="m">R</i><sub>0</sub>=<i class="m">L</i><sub>1</sub></strong>，密钥只覆盖明文一半；②由 <i class="m">R</i><sub>1</sub>=<i class="m">L</i><sub>0</sub>⊕<i class="m">F</i>(<i class="m">R</i><sub>0</sub>,<i class="m">k</i>) 可推出 <i class="m">F</i>(<i class="m">R</i><sub>0</sub>,<i class="m">k</i>)=<i class="m">R</i><sub>1</sub>⊕<i class="m">L</i><sub>0</sub>，<i class="m">F</i> 设计不好就能解出或猜出 <i class="m">k</i>——<strong>安全性完全押在 <i class="m">F</i> 上，太单薄</strong>。</li><li><span class="tag tag-kao">考点</span>解决办法：<strong>多轮迭代 + 最后左右对换</strong>，既克服单层缺陷，又保持加解密相似。</li><li><span class="tag tag-must">必背</span>Feistel 的 5 个参数：分组大小、密钥大小、轮数、子密钥产生算法、<i class="m">F</i> 函数——简答题常问"如何提高安全性"。</li><li>乘积密码：Feistel 是 Shannon"用乘积密码实现混淆与扩散"思想的具体实现。</li></ul>
+</section>
+<figure class="note-fig">
+<img src="assets/note-07.jpg" alt="第 11 页 · Feistel 多轮结构：加解密对称的原理图" loading="lazy" decoding="async" width="950" height="1189">
+<figcaption><span class="fign">笔记</span><span>第 11 页 · Feistel 多轮结构：加解密对称的原理图</span><span class="zoom">点击放大</span></figcaption>
+</figure>
+<section class="sec" id="sec3-3">
+<h3><span class="h3n">3.3</span><span>DES：总体参数与流程</span></h3>
+<ul><li><span class="tag tag-must">必背</span>1977 年美国 NBS 公布的<strong>数据加密标准</strong>，IBM 研制；规定使用期 10 年，实际活跃约 20 年。</li><li><span class="tag tag-must">必背</span>参数：分组 <strong>64 位</strong>；密钥 <strong>64 位（含 8 位奇偶校验，有效 56 位）</strong>；<strong>16 轮</strong>迭代；子密钥 <strong>48 位</strong>（16×48=768 位）。</li><li><span class="tag tag-must">必背</span>总体流程：<strong>初始置换 IP → 16 轮乘积变换 → 逆初始置换 IP<sup>−1</sup></strong>，另配 16 个子密钥产生器。</li><li>初始置换 IP：64 位固定重排（无密钥），首行 58 50 42 34 26 18 10 2；IP<sup>−1</sup> 为其逆。</li><li><span class="tag tag-kao">考点</span>DES 的历史贡献：首次大规模使用 <i class="m">S</i> 盒；确立迭代分组密码主流；Feistel 成为经典结构。</li><li><span class="tag tag-kao">考点</span>两处典型缺陷：①<strong>首末两个部件（IP、IP<sup>−1</sup>）无密钥参与</strong>，在已知明文攻击下不起安全作用；②<i class="m">S</i> 盒设计细节不公开，被怀疑留陷门——由此引出"透明性"准则。</li></ul>
+</section>
+<figure class="note-fig">
+<img src="assets/note-08.jpg" alt="第 12 页 · DES 总流程：IP → 16 轮 → IP⁻¹" loading="lazy" decoding="async" width="950" height="1413">
+<figcaption><span class="fign">笔记</span><span>第 12 页 · DES 总流程：IP → 16 轮 → IP<sup>−1</sup></span><span class="zoom">点击放大</span></figcaption>
+</figure>
+<section class="sec" id="sec3-4">
+<h3><span class="h3n">3.4</span><span>DES 的 <i class="m">f</i> 函数与 <i class="m">S</i> 盒</span></h3>
+<ul><li><span class="tag tag-must">必背</span><i class="m">f</i> 函数四步（输入 32 位 <i class="m">R</i> 与 48 位子密钥 <i class="m">K</i>）：<ol><li><strong><i class="m">E</i> 扩展</strong>：32→48 位。把 32 位分 8 组×4 位，每组左右各借邻组 1 位扩成 6 位，<strong>有 16 位被重复使用</strong>。</li><li><strong>异或</strong>：与 48 位子密钥逐位异或。</li><li><strong><i class="m">S</i> 盒代换</strong>：8 个 <i class="m">S</i> 盒并行，每个 6 位入 → 4 位出，输出 32 位。</li><li><strong><i class="m">P</i> 置换</strong>：32 位固定重排（无密钥）。</li></ol></li></ul>
+<div class="formula"><i class="m">f</i>(<i class="m">R</i>,<i class="m">K</i>) = <i class="m">P</i>( <i class="m">S</i>( <i class="m">E</i>(<i class="m">R</i>) ⊕ <i class="m">K</i> ) )</div>
+<ul><li><span class="tag tag-must">必背</span><i class="m">S</i> 盒规则：6 位输入 <i class="m">b</i><sub>1</sub><i class="m">b</i><sub>2</sub><i class="m">b</i><sub>3</sub><i class="m">b</i><sub>4</sub><i class="m">b</i><sub>5</sub><i class="m">b</i><sub>6</sub> → <strong>行号 = <i class="m">b</i><sub>1</sub><i class="m">b</i><sub>6</sub>（0~3），列号 = <i class="m">b</i><sub>2</sub><i class="m">b</i><sub>3</sub><i class="m">b</i><sub>4</sub><i class="m">b</i><sub>5</sub>（0~15）</strong>，查表得 4 位输出。</li><li><span class="tag tag-must">必背</span><i class="m">S</i> 盒是 <strong>DES 中唯一的非线性部件</strong>，也是全部安全性所系；8 个 <i class="m">S</i> 盒共 8×64×4=2048 比特存储。</li><li><span class="tag tag-kao">考点</span>例题：<i class="m">S</i>1 输入 101100 → <i class="m">b</i><sub>1</sub><i class="m">b</i><sub>6</sub>=10<sub>2</sub>=2 行，<i class="m">b</i><sub>2</sub><i class="m">b</i><sub>3</sub><i class="m">b</i><sub>4</sub><i class="m">b</i><sub>5</sub>=0110<sub>2</sub>=6 列 → <i class="m">S</i>1(2,6)=2 → 输出 0010。</li><li><span class="tag tag-kao">考点</span><i class="m">S</i> 盒为什么输入只有 6 位：查表实现的复杂度随输入长度<strong>指数增长</strong>（<i class="m">n</i> 位输入有 2<sup><i class="m">n</i></sup> 个地址），故 <i class="m">S</i> 盒输入通常 ≤8 比特；小 <i class="m">S</i> 盒只负责非线性，<strong>混淆与扩散交给线性部件</strong>。</li><li>代换网络：双射的 <i class="m">S</i> 盒保证给定密钥时密文可唯一恢复明文；SPN（替换—置换网络）就是"掩蔽 + 混淆 + 扩散"的组合，Feistel 是其典型代表（另一种是代换结构）。</li></ul>
+</section>
+<section class="sec" id="sec3-5">
+<h3><span class="h3n">3.5</span><span>DES 的密钥调度与解密</span></h3>
+<ul><li><span class="tag tag-must">必背</span>密钥调度三步：<ol><li><strong>PC-1</strong>：64→56 位，去掉 8 个奇偶校验位（第 8、16、…、64 位），分 <i class="m">C</i><sub>0</sub>、<i class="m">D</i><sub>0</sub> 各 28 位；</li><li><strong>循环左移</strong>：每轮 <i class="m">C</i>、<i class="m">D</i> 各左移 1 或 2 位，<strong>第 1、2、9、16 轮移 1 位，其余各轮移 2 位</strong>；</li><li><strong>PC-2</strong>：从 56 位中选 48 位作为本轮子密钥 <i class="m">K</i><sub><i class="m">i</i></sub>（丢 9 位）。</li></ol></li><li><i class="m">C</i>、<i class="m">D</i> 各累计左移 28 位后回到初值，正好走完一个周期。</li><li><span class="tag tag-must">必背</span>解密：算法完全相同，仅子密钥<strong>逆序</strong>（<i class="m">K</i><sub>16</sub>…<i class="m">K</i><sub>1</sub>）；密文先过 IP，最后 IP<sup>−1</sup> 输出明文。</li></ul>
+</section>
+<section class="sec" id="sec3-6">
+<h3><span class="h3n">3.6</span><span>DES 的安全性</span></h3>
+<ul><li><span class="tag tag-must">必背</span><strong>密钥太短</strong>是 DES 的根本问题：56 位 → 2<sup>56</sup>≈7.2×10<sup>16</sup>。</li><li>现实威胁时间线：1977 年 Diffie-Hellman 估算 2000 万美元机器 1 天可破；1993 年 Wiener 方案约 10 万美元 1.5 天；1997 年 RSA 悬赏挑战 140 天被破（DESCHALL）；<strong>1998 年 EFF 用 25 万美元机器 56 小时破 DES，1999 年降到 22 小时</strong>。</li><li><span class="tag tag-must">必背</span><strong>互补特性（取反特性）</strong>：若 <i class="m">y</i>=DES<sub><i class="m">k</i></sub>(<i class="m">x</i>)，把明文与密钥同时逐位取反，则密文也逐位取反：DES<sub>not <i class="m">k</i></sub>(not <i class="m">x</i>) = not <i class="m">y</i>（明文、密钥同时取补，密文也取补）。<ul><li>后果：<strong>选择明文攻击工作量减半</strong>（2<sup>56</sup> → 2<sup>55</sup>）——因为只需搜索密钥空间的一半，另一半可由取反得到。</li></ul></li><li><span class="tag tag-must">必背</span><strong>弱密钥</strong>：使各轮子密钥完全相同（<i class="m">k</i><sub>1</sub>=…=<i class="m">k</i><sub>16</sub>）的初始密钥，此时 DES<sub><i class="m">k</i></sub>(DES<sub><i class="m">k</i></sub>(<i class="m">x</i>))=<i class="m">x</i>，<strong>加密两次即还原、加解密无区别</strong>；共 4 个弱密钥、12 个半弱密钥，随机选钥碰上的概率极小，不构成实际威胁。</li><li>轮数的作用：Meyer 证明每个密文比特须是全部明文与密钥比特的复合函数，<strong>至少需 5 轮</strong>；Konheim 用 χ<sup>2</sup> 检验证明 <strong>8 轮后输入输出已可视为不相关</strong>；DES 取 16 轮留足余量。</li><li><span class="tag tag-kao">考点</span>DES 的改进方向：加长密钥（→3DES）、换结构（→AES）。</li></ul>
+</section>
+<figure class="note-fig">
+<img src="assets/note-09.jpg" alt="手写证明：DES 互补特性" loading="lazy" decoding="async" width="1300" height="2068">
+<figcaption><span class="fign">笔记</span><span>DES 互补性的四步证明：IP 只换位 → <i class="m">E</i> 扩展是线性的 → 逐轮归纳 → 最后 IP<sup>−1</sup> 还原，红字标出用到的异或性质。</span><span class="zoom">点击放大</span></figcaption>
+</figure>
+<section class="sec" id="sec3-7">
+<h3><span class="h3n">3.7</span><span>二重 DES 与中途相遇攻击</span></h3>
+<ul><li>二重 DES：<i class="m">y</i> = <i class="m">E</i><sub><i class="m">k</i><sub>2</sub></sub>[<i class="m">E</i><sub><i class="m">k</i><sub>1</sub></sub>[<i class="m">x</i>]]，表面密钥 112 位，<strong>实际强度只有 2<sup>57</sup></strong>。</li><li><span class="tag tag-must">必背</span>中途相遇攻击（Diffie-Hellman, 1977）的依据：由 <i class="m">y</i>=<i class="m">E</i><sub><i class="m">k</i><sub>2</sub></sub>[<i class="m">E</i><sub><i class="m">k</i><sub>1</sub></sub>[<i class="m">x</i>]] 得 <strong><i class="m">z</i> = <i class="m">E</i><sub><i class="m">k</i><sub>1</sub></sub>[<i class="m">x</i>] = <i class="m">D</i><sub><i class="m">k</i><sub>2</sub></sub>[<i class="m">y</i>]</strong>，从两头"相遇"。</li><li>攻击步骤：<ol><li>用全部 2<sup>56</sup> 个 <i class="m">k</i><sub>1</sub> 加密已知明文 <i class="m">x</i><sub>1</sub>，把 2<sup>56</sup> 个中间值 <i class="m">z</i> 建表（按 <i class="m">z</i> 排序）；</li><li>用全部 2<sup>56</sup> 个 <i class="m">k</i><sub>2</sub> 解密密文 <i class="m">y</i><sub>1</sub>，查表匹配，得到候选 (<i class="m">k</i><sub>1</sub>,<i class="m">k</i><sub>2</sub>)；</li><li>用第二对明文—密文验证，排除虚报。</li></ol></li><li><span class="tag tag-must">必背</span>复杂度：<strong>时间 2×2<sup>56</sup>=2<sup>57</sup>，空间 2<sup>56</sup>×8 字节</strong>；虚报率从 2<sup>48</sup> 降到 2<sup>−16</sup>（用第二对验证）。</li><li><span class="tag tag-err">易错</span>"2DES 有 112 位密钥所以安全"是错误说法——中途相遇把它降到 2<sup>57</sup>，只比单 DES 强一倍，故实际不用 2DES。</li></ul>
+</section>
+<section class="sec" id="sec3-8">
+<h3><span class="h3n">3.8</span><span>三重 DES 与 IDEA</span></h3>
+<ul><li><span class="tag tag-must">必背</span>3DES 采用 <strong>EDE（加密—解密—加密）</strong>：<i class="m">y</i> = <i class="m">E</i><sub><i class="m">k</i><sub>1</sub></sub>[<i class="m">D</i><sub><i class="m">k</i><sub>2</sub></sub>[<i class="m">E</i><sub><i class="m">k</i><sub>1</sub></sub>[<i class="m">x</i>]]]。<ul><li>选 EDE 而非 EEE 的原因：当 <i class="m">k</i><sub>1</sub>=<i class="m">k</i><sub>2</sub> 时<strong>退化为单 DES</strong>，可兼容已有 DES 系统。</li><li>两密钥 3DES：有效密钥 <strong>112 位</strong>，穷举量 2<sup>112</sup>≈5×10<sup>35</sup>；三密钥 3DES：<strong>168 位</strong>。</li><li>已被 <strong>ANSI <i class="m">X</i>9.17 与 ISO 8732</strong> 采用，用于 PEM 等系统；缺点：分组仍是 64 位、速度约为 DES 的 1/3。</li></ul></li><li><span class="tag tag-must">必背</span>IDEA 参数：分组 <strong>64 位</strong>、密钥 <strong>128 位</strong>、<strong>8 轮</strong>（前 7 轮普通轮 + 第 8 轮特殊轮）＋输出变换，子密钥 <strong>52 个×16 位</strong>。</li><li><span class="tag tag-must">必背</span>IDEA 的三种 16 位运算（均构成交换群）：<ul><li>⊕ 逐位异或（中性元 0000…0，<strong>无扩散</strong>）；</li><li>⊞ 模 2<sup>16</sup> 加法（中性元 0，<strong>单向扩散</strong>）；</li><li>⊙ 模 2<sup>16</sup>+1 乘法（中性元 1，<strong>双向扩散</strong>；全 0 视为 2<sup>16</sup>，因 2<sup>16</sup>+1 为素数故可逆）。</li></ul></li><li><span class="tag tag-kao">考点</span>三运算的群结构互不同构（同构表现为离散对数关系），组合起来可破坏任何一种群结构——这是 IDEA 的设计精髓。</li><li>轮函数 = 群加密 + <strong>MA 变换</strong>（乘加结构，输入 2 个 16 位数据与 2 个 16 位子密钥）+ 块置换（交换第 2、3 子块）。</li><li><span class="tag tag-must">必背</span>可逆性：MA 变换与块置换都是<strong>对合</strong>；群加密不是对合，但其逆仍是群加密，密钥变为 <strong>(<i class="m">z</i><sub>1</sub><sup>−1</sup>, −<i class="m">z</i><sub>2</sub>, −<i class="m">z</i><sub>3</sub>, <i class="m">z</i><sub>4</sub><sup>−1</sup>)</strong>。</li><li><span class="tag tag-must">必背</span>解密与加密算法相同、仅子密钥逆序，各轮用逆密钥形式——IDEA 也是"加解密相似"的。</li></ul>
+</section>
+<section class="sec" id="sec3-9">
+<h3><span class="h3n">3.9</span><span>AES：参数与状态</span></h3>
+<ul><li>背景：1997 年 NIST 征集，1998 年 15 个候选，1999 年 5 个决赛（MARS、RC6、<strong>Rijndael</strong>、Serpent、Twofish），<strong>2000 年 10 月 Rijndael 当选</strong>。</li><li><span class="tag tag-must">必背</span>Rijndael 的三条设计标准：抗所有已知攻击、多平台速度快且编码紧凑、设计简单。</li><li><span class="tag tag-must">必背</span>参数：分组 <strong>128 位</strong>（Rijndael 可变 128/192/256）；密钥 <strong>128/192/256 位</strong>；轮数 <strong>10/12/14</strong>。</li><li><span class="tag tag-must">必背</span>轮数由 Nb、Nk 决定：Nb=分组/32，Nk=密钥/32；AES 固定 Nb=4，Nk=4/6/8 → Nr=10/12/14。</li><li><span class="tag tag-must">必背</span><strong>状态</strong>：中间结果用以字节为元素的 <strong>4 行矩阵</strong>表示，列数 Nb；字节序号 <i class="m">n</i> 与位置 (<i class="m">i</i>,<i class="m">j</i>) 的关系是 <strong><i class="m">i</i> = <i class="m">n</i> mod 4，<i class="m">j</i> = (<i class="m">n</i> − <i class="m">i</i>)/4</strong>（先填第 0 行，按列填充）。</li></ul>
+</section>
+<section class="sec" id="sec3-10">
+<h3><span class="h3n">3.10</span><span>AES 轮函数：四步</span></h3>
+<ul><li><span class="tag tag-must">必背</span>轮函数 = <strong>字节代换 ByteSub + 行移位 ShiftRow + 列混淆 MixColumn + 轮密钥加 AddRoundKey</strong>，顺序固定。</li><li><span class="tag tag-must">必背</span>三层设计：<strong>非线性层</strong>（<i class="m">S</i> 盒并行，提供混淆）、<strong>线性混合层</strong>（行移位 + 列混淆，提供多轮之上的扩散）、<strong>密钥加层</strong>（一次性掩蔽）。</li><li>加密流程：初始 AddRoundKey → Nr−1 个完整轮 → 末轮（<strong>去掉列混淆</strong>）。</li><li><span class="tag tag-must">必背</span>字节代换的两步合成：①字节视为 GF(2<sup>8</sup>) 元素求<strong>乘法逆元</strong>（0 映射到自身）；②再做 GF(2) 上<strong>可逆仿射变换</strong> <i class="m">y</i> = <i class="m">A</i>·<i class="m">x</i><sup>−1</sup> ⊕ <i class="m">B</i>（<i class="m">B</i>=0<i class="m">x</i>63）。合成为一张 8 进 8 出的 <i class="m">S</i> 盒，公开可查。</li><li>例：<i class="m">S</i>(8<i class="m">a</i>)=7<i class="m">e</i>。</li><li><span class="tag tag-must">必背</span>行移位：第 0 行不动，第 1/2/3 行分别循环左移 <strong>1/2/3</strong> 字节（Nb=4 或 6 时）；Nb=8 时为 1/3/4。逆变换为循环右移。</li><li><span class="tag tag-must">必背</span>列混淆：把每列视为 GF(2<sup>8</sup>) 上次数 &lt;4 的多项式，与固定多项式 <strong><i class="m">c</i>(<i class="m">x</i>)='03'<i class="m">x</i><sup>3</sup>+'01'<i class="m">x</i><sup>2</sup>+'01'<i class="m">x</i>+'02'</strong> 做模 <strong><i class="m">x</i><sup>4</sup>+1</strong> 乘法：</li></ul>
+<div class="formula"><i class="m">b</i> = <i class="m">C</i> · <i class="m">a</i>，<i class="m">C</i> = <span class="mat"><span class="mr"><span>02</span><span>03</span><span>01</span><span>01</span></span><span class="mr"><span>01</span><span>02</span><span>03</span><span>01</span></span><span class="mr"><span>01</span><span>01</span><span>02</span><span>03</span></span><span class="mr"><span>03</span><span>01</span><span>01</span><span>02</span></span></span></div>
+<ul><li>可逆条件：<i class="m">c</i>(<i class="m">x</i>) 与 <i class="m">x</i><sup>4</sup>+1 <strong>互素</strong>，否则不同明文列会映到同一密文列。</li></ul><ul><li><span class="tag tag-kao">考点</span>GF(2<sup>8</sup>) 乘法简化：模多项式 <i class="m">m</i>(<i class="m">x</i>)=<i class="m">x</i><sup>8</sup>+<i class="m">x</i><sup>4</sup>+<i class="m">x</i><sup>3</sup>+<i class="m">x</i>+1（'11<i class="m">B</i>'）；<i class="m">b</i>×'01'=<i class="m">b</i>；<i class="m">b</i>×'02'=左移一位、低位补 0，若原 <i class="m">b</i><sub>7</sub>=1 再异或 '1<i class="m">B</i>'；<i class="m">b</i>×'03'=<i class="m">b</i>×'01'⊕<i class="m">b</i>×'02'。例：'57'×'83'='<i class="m">C</i>1'。</li><li><span class="tag tag-must">必背</span>轮密钥加：轮密钥与状态<strong>逐比特异或</strong>；这是四步中<strong>唯一引入密钥</strong>的一步。</li><li>逆列混淆用 <i class="m">d</i>(<i class="m">x</i>)='0<i class="m">B</i>'<i class="m">x</i><sup>3</sup>+'0<i class="m">D</i>'<i class="m">x</i><sup>2</sup>+'09'<i class="m">x</i>+'0<i class="m">E</i>'（满足 <i class="m">c</i>(<i class="m">x</i>)·<i class="m">d</i>(<i class="m">x</i>)='01'）。</li></ul>
+</section>
+<figure class="note-fig">
+<img src="assets/note-10.jpg" alt="第 19 页 · AES 字节代换与行移位的手绘示意" loading="lazy" decoding="async" width="950" height="1270">
+<figcaption><span class="fign">笔记</span><span>第 19 页 · AES 字节代换与行移位的手绘示意</span><span class="zoom">点击放大</span></figcaption>
+</figure>
+<section class="sec" id="sec3-11">
+<h3><span class="h3n">3.11</span><span>AES 密钥编排</span></h3>
+<ul><li><span class="tag tag-must">必背</span>轮密钥总量 = 分组长度 ×(Nr+1)；AES-128 需 (10+1)×128 = <strong>1408 比特</strong>，即 <strong>44 个字</strong>。</li><li>扩展密钥是 4 字节字的一维阵 <i class="m">W</i>[Nb(Nr+1)]，前 Nk 个字就是种子密钥，其后递归生成：</li></ul>
+<div class="formula"><i class="m">w</i><sub><i class="m">i</i></sub> = <i class="m">w</i><sub><i class="m">i</i>−Nk</sub> ⊕ temp，其中 <i class="m">i</i> mod Nk = 0 时 temp = SubByte(RotByte(<i class="m">w</i><sub><i class="m">i</i>−1</sub>)) ⊕ Rcon[<i class="m">i</i>/Nk]</div>
+<ul><li>Nk&gt;6 时多一条：当 <strong><i class="m">i</i> mod Nk = 4</strong> 时先对 <i class="m">w</i><sub><i class="m">i</i>−1</sub> 做 SubByte 再异或。</li><li>RotByte：字内 4 字节循环左移 1 字节；Rcon[<i class="m">i</i>]=(RC[<i class="m">i</i>],'00','00','00')，RC[1]='01'，RC[<i class="m">i</i>]='02'·RC[<i class="m">i</i>−1]。</li><li>第 <i class="m">i</i> 个轮密钥 = <i class="m">W</i>[Nb·<i class="m">i</i>] 到 <i class="m">W</i>[Nb(<i class="m">i</i>+1)−1]。</li></ul>
+</section>
+<section class="sec" id="sec3-12">
+<h3><span class="h3n">3.12</span><span>AES 与 DES 的比较（必考简答）</span></h3>
+<ul><li><span class="tag tag-must">必背</span>Rijndael <strong>没有采用 Feistel 结构</strong>，轮函数由 3 个<strong>可逆</strong>的均匀变换组成。</li><li><span class="tag tag-must">必背</span>为什么 AES 不需要 Feistel：<ul><li>Feistel 的价值是"允许轮函数不可逆 + 加解密相似 + 省硬件"，代价是<strong>每轮只变换一半状态</strong>，扩散慢、需要更多轮。</li><li>AES 四个部件本身全部可逆（<i class="m">S</i> 盒可逆、行移位可逆、列混淆因互素可逆、异或自逆），可直接构造<strong>整体可逆的 SPN</strong>，每轮对整个状态做混淆扩散，10 轮即够。</li><li>代价：<strong>加解密不相似</strong>，需逆 <i class="m">S</i> 盒、逆行移位、逆列混淆。</li></ul></li><li><span class="tag tag-kao">考点</span>Rijndael 刻意不做加解密相似，理由：①很多应用（CFB/OFB/CTR、MAC）根本不用解密，解密性能不重要；②放弃"解密也要快"的约束，加密算法更容易设计得快。</li></ul>
+<div class="tbl-wrap"><table><thead><tr><th>项目</th><th>DES</th><th>AES（Rijndael）</th></tr></thead><tbody><tr><td>分组长度</td><td>64 位</td><td>128 位</td></tr><tr><td>密钥长度</td><td>64 位（有效 56）</td><td>128/192/256 位</td></tr><tr><td>轮数</td><td>16</td><td>10/12/14</td></tr><tr><td>结构</td><td>Feistel 网络</td><td>SPN（非 Feistel）</td></tr><tr><td>非线性部件</td><td>8 个 <i class="m">S</i> 盒（6→4）</td><td>1 个 <i class="m">S</i> 盒（8→8，求逆 + 仿射）</td></tr><tr><td>密钥加入</td><td>轮函数内与 48 位子密钥异或</td><td>每轮末尾整块异或轮密钥</td></tr><tr><td>加解密相似</td><td>是（子密钥逆序）</td><td>否（需逆变换）</td></tr><tr><td>软件实现</td><td>按比特置换难实现</td><td>字节/字运算，多平台快</td></tr><tr><td>主要弱点</td><td>密钥太短</td><td>侧信道（计时/缓存）需防护</td></tr></tbody></table></div>
+</section>
+<section class="sec" id="sec3-13">
+<h3><span class="h3n">3.13</span><span>工作模式：为什么需要</span></h3>
+<ul><li>定义：以某个具体分组算法为基础，构造一个分组密码<strong>系统</strong>的方法（"怎么用"这个算法）。</li><li><span class="tag tag-kao">考点</span>目的：隐蔽明文统计特性与数据格式；降低删除、重放、插入、伪造的成功机会；力求简单有效易实现。</li><li>五种模式：<strong>ECB、CBC、CFB、OFB、CTR</strong>。</li></ul>
+<p><strong>ECB（电码本）</strong></p>
+<ul><li><span class="tag tag-must">必背</span><i class="m">C</i><sub><i class="m">i</i></sub> = <i class="m">E</i><sub><i class="m">K</i></sub>(<i class="m">P</i><sub><i class="m">i</i></sub>)，各分组独立，无链接、无 IV。</li><li>优点：实现简单，<strong>加密可并行</strong>。</li><li><span class="tag tag-must">必背</span>缺点：相同明文分组 → 相同密文分组；不能隐蔽统计规律与结构规律，<strong>不能抵抗替换攻击</strong>。</li><li><span class="tag tag-kao">考点</span>缺陷例子：银行转账报文中，敌手截收后只需把第 5–12 分组替换成自己帐号对应的密文，就能把别人的存款转给自己。</li><li>只适合单分组（长度 ≤ 分组长度）消息或随机数加密；需填充。</li></ul>
+<p><strong>CBC（密码分组链接）</strong></p>
+<ul><li><span class="tag tag-must">必背</span>加密 <strong><i class="m">C</i><sub><i class="m">i</i></sub> = <i class="m">E</i><sub><i class="m">K</i></sub>(<i class="m">P</i><sub><i class="m">i</i></sub> ⊕ <i class="m">C</i><sub><i class="m">i</i>−1</sub>)，<i class="m">C</i><sub>0</sub>=IV</strong>；解密 <i class="m">P</i><sub><i class="m">i</i></sub> = <i class="m">D</i><sub><i class="m">K</i></sub>(<i class="m">C</i><sub><i class="m">i</i></sub>) ⊕ <i class="m">C</i><sub><i class="m">i</i>−1</sub>。</li><li><span class="tag tag-must">必背</span>三个特点：①明文统计特性被隐蔽（密文与当前及以前所有明文块、IV 都有关）；②<strong>有限（两步）错误传播</strong>——一个密文块错会导致本块全错 + 下一块对应比特错；③<strong>自同步</strong>——从第 <i class="m">t</i> 块起密文正确，则第 <i class="m">t</i>+1 块明文即可正确恢复。</li><li><span class="tag tag-must">必背</span>能否并行：<strong>加密不可并行</strong>（链式依赖），<strong>解密可并行</strong>。</li><li>IV：不必保密，但必须<strong>随机/不可预测</strong>；改变 IV 使相同明文得不同密文。</li><li><span class="tag tag-kao">考点</span>CBC-MAC：用 CBC 加密带冗余的明文 (<i class="m">m</i>,<i class="m">r</i>)，取<strong>最后一个密文分组</strong>作认证码；验证者解密后核对冗余。</li></ul>
+<p><strong>CFB（密码反馈）</strong></p>
+<ul><li><span class="tag tag-must">必背</span>思路：把分组算法当<strong>流密码</strong>用，按 <i class="m">r</i> 比特处理（<i class="m">r</i> 比特 CFB）：<i class="m">C</i><sub><i class="m">i</i></sub> = <i class="m">P</i><sub><i class="m">i</i></sub> ⊕ MSB<sub><i class="m">r</i></sub>(<i class="m">E</i><sub><i class="m">K</i></sub>(<i class="m">C</i><sub><i class="m">i</i>−1</sub>))，<i class="m">C</i><sub>0</sub>=IV。</li><li>解密同样只用<strong>加密算法</strong>：<i class="m">P</i><sub><i class="m">i</i></sub> = <i class="m">C</i><sub><i class="m">i</i></sub> ⊕ MSB<sub><i class="m">r</i></sub>(<i class="m">E</i><sub><i class="m">K</i></sub>(<i class="m">C</i><sub><i class="m">i</i>−1</sub>))。</li><li><span class="tag tag-must">必背</span>错误传播：一个 <i class="m">r</i> 比特密文组出错，会影响本组及其后约 <strong>⌈<i class="m">n</i>/<i class="m">r</i>⌉ 组</strong>；但它是<strong>自同步</strong>的，约需 ⌈<i class="m">n</i>/<i class="m">r</i>⌉+1 个正确密文组即可恢复。</li><li><strong>不需填充</strong>；适合数据库加密（不能改变明文字节长度）、易丢信号或对明文格式有特殊要求的环境。</li></ul>
+<p><strong>OFB（输出反馈）</strong></p>
+<ul><li><span class="tag tag-must">必背</span>反馈的是 <code>E<sub>K</sub></code> 的<strong>输出（密钥流）</strong>而非密文：<i class="m">O</i><sub><i class="m">i</i></sub> = <i class="m">E</i><sub><i class="m">K</i></sub>(<i class="m">O</i><sub><i class="m">i</i>−1</sub>)，<i class="m">C</i><sub><i class="m">i</i></sub> = <i class="m">P</i><sub><i class="m">i</i></sub> ⊕ <i class="m">O</i><sub><i class="m">i</i></sub>，<i class="m">O</i><sub>0</sub>=IV。</li><li><span class="tag tag-must">必背</span>错误传播：密文某位错<strong>只影响对应位</strong>的明文，不扩散；但<strong>丢失密文比特后无法自同步</strong>。</li><li>密钥流独立于明文，可预计算；<strong>串行、不可并行、不可随机访问</strong>；不需填充。</li><li>适合：不易丢信号但信号特别容易错、明文冗余特别多（如语音/图像）的环境。</li></ul>
+<p><strong>CTR（计数器）</strong></p>
+<ul><li><span class="tag tag-must">必背</span><i class="m">C</i><sub><i class="m">i</i></sub> = <i class="m">P</i><sub><i class="m">i</i></sub> ⊕ <i class="m">E</i><sub><i class="m">K</i></sub>(IV+<i class="m">i</i>)，解密同式（只要加密算法）。</li><li><span class="tag tag-must">必背</span>优点：效率高、<strong>可并行</strong>、可预处理密钥流、<strong>可随机访问</strong>任意块、可证明安全、实现简单。</li><li><span class="tag tag-must">必背</span>要求：<strong>同一密钥下计数器值绝不重复</strong>，否则密钥流复用，两段明文异或即泄漏。</li><li>不需填充；错误只影响对应比特但不自同步。</li></ul>
+</section>
+<figure class="note-fig">
+<img src="assets/note-11.jpg" alt="第 14 页 · 五种运行模式：ECB/CBC/CFB/OFB/CTR 对照表" loading="lazy" decoding="async" width="950" height="1540">
+<figcaption><span class="fign">笔记</span><span>第 14 页 · 五种运行模式：ECB/CBC/CFB/OFB/CTR 对照表</span><span class="zoom">点击放大</span></figcaption>
+</figure>
+<section class="sec" id="sec3-14">
+<h3><span class="h3n">3.14</span><span>五种模式对比与填充</span></h3>
+<div class="tbl-wrap"><table><thead><tr><th>模式</th><th>加密公式</th><th>IV/计数器</th><th>填充</th><th>加密并行</th><th>解密并行</th><th>错误传播</th><th>自同步</th><th>典型场景</th></tr></thead><tbody><tr><td>ECB</td><td><i class="m">C</i><sub><i class="m">i</i></sub>=<i class="m">E</i><sub><i class="m">K</i></sub>(<i class="m">P</i><sub><i class="m">i</i></sub>)</td><td>无</td><td>需要</td><td>可</td><td>可</td><td>仅本块</td><td>—</td><td>单分组、随机数</td></tr><tr><td>CBC</td><td><i class="m">C</i><sub><i class="m">i</i></sub>=<i class="m">E</i><sub><i class="m">K</i></sub>(<i class="m">P</i><sub><i class="m">i</i></sub>⊕<i class="m">C</i><sub><i class="m">i</i>−1</sub>)</td><td>IV</td><td>需要</td><td>不可</td><td>可</td><td>本块 + 下块（2 块）</td><td>是</td><td>文件/报文、CBC-MAC</td></tr><tr><td>CFB</td><td><i class="m">C</i><sub><i class="m">i</i></sub>=<i class="m">P</i><sub><i class="m">i</i></sub>⊕MSB<sub><i class="m">r</i></sub>(<i class="m">E</i><sub><i class="m">K</i></sub>(<i class="m">C</i><sub><i class="m">i</i>−1</sub>))</td><td>IV</td><td>不需要</td><td>不可</td><td>可</td><td>本段 + 后续 <i class="m">n</i>/<i class="m">r</i> 段</td><td>是（需多段）</td><td>数据库、字节流</td></tr><tr><td>OFB</td><td><i class="m">C</i><sub><i class="m">i</i></sub>=<i class="m">P</i><sub><i class="m">i</i></sub>⊕<i class="m">E</i><sub><i class="m">K</i></sub>(<i class="m">O</i><sub><i class="m">i</i>−1</sub>)</td><td>IV</td><td>不需要</td><td>不可</td><td>不可</td><td>仅对应比特</td><td>丢比特后不可</td><td>高误码、高冗余</td></tr><tr><td>CTR</td><td><i class="m">C</i><sub><i class="m">i</i></sub>=<i class="m">P</i><sub><i class="m">i</i></sub>⊕<i class="m">E</i><sub><i class="m">K</i></sub>(IV+<i class="m">i</i>)</td><td>计数器</td><td>不需要</td><td>可</td><td>可</td><td>仅对应比特</td><td>否</td><td>高速、随机访问</td></tr></tbody></table></div>
+<ul><li><span class="tag tag-must">必背</span>选用原则：ECB 简单高速但<strong>最弱</strong>，只用于长度 ≤ 分组长度的消息；明文不易丢信号、格式无特殊要求或需完整性认证 → <strong>CBC</strong>；易丢信号或对明文格式有特殊要求 → <strong>CFB</strong>；不易丢信号但信号特别容易错、明文冗余特别多 → <strong>OFB</strong>；需并行/随机访问/高速 → <strong>CTR</strong>。</li><li><span class="tag tag-kao">考点</span>填充：<strong>PKCS#7</strong> 最常用——缺几个字节就补几个、值都等于该数目（1~16）；若明文恰为整分组，<strong>额外补一个整分组</strong>，否则无法无歧义去除。零填充（补 0<i class="m">x</i>00）简单但<strong>无法区分"明文末尾本来就是 0"</strong>。</li><li><span class="tag tag-err">易错</span>CFB/OFB/CTR 是流式用法，<strong>不需要填充</strong>；ECB/CBC 必须填充。填充必须配长度/冗余校验，否则易受填充预言（padding oracle）攻击。</li></ul>
+</section>
+<section class="sec" id="sec3-15">
+<h3><span class="h3n">3.15</span><span>差分密码分析与线性密码分析</span></h3>
+<ul><li><span class="tag tag-must">必背</span><strong>差分密码分析</strong>（Biham &amp; Shamir）：<ul><li>基于<strong>选择明文攻击</strong>，需要大量精心挑选的明文对。</li><li>思想：考察明文差 Δ<i class="m">P</i>=<i class="m">P</i>⊕<i class="m">P</i>′ 经各轮后的密文差 Δ<i class="m">C</i> 的<strong>概率分布</strong>，找高概率差分特征，据此推断末轮子密钥比特。</li><li>结论：个人计算机上<strong>几分钟即可破 8 轮 DES</strong>（标准 16 轮则不行）。</li></ul></li><li><span class="tag tag-must">必背</span><strong>线性密码分析</strong>（Matsui）：<ul><li>基于<strong>已知明文攻击</strong>。</li><li>思想：寻找明文、密文、密钥比特间的<strong>高概率线性逼近</strong> <i class="m">P</i>[α]⊕<i class="m">C</i>[β]=<i class="m">K</i>[γ]，利用偏差 |<i class="m">p</i>−1/2| 最大的一条推断密钥比特。</li><li>结论：约需 <strong>2<sup>43</sup></strong> 个明密文对可破 DES。</li></ul></li><li><span class="tag tag-kao">考点</span>非线性度为什么重要：若明文与密文呈 <i class="m">n</i> 维<strong>线性</strong>关系（系数为密钥），只需 <strong><i class="m">n</i></strong> 个明密文对即可破密钥；若为 <i class="m">r</i> 次函数关系则需 <i class="m">n</i><sup><i class="m">r</i></sup> 个；但若"非常逼近"线性关系，<i class="m">n</i> 个对就"基本上"能破。故 <i class="m">S</i> 盒必须高非线性度、低差分均匀度，且足够轮数。</li></ul>
+</section>
+</div>
+<div class="chapter" id="ch4">
+<h2><span class="num">四、</span><span>公钥密码<span class="h2s">数论·RSA·ElGamal·ECC</span></span></h2>
+<section class="sec" id="sec4-1">
+<h3><span class="h3n">4.1</span><span>数学基础：群、环、域</span></h3>
+<ul><li><span class="tag tag-must">必背</span><strong>群 (<i class="m">G</i>,·)</strong> 四个条件：封闭性、结合律、有单位元 <i class="m">e</i>、每个元素有逆元；再加<strong>交换律</strong>即为 <strong>Abel 群（交换群）</strong>。</li><li>单位元与逆元唯一；(<i class="m">a</i><sup>−1</sup>)<sup>−1</sup>=<i class="m">a</i>，(ab)<sup>−1</sup>=<i class="m">b</i><sup>−1</sup><i class="m">a</i><sup>−1</sup>；<i class="m">a</i><sup><i class="m">n</i></sup>·<i class="m">a</i><sup><i class="m">m</i></sup>=<i class="m">a</i><sup><i class="m">n</i>+<i class="m">m</i></sup>，(<i class="m">a</i><sup><i class="m">n</i></sup>)<sup><i class="m">m</i></sup>=<i class="m">a</i><sup>nm</sup>。</li><li><span class="tag tag-kao">考点</span><strong>元素阶 ord(<i class="m">a</i>)</strong>：使 <i class="m">a</i><sup><i class="m">n</i></sup>=<i class="m">e</i> 的最小正整数 <i class="m">n</i>；<i class="m">a</i><sup><i class="m">m</i></sup>=<i class="m">e</i> ⟺ ord(<i class="m">a</i>) | <i class="m">m</i>；ord(<i class="m">a</i><sup><i class="m">k</i></sup>)=<i class="m">n</i>/gcd(<i class="m">k</i>,<i class="m">n</i>)。</li><li><span class="tag tag-kao">考点</span><strong>循环群 <i class="m">G</i>=⟨<i class="m">a</i>⟩</strong>：每个元素都是 <i class="m">a</i> 的幂；<i class="m">n</i> 阶循环群有 <strong>φ(<i class="m">n</i>)</strong> 个生成元；循环群的子群仍循环；素数阶群必循环，且任意非单位元都是生成元。</li><li><span class="tag tag-kao">考点</span><strong>拉格朗日定理</strong>：|<i class="m">G</i>|=[<i class="m">G</i>:<i class="m">H</i>]·|<i class="m">H</i>|，即子群的阶必整除群的阶，由此 <i class="m">a</i><sup>|<i class="m">G</i>|</sup>=<i class="m">e</i>。</li><li><span class="tag tag-must">必背</span><strong>环 (<i class="m">R</i>,+,·)</strong>：对加法是 Abel 群、对乘法是半群、乘法对加法满足分配律。乘法可交换为<strong>交换环</strong>，有乘法单位元为<strong>含幺环</strong>。</li><li>零因子：非零元 <i class="m">a</i>,<i class="m">b</i> 使 ab=0；<span class="tag tag-must">必背</span><strong>整环</strong> = 含幺交换环且无零因子；<strong>除环</strong> = 非零元全体对乘法成群；<span class="tag tag-must">必背</span><strong>域</strong> = 可交换的除环。</li><li><span class="tag tag-must">必背</span><strong><i class="m">Z</i><sub><i class="m">m</i></sub> 是域 ⟺ <i class="m">m</i> 为素数</strong>；<i class="m">m</i> 为合数时 <i class="m">Z</i><sub><i class="m">m</i></sub> 有零因子，只是含幺交换环，既不是整环也不是域。</li><li><span class="tag tag-must">必背</span><strong>有限域 GF(<i class="m">p</i>)</strong>：<i class="m">p</i> 为素数，{0,1,…,<i class="m">p</i>−1} 关于模 <i class="m">p</i> 加乘构成 <i class="m">p</i> 元域；有限域元素个数必为素数幂 <i class="m">p</i><sup><i class="m">n</i></sup>。</li><li><span class="tag tag-kao">考点</span>GF(<i class="m">p</i>)* = GF(<i class="m">p</i>)\{0} 是 <i class="m">p</i>−1 阶循环群，<strong>本原元（生成元）共 φ(<i class="m">p</i>−1) 个</strong>；用本原元 <i class="m">g</i> 可生成整个乘法群——这是 DH/ElGamal 的前提。</li></ul>
+</section>
+<section class="sec" id="sec4-2">
+<h3><span class="h3n">4.2</span><span>模运算与四大定理</span></h3>
+<ul><li>同余：<i class="m">a</i> ≡ <i class="m">b</i> (mod <i class="m">n</i>) ⟺ <i class="m">n</i> | (<i class="m">a</i>−<i class="m">b</i>)；模 <i class="m">n</i> 的完全剩余系有 <i class="m">n</i> 个元素，既约剩余系有 φ(<i class="m">n</i>) 个。</li><li><span class="tag tag-must">必背</span><strong>欧几里得算法</strong>求 gcd；<strong>扩展欧几里得</strong>求 <i class="m">s</i>,<i class="m">t</i> 使 <strong>as+bt=gcd(<i class="m">a</i>,<i class="m">b</i>)</strong>。</li><li><span class="tag tag-must">必背</span><strong>模逆元</strong>：<i class="m">a</i> 在模 <i class="m">n</i> 下可逆 ⟺ <strong>gcd(<i class="m">a</i>,<i class="m">n</i>)=1</strong>；逆元由扩展欧几里得直接给出（as+nt=1 ⟹ <i class="m">a</i><sup>−1</sup>≡<i class="m">s</i> (mod <i class="m">n</i>)）。</li><li><span class="tag tag-must">必背</span><strong>费马小定理</strong>：<i class="m">p</i> 为素数且 <i class="m">p</i>∤<i class="m">a</i> ⟹ <i class="m">a</i><sup><i class="m">p</i>−1</sup>≡1 (mod <i class="m">p</i>)；等价形式 <i class="m">a</i><sup><i class="m">p</i></sup>≡<i class="m">a</i> (mod <i class="m">p</i>) 对一切 <i class="m">a</i> 成立。</li><li>推论（求逆元）：<i class="m">a</i><sup>−1</sup> ≡ <i class="m">a</i><sup><i class="m">p</i>−2</sup> (mod <i class="m">p</i>)，<strong>仅当模数为素数</strong>——仿射密码模 26 是合数，不能用。</li><li><span class="tag tag-must">必背</span><strong>欧拉定理</strong>：gcd(<i class="m">a</i>,<i class="m">n</i>)=1 ⟹ <i class="m">a</i><sup>φ(<i class="m">n</i>)</sup> ≡ 1 (mod <i class="m">n</i>)。它是 <strong>RSA 正确性的核心</strong>。</li><li><span class="tag tag-must">必背</span><strong>欧拉函数</strong> φ(<i class="m">n</i>) = 1..<i class="m">n</i> 中与 <i class="m">n</i> 互素的个数；φ(<i class="m">p</i>)=<i class="m">p</i>−1，φ(<i class="m">p</i><sup><i class="m">k</i></sup>)=<i class="m">p</i><sup><i class="m">k</i></sup>−<i class="m">p</i><sup><i class="m">k</i>−1</sup>，<strong>φ(pq)=(<i class="m">p</i>−1)(<i class="m">q</i>−1)</strong>；φ 为积性函数。</li><li><span class="tag tag-must">必背</span><strong>中国剩余定理（CRT）</strong>：<i class="m">n</i><sub>1</sub>…<i class="m">n</i><sub><i class="m">k</i></sub> 两两互素，<i class="m">N</i>=∏<i class="m">n</i><sub><i class="m">i</i></sub>，则同余方程组模 <i class="m">N</i> 有唯一解</li></ul>
+<div class="formula"><i class="m">x</i> ≡ <span class="bigop"><span class="up"><i class="m">k</i></span><span class="sig">Σ</span><span class="lo"><i class="m">i</i>=1</span></span> <i class="m">a</i><sub><i class="m">i</i></sub><i class="m">M</i><sub><i class="m">i</i></sub>(<i class="m">M</i><sub><i class="m">i</i></sub><sup>−1</sup> mod <i class="m">n</i><sub><i class="m">i</i></sub>) (mod <i class="m">N</i>)，<i class="m">M</i><sub><i class="m">i</i></sub> = <span class="frac"><span class="fn"><i class="m">N</i></span><span class="fd"><i class="m">n</i><sub><i class="m">i</i></sub></span></span></div>
+<ul><li><span class="tag tag-kao">考点</span>CRT 的两大用途：<strong>Rabin 解密</strong>（合并 4 个根）、<strong>RSA 解密加速</strong>。</li><li><span class="tag tag-must">必背</span><strong>离散对数</strong>：<i class="m">p</i> 素数，<i class="m">g</i> 为本原元，<i class="m">y</i> ≡ <i class="m">g</i><sup><i class="m">x</i></sup> (mod <i class="m">p</i>)，则 <i class="m">x</i> = log<sub><i class="m">g</i></sub> <i class="m">y</i> 唯一到 mod ord(<i class="m">g</i>)；正向模幂容易，反向求 <i class="m">x</i> 困难。</li><li><span class="tag tag-kao">考点</span><strong>二次剩余</strong>：<i class="m">a</i> 是模 <i class="m">p</i> 的二次剩余 ⟺ <i class="m">x</i><sup>2</sup>≡<i class="m">a</i> 有解 ⟺ <strong><i class="m">a</i><sup>(<i class="m">p</i>−1)/2</sup> ≡ 1</strong>（欧拉判别法），非剩余时该幂 ≡ −1；模 <i class="m">p</i> 的二次剩余共 (<i class="m">p</i>−1)/2 个。</li></ul>
+</section>
+<section class="sec" id="sec4-3">
+<h3><span class="h3n">4.3</span><span>单向函数、陷门与公钥设计原理</span></h3>
+<ul><li><span class="tag tag-must">必背</span><strong>单向函数</strong> <i class="m">f</i>：给定 <i class="m">x</i> 计算 <i class="m">f</i>(<i class="m">x</i>) 容易；给定 <i class="m">f</i>(<i class="m">x</i>) 反求 <i class="m">x</i> 在计算上不可行。</li><li><span class="tag tag-must">必背</span><strong>陷门单向函数</strong>：不知道陷门信息时求逆极难；<strong>知道陷门后求逆容易</strong>。</li><li><span class="tag tag-must">必背</span><strong>公钥密码的设计原理就是陷门单向函数</strong>：正向（公钥）用于加密/验签，陷门（私钥）用于解密/签名。</li><li>典型实例：离散对数、大整数分解、背包（子集和）、格上最短向量。</li><li><span class="tag tag-must">必背</span>公钥加密：<i class="m">c</i> = <i class="m">E</i><sub><i class="m">P</i></sub><i class="m">K</i>(<i class="m">m</i>)，<i class="m">m</i> = <i class="m">D</i><sub><i class="m">S</i></sub><i class="m">K</i>(<i class="m">c</i>)；公钥公开、私钥自留。</li><li><span class="tag tag-must">必背</span>公私钥用途必须分清：<strong>公钥用于加密与验证签名；私钥用于解密与生成签名</strong>。RSA 数学上"私钥运算"与"公钥运算"互为逆运算，所以同一对密钥既加密又签名会导致<strong>用途混淆与交叉攻击</strong>（例如把签名当密文解出有意义信息），实际系统要求加密密钥与签名密钥分开。</li><li><span class="tag tag-kao">考点</span>公钥体制解决了<strong>密钥分配</strong>（<i class="m">n</i> 个用户只需 <i class="m">n</i> 对密钥，而非 <i class="m">n</i>(<i class="m">n</i>−1)/2 个对称密钥）并支持<strong>数字签名</strong>；代价是速度慢约千倍，故实际用混合加密。</li><li><span class="tag tag-err">易错</span>公钥方案不需要保密信道，但<strong>公钥本身的分发必须认证</strong>（否则被替换 → 中间人攻击）。</li></ul>
+</section>
+<section class="sec" id="sec4-4">
+<h3><span class="h3n">4.4</span><span>三大数学困难问题</span></h3>
+<div class="tbl-wrap"><table><thead><tr><th>困难问题</th><th>内容</th><th>最好算法</th><th>支撑算法</th></tr></thead><tbody><tr><td>大整数分解 FAC</td><td>已知 <i class="m">n</i>=pq 求 <i class="m">p</i>,<i class="m">q</i></td><td>数域筛 NFS，亚指数</td><td>RSA、Rabin</td></tr><tr><td>离散对数 DL</td><td>已知 <i class="m">g</i>、<i class="m">g</i><sup><i class="m">x</i></sup>、<i class="m">p</i> 求 <i class="m">x</i></td><td>指数演算（亚指数）、BSGS <i class="m">O</i>(√<i class="m">p</i>)、Pohlig-Hellman（<i class="m">p</i>−1 光滑时极快）</td><td>ElGamal、DH、DSA、Schnorr</td></tr><tr><td>椭圆曲线离散对数 ECDLP</td><td>已知 <i class="m">P</i>、<i class="m">Q</i>=kP 求 <i class="m">k</i></td><td>一般曲线只有 Pollard-ρ 的 <strong><i class="m">O</i>(√<i class="m">n</i>)</strong>，无亚指数算法</td><td>ECDH、EC-ElGamal、ECDSA、SM2</td></tr></tbody></table></div>
+<ul><li><span class="tag tag-must">必背</span>安全强度对照：<strong>160 位 ECC ≈ 1024 位 RSA</strong>，224≈2048，256≈3072，320≈5120，600≈21000。</li><li><span class="tag tag-kao">考点</span>参数要求：<i class="m">p</i>−1 必须含大素因子，否则 Pohlig-Hellman 可解；RSA 的 <i class="m">n</i> 至少 1024 位（现用 2048/3072）。</li></ul>
+</section>
+<section class="sec" id="sec4-5">
+<h3><span class="h3n">4.5</span><span>RSA 密码体制</span></h3>
+<ul><li><span class="tag tag-must">必背</span>密钥生成：<ol><li>选两个大素数 <i class="m">p</i>、<i class="m">q</i>（各约 <i class="m">n</i>/2 位）；</li><li>计算 <i class="m">n</i> = pq，φ(<i class="m">n</i>) = (<i class="m">p</i>−1)(<i class="m">q</i>−1)；</li><li>选 <i class="m">e</i> 使 1&lt;<i class="m">e</i>&lt;φ(<i class="m">n</i>) 且 <strong>gcd(<i class="m">e</i>,φ(<i class="m">n</i>))=1</strong>；</li><li>求 <strong><i class="m">d</i> ≡ <i class="m">e</i><sup>−1</sup> mod φ(<i class="m">n</i>)</strong>（即 ed ≡ 1 mod φ(<i class="m">n</i>)）；</li><li>公钥 (<i class="m">n</i>,<i class="m">e</i>)，私钥 <i class="m">d</i>（<i class="m">p</i>、<i class="m">q</i> 必须保密或销毁）。</li></ol></li><li><span class="tag tag-must">必背</span>加密 <strong><i class="m">c</i> ≡ <i class="m">m</i><sup><i class="m">e</i></sup> (mod <i class="m">n</i>)</strong>（0&lt;<i class="m">m</i>&lt;<i class="m">n</i>）；解密 <strong><i class="m">m</i> ≡ <i class="m">c</i><sup><i class="m">d</i></sup> (mod <i class="m">n</i>)</strong>。</li><li><span class="tag tag-must">必背</span>正确性：<i class="m">c</i><sup><i class="m">d</i></sup> = <i class="m">m</i><sup>ed</sup> = <i class="m">m</i><sup>1+<i class="m">k</i>φ(<i class="m">n</i>)</sup> = <i class="m">m</i>·(<i class="m">m</i><sup>φ(<i class="m">n</i>)</sup>)<sup><i class="m">k</i></sup> ≡ <i class="m">m</i> (mod <i class="m">n</i>)（gcd(<i class="m">m</i>,<i class="m">n</i>)=1 时用欧拉定理）。若 gcd(<i class="m">m</i>,<i class="m">n</i>)≠1，则 <i class="m">m</i> 是 <i class="m">p</i> 或 <i class="m">q</i> 的倍数，分别模 <i class="m">p</i>、<i class="m">q</i> 验证再用 CRT 合并，结论仍成立。</li><li><span class="tag tag-must">必背</span>安全性归结：已知 (<i class="m">n</i>,<i class="m">e</i>) 求 <i class="m">d</i> 需先知 φ(<i class="m">n</i>)，而由 <i class="m">n</i> 求 φ(<i class="m">n</i>) <strong>等价于分解 <i class="m">n</i></strong>，故 RSA 安全于大整数分解。</li><li><span class="tag tag-err">易错</span>方向要写对：<strong>分解 <i class="m">n</i> ⟹ 攻破 RSA；但 RSA 求逆是否等价于分解尚未证明</strong>——所以 RSA 只是"相信"安全，Rabin 才是"可证明"等价。</li><li><span class="tag tag-must">必背</span>参数选择：<i class="m">p</i>、<i class="m">q</i> 等长且 |<i class="m">p</i>−<i class="m">q</i>| 足够大；<i class="m">p</i>−1、<i class="m">q</i>−1 各含大素因子；用强素数；不同用户绝不共用 <i class="m">n</i>。</li><li><span class="tag tag-must">必背</span><i class="m">e</i> 常取 <strong>65537 = 2<sup>16</sup>+1</strong>：二进制只有两个 1，模幂只需 16 次平方 + 1 次乘法，又快又能避开小指数攻击。</li><li><i class="m">d</i> 不能太小（<i class="m">d</i> &gt; <i class="m">n</i><sup>1/4</sup>），否则受 Wiener 连分数攻击。</li></ul>
+</section>
+<section class="sec" id="sec4-6">
+<h3><span class="h3n">4.6</span><span>RSA 的解密加速与典型攻击</span></h3>
+<ul><li><span class="tag tag-must">必背</span><strong>CRT 加速解密</strong>（约 4 倍）：</li></ul>
+<div class="formula"><i class="m">d</i><sub><i class="m">p</i></sub> = <i class="m">d</i> mod (<i class="m">p</i>−1)，<i class="m">d</i><sub><i class="m">q</i></sub> = <i class="m">d</i> mod (<i class="m">q</i>−1)</div>
+<div class="formula"><i class="m">m</i><sub><i class="m">p</i></sub> = <i class="m">c</i><sup><i class="m">d</i><sub><i class="m">p</i></sub></sup> mod <i class="m">p</i>，<i class="m">m</i><sub><i class="m">q</i></sub> = <i class="m">c</i><sup><i class="m">d</i><sub><i class="m">q</i></sub></sup> mod <i class="m">q</i></div>
+<div class="formula"><i class="m">h</i> = <i class="m">q</i><sub>inv</sub>·(<i class="m">m</i><sub><i class="m">p</i></sub> − <i class="m">m</i><sub><i class="m">q</i></sub>) mod <i class="m">p</i>，<i class="m">m</i> = <i class="m">m</i><sub><i class="m">q</i></sub> + <i class="m">h</i>·<i class="m">q</i> mod <i class="m">n</i></div>
+<p>原理：<i class="m">p</i>、<i class="m">q</i> 只有 <i class="m">n</i> 的一半长，模幂长度减半后单次约为原来的 1/8，两次合并约 1/4。</p>
+<ul><li><span class="tag tag-must">必背</span><strong>低指数/广播攻击（<i class="m">H</i>åstad）</strong>：同一 <i class="m">m</i> 用相同小 <i class="m">e</i> 发给 <i class="m">e</i> 个互素模数 <i class="m">n</i><sub><i class="m">i</i></sub>，用 CRT 求出 <i class="m">m</i><sup><i class="m">e</i></sup> mod ∏<i class="m">n</i><sub><i class="m">i</i></sub>；因 <i class="m">m</i><sup><i class="m">e</i></sup> &lt; ∏<i class="m">n</i><sub><i class="m">i</i></sub>，直接开 <i class="m">e</i> 次方即得 <i class="m">m</i>。短消息 <i class="m">m</i><sup><i class="m">e</i></sup>&lt;<i class="m">n</i> 时更是直接开方。</li><li><span class="tag tag-must">必背</span><strong>公共模攻击</strong>：两用户共用 <i class="m">n</i>、不同 (<i class="m">e</i><sub>1</sub>,<i class="m">e</i><sub>2</sub>) 且 gcd(<i class="m">e</i><sub>1</sub>,<i class="m">e</i><sub>2</sub>)=1，用扩展欧几里得求 re<sub>1</sub>+se<sub>2</sub>=1，则 <strong><i class="m">m</i> ≡ <i class="m">c</i><sub>1</sub><sup><i class="m">r</i></sup>·<i class="m">c</i><sub>2</sub><sup><i class="m">s</i></sup> (mod <i class="m">n</i>)</strong>（负指数先求逆元）。</li><li><span class="tag tag-kao">考点</span><strong>乘法同态</strong>漏洞：<i class="m">c</i> ≡ <i class="m">c</i><sub>1</sub><i class="m">c</i><sub>2</sub> 则 <i class="m">m</i> ≡ <i class="m">m</i><sub>1</sub><i class="m">m</i><sub>2</sub>，可被用于伪造与选择密文攻击；用 Hash/OAEP 填充克服。</li><li>其他攻击：可能字攻击（明文空间小逐个加密比对，用随机填充/OAEP 对抗）、Coppersmith（已知部分明文）、计时攻击、CRT 故障攻击（一次错误结果即可分解 <i class="m">n</i>）。</li><li>防御总结：<strong>大 <i class="m">e</i>（65537）+ OAEP 填充 + 每用户独立 <i class="m">n</i> + 不共模</strong>。</li></ul>
+</section>
+<figure class="note-fig">
+<img src="assets/note-12.jpg" alt="第 27 页 · RSA 小数值例题：n=15、e=3 的加密全过程" loading="lazy" decoding="async" width="950" height="1487">
+<figcaption><span class="fign">笔记</span><span>第 27 页 · RSA 小数值例题：<i class="m">n</i>=15、<i class="m">e</i>=3 的加密全过程</span><span class="zoom">点击放大</span></figcaption>
+</figure>
+<section class="sec" id="sec4-7">
+<h3><span class="h3n">4.7</span><span>Rabin 密码体制</span></h3>
+<ul><li><span class="tag tag-must">必背</span>密钥：选 <i class="m">p</i> ≡ <i class="m">q</i> ≡ <strong>3 (mod 4)</strong>，<i class="m">n</i>=pq；公钥 <i class="m">n</i>，私钥 (<i class="m">p</i>,<i class="m">q</i>)。</li><li><span class="tag tag-must">必背</span>加密：<strong><i class="m">c</i> ≡ <i class="m">m</i><sup>2</sup> (mod <i class="m">n</i>)</strong>（没有指数，只有平方）。</li><li><span class="tag tag-must">必背</span>解密：<i class="m">m</i><sub><i class="m">p</i></sub> ≡ <i class="m">c</i><sup>(<i class="m">p</i>+1)/4</sup> (mod <i class="m">p</i>)，<i class="m">m</i><sub><i class="m">q</i></sub> ≡ <i class="m">c</i><sup>(<i class="m">q</i>+1)/4</sup> (mod <i class="m">q</i>)；因 <i class="m">p</i>、<i class="m">q</i> ≡ 3 mod 4 故 (<i class="m">p</i>+1)/4 为整数，这两个幂直接给出模 <i class="m">p</i>、模 <i class="m">q</i> 的平方根，再用 CRT 组合。</li><li><span class="tag tag-must">必背</span><strong>4 个根</strong>：<i class="m">x</i><sup>2</sup>≡<i class="m">c</i> (mod <i class="m">n</i>) 恰有 4 个解，构成为 (<i class="m">m</i><sub><i class="m">p</i></sub>,<i class="m">m</i><sub><i class="m">q</i></sub>)、(<i class="m">m</i><sub><i class="m">p</i></sub>,<i class="m">q</i>−<i class="m">m</i><sub><i class="m">q</i></sub>)、(<i class="m">p</i>−<i class="m">m</i><sub><i class="m">p</i></sub>,<i class="m">m</i><sub><i class="m">q</i></sub>)、(<i class="m">p</i>−<i class="m">m</i><sub><i class="m">p</i></sub>,<i class="m">q</i>−<i class="m">m</i><sub><i class="m">q</i></sub>)；两两成对，<strong>和为 <i class="m">n</i></strong>。</li><li><span class="tag tag-must">必背</span>消歧（解密不唯一）：加密前加<strong>冗余</strong>（固定尾缀、校验位、消息编号或时间戳），解密后只保留冗余合法者；或用 Rabin-Williams 型可验证填充。</li><li><span class="tag tag-must">必背</span>安全性：当 <i class="m">p</i> ≡ <i class="m">q</i> ≡ 3 (mod 4) 时，求 <i class="m">x</i><sup>2</sup>≡<i class="m">a</i> (mod <i class="m">n</i>) 与<strong>分解 <i class="m">n</i> 等价</strong>，故 Rabin 的安全性可证明等价于大整数分解——<strong>比 RSA 更强</strong>。</li><li>代价：解密不唯一、需冗余、抗选择密文弱；若用于签名必须先 Hash。</li></ul>
+</section>
+<section class="sec" id="sec4-8">
+<h3><span class="h3n">4.8</span><span>ElGamal 密码体制</span></h3>
+<ul><li><span class="tag tag-must">必背</span>密钥：选大素数 <i class="m">p</i>、本原元 <i class="m">g</i>，私钥 <i class="m">x</i>（1&lt;<i class="m">x</i>&lt;<i class="m">p</i>−1），公钥 <strong><i class="m">y</i> ≡ <i class="m">g</i><sup><i class="m">x</i></sup> (mod <i class="m">p</i>)</strong>。</li><li><span class="tag tag-must">必背</span>加密：选随机数 <i class="m">k</i>，<strong><i class="m">C</i><sub>1</sub> ≡ <i class="m">g</i><sup><i class="m">k</i></sup> (mod <i class="m">p</i>)</strong>，<strong><i class="m">C</i><sub>2</sub> ≡ <i class="m">m</i>·<i class="m">y</i><sup><i class="m">k</i></sup> (mod <i class="m">p</i>)</strong>，密文为二元组 (<i class="m">C</i><sub>1</sub>,<i class="m">C</i><sub>2</sub>)。</li><li><span class="tag tag-must">必背</span>解密：<strong><i class="m">m</i> ≡ <i class="m">C</i><sub>2</sub>·(<i class="m">C</i><sub>1</sub><sup><i class="m">x</i></sup>)<sup>−1</sup> (mod <i class="m">p</i>)</strong>；因为 <i class="m">C</i><sub>2</sub>/(<i class="m">C</i><sub>1</sub><sup><i class="m">x</i></sup>)=<i class="m">m</i>·<i class="m">g</i><sup>xk</sup>/<i class="m">g</i><sup>kx</sup>=<i class="m">m</i>。</li><li><span class="tag tag-must">必背</span><strong>概率（随机化）加密</strong>：同一明文因 <i class="m">k</i> 不同而密文不同，可抵抗可能字攻击，在 DDH 假设下语义安全；代价是<strong>密文膨胀 2 倍</strong>。</li><li><span class="tag tag-err">易错</span><i class="m">k</i> 必须每次新取且保密：<strong>重用 <i class="m">k</i></strong> 会泄漏 <i class="m">m</i><sub>1</sub>/<i class="m">m</i><sub>2</sub>（由 <i class="m">C</i><sub>2</sub>/<i class="m">C</i><sub>2</sub>′ 直接得比值）；<strong><i class="m">k</i> 本身泄漏</strong>则那条密文可被直接解出（<i class="m">m</i> = <i class="m">C</i><sub>2</sub>·(<i class="m">y</i><sup><i class="m">k</i></sup>)<sup>−1</sup>），但并不能由此求出私钥 <i class="m">x</i>——求 <i class="m">x</i> 仍需解离散对数（签名体制里 <i class="m">k</i> 泄漏才会直接泄露私钥）。</li><li>安全性基于 CDH/离散对数：若敌手能求 <i class="m">x</i>=log<sub><i class="m">g</i></sub> <i class="m">y</i>，即可像接收方一样解密。</li><li>缺点：密文膨胀、要求 <i class="m">m</i>&lt;<i class="m">p</i>、计算量大，实际常作为 KEM 与对称加密配合。</li></ul>
+</section>
+<figure class="note-fig">
+<img src="assets/note-13.jpg" alt="第 32 页 · ElGamal 体制：密钥产生、加密与解密" loading="lazy" decoding="async" width="950" height="1272">
+<figcaption><span class="fign">笔记</span><span>第 32 页 · ElGamal 体制：密钥产生、加密与解密</span><span class="zoom">点击放大</span></figcaption>
+</figure>
+<section class="sec" id="sec4-9">
+<h3><span class="h3n">4.9</span><span>Diffie-Hellman 密钥交换与中间人攻击</span></h3>
+<ul><li><span class="tag tag-must">必背</span>公开参数：大素数 <i class="m">p</i>、本原元 <i class="m">g</i>。<i class="m">A</i> 选私钥 <i class="m">a</i>，<i class="m">B</i> 选私钥 <i class="m">b</i>。</li><li><span class="tag tag-must">必背</span>流程：</li></ul>
+<div class="formula"><i class="m">A</i>→<i class="m">B</i>: <i class="m">X</i> = <i class="m">g</i><sup><i class="m">a</i></sup> mod <i class="m">p</i>，<i class="m">B</i>→<i class="m">A</i>: <i class="m">Y</i> = <i class="m">g</i><sup><i class="m">b</i></sup> mod <i class="m">p</i></div>
+<div class="formula"><i class="m">A</i>: <i class="m">K</i> = <i class="m">Y</i><sup><i class="m">a</i></sup> = <i class="m">g</i><sup>ab</sup>，<i class="m">B</i>: <i class="m">K</i> = <i class="m">X</i><sup><i class="m">b</i></sup> = <i class="m">g</i><sup>ab</sup></div>
+<ul><li><span class="tag tag-must">必背</span>双方从未传输 <i class="m">a</i>、<i class="m">b</i> 或 <i class="m">K</i> 本身，<i class="m">K</i> 靠数学巧合"算出来"。</li><li><span class="tag tag-must">必背</span>安全性基于 <strong>CDH</strong>：已知 <i class="m">g</i>、<i class="m">g</i><sup><i class="m">a</i></sup>、<i class="m">g</i><sup><i class="m">b</i></sup> 求 <i class="m">g</i><sup>ab</sup> 困难；若离散对数可解则 CDH 可解。</li><li><span class="tag tag-kao">考点</span>CDH 与 DDH：<strong>CDH 是计算问题</strong>（求 <i class="m">g</i><sup>ab</sup>）；<strong>DDH 是判定问题</strong>（区分 <i class="m">g</i><sup>ab</sup> 与随机 <i class="m">g</i><sup><i class="m">c</i></sup>）。DDH 不比 CDH 难；有双线性对时 DDH 易解而 CDH 仍难。</li><li><span class="tag tag-must">必背</span><strong>中间人攻击（MITM）</strong>：Oscar 截获双方公钥，分别用自己的 <i class="m">g</i><sup><i class="m">o</i></sup> 替换，于是与 <i class="m">A</i> 共享 <i class="m">g</i><sup>ao</sup>、与 <i class="m">B</i> 共享 <i class="m">g</i><sup>ob</sup>，转发时先解密再重加密，双方全不知情。</li><li><span class="tag tag-must">必背</span>MITM 的本质：<strong>替换了双方公钥</strong>；DH 本身不认证身份，故不能抗主动攻击。</li><li><span class="tag tag-must">必背</span>防范：公钥需认证（CA 证书 / PKI / 预共享指纹）、静态 DH 加签名（STS 协议）、口令认证密钥交换 PAKE、比对短认证串。</li><li><span class="tag tag-kao">考点</span>临时（Ephemeral）DH 提供<strong>前向保密</strong>：每次会话新生成 <i class="m">a</i>、<i class="m">b</i>，长期密钥泄露也不影响历史会话；静态 DH 无前向保密。</li><li>认证信道只解决"公钥属于谁"，不解决"对方是否在线"，故仍需随机数/时戳防重放。</li></ul>
+</section>
+<section class="sec" id="sec4-10">
+<h3><span class="h3n">4.10</span><span>椭圆曲线：方程与点运算</span></h3>
+<ul><li><span class="tag tag-must">必背</span>素域上的曲线：<strong><i class="m">y</i><sup>2</sup> ≡ <i class="m">x</i><sup>3</sup> + ax + <i class="m">b</i> (mod <i class="m">p</i>)</strong>，<i class="m">p</i>&gt;3 为素数，判别式 <strong>4<i class="m">a</i><sup>3</sup>+27<i class="m">b</i><sup>2</sup> ≠ 0</strong>（保证无重根）；曲线上的点加无穷远点 <i class="m">O</i> 关于"加法"构成 <strong>Abel 群</strong>。</li><li><span class="tag tag-must">必背</span>点加（<i class="m">P</i>≠<i class="m">Q</i>）：λ = (<i class="m">y</i><sub>2</sub>−<i class="m">y</i><sub>1</sub>)/(<i class="m">x</i><sub>2</sub>−<i class="m">x</i><sub>1</sub>) mod <i class="m">p</i>；<i class="m">x</i><sub>3</sub> = λ<sup>2</sup>−<i class="m">x</i><sub>1</sub>−<i class="m">x</i><sub>2</sub>；<i class="m">y</i><sub>3</sub> = λ(<i class="m">x</i><sub>1</sub>−<i class="m">x</i><sub>3</sub>)−<i class="m">y</i><sub>1</sub>。</li><li><span class="tag tag-must">必背</span>倍点（<i class="m">P</i>=<i class="m">Q</i>）：λ = (3<i class="m">x</i><sub>1</sub><sup>2</sup>+<i class="m">a</i>)/(2<i class="m">y</i><sub>1</sub>) mod <i class="m">p</i>，<i class="m">x</i><sub>3</sub>、<i class="m">y</i><sub>3</sub> 用同一组公式。</li><li>单位元是无穷远点 <i class="m">O</i>；<i class="m">P</i>+(−<i class="m">P</i>)=<i class="m">O</i>，其中 −<i class="m">P</i>=(<i class="m">x</i><sub>1</sub>,−<i class="m">y</i><sub>1</sub>)。</li><li>标量乘 kP 用"<strong>倍点—加法</strong>"（double-and-add）链实现，只需 <i class="m">O</i>(log <i class="m">k</i>) 次点运算：kP 容易算，反求 <i class="m">k</i> 困难。</li><li><span class="tag tag-must">必背</span><strong>ECDLP</strong>：已知 <i class="m">P</i> 与 <i class="m">Q</i>=kP 求 <i class="m">k</i>；一般曲线最好算法只有 Pollard-ρ 的 <strong><i class="m">O</i>(√<i class="m">n</i>)</strong>，无亚指数算法，故密钥可短。</li><li><span class="tag tag-kao">考点</span>曲线禁忌：避开<strong>超奇异曲线</strong>（MOV 攻击把 ECDLP 归约到 GF(<i class="m">p</i><sup><i class="m">k</i></sup>) 的 DL）、避开<strong>异常曲线</strong>（#<i class="m">E</i>=<i class="m">p</i>，SSSA 可线性时间求解）；基点阶须为大素数且 ≥160 位（现 ≥256）。</li><li><span class="tag tag-kao">考点</span>例：<i class="m">E</i>: <i class="m">y</i><sup>2</sup>=<i class="m">x</i><sup>3</sup>+<i class="m">x</i>+6 over GF(11)，<i class="m">G</i>=(2,7)；2<i class="m">G</i> 的 λ=(3·2<sup>2</sup>+1)/(2·7)=2/3 ≡ 8，得 2<i class="m">G</i>=(5,2)；3<i class="m">G</i> 得 (8,3)；该曲线共 13 个点，<i class="m">G</i> 的阶为 13。</li></ul>
+</section>
+<figure class="note-fig">
+<img src="assets/note-14.jpg" alt="第 29 页 · 椭圆曲线的两个例子与几何加法" loading="lazy" decoding="async" width="950" height="1459">
+<figcaption><span class="fign">笔记</span><span>第 29 页 · 椭圆曲线的两个例子与几何加法</span><span class="zoom">点击放大</span></figcaption>
+</figure>
+<section class="sec" id="sec4-11">
+<h3><span class="h3n">4.11</span><span>ECC 上的 DH 与 ElGamal</span></h3>
+<ul><li><span class="tag tag-must">必背</span>ECDH：公开曲线与基点 <i class="m">G</i>；<i class="m">A</i> 发 <i class="m">P</i><sub><i class="m">A</i></sub>=aG，<i class="m">B</i> 发 <i class="m">P</i><sub><i class="m">B</i></sub>=bG；<strong>共享点 <i class="m">K</i> = aP<sub><i class="m">B</i></sub> = bP<sub><i class="m">A</i></sub> = abG</strong>，取其 <strong><i class="m">x</i> 坐标</strong>作会话密钥。</li><li><span class="tag tag-must">必背</span>EC-ElGamal：私钥 <i class="m">d</i>，公钥 <strong><i class="m">Q</i> = dG</strong>；选随机 <i class="m">k</i>，<strong><i class="m">C</i><sub>1</sub> = kG，<i class="m">C</i><sub>2</sub> = <i class="m">P</i><sub><i class="m">m</i></sub> + kQ</strong>；解密 <strong><i class="m">P</i><sub><i class="m">m</i></sub> = <i class="m">C</i><sub>2</sub> − dC<sub>1</sub></strong>。</li><li><span class="tag tag-must">必背</span>明文嵌入（Koblitz 编码）：取参数 <i class="m">K</i>，令 <strong><i class="m">x</i> = mK + <i class="m">j</i></strong>（<i class="m">j</i>=0,1,…,<i class="m">K</i>−1），逐个试 <i class="m">x</i><sup>3</sup>+ax+<i class="m">b</i> 是否为模 <i class="m">p</i> 的<strong>二次剩余</strong>，找到即取 <i class="m">y</i> 为其平方根，得 <i class="m">P</i><sub><i class="m">m</i></sub>=(<i class="m">x</i>,<i class="m">y</i>)。<ul><li>解码：<strong><i class="m">m</i> = <i class="m">x</i> div <i class="m">K</i></strong>（<i class="m">x</i> 除以 <i class="m">K</i> 取整）（余下 <i class="m">j</i> 丢弃）；每个 <i class="m">j</i> 成功率约 1/2，<i class="m">K</i> 足够大时几乎必成功。</li></ul></li><li><span class="tag tag-err">易错</span>ECC 的"点"不能直接当明文，必须先编码成曲线点，这是 EC-ElGamal 与整数版 ElGamal 最大的操作差异。</li></ul>
+</section>
+<section class="sec" id="sec4-12">
+<h3><span class="h3n">4.12</span><span>ECC 与 RSA 的对比、SM2</span></h3>
+<ul><li><span class="tag tag-must">必背</span>同等安全下 ECC 密钥短得多：160 vs 1024、224 vs 2048、256 vs 3072、320 vs 5120、600 vs 21000。</li><li>因此 ECC 带宽与存储省、运算快（155 位 ECC 每秒约 4 万次点运算，比 1024 位 RSA/DSA 快约 10 倍），适合智能卡、移动端与资源受限环境；<strong>单位比特安全强度最高</strong>。</li><li><span class="tag tag-kao">考点</span><strong>SM2</strong>（GB/<i class="m">T</i> 32918）：国密椭圆曲线公钥算法，256 位素域 ECC + SM3 杂凑，含加密、签名、密钥交换三部分。<ul><li>与 ECDSA 的差别：签名前先把 <strong>用户 ID、曲线参数、公钥</strong> 杂凑成 <i class="m">Z</i><sub><i class="m">A</i></sub> 再参与运算；加密输出 <strong><i class="m">C</i><sub>1</sub>‖<i class="m">C</i><sub>3</sub>‖<i class="m">C</i><sub>2</sub></strong>，<i class="m">C</i><sub>3</sub> 为 SM3 校验值可检错。</li><li>现状：我国商用密码核心算法，政务/金融/移动支付广泛部署，已进入 ISO/IEC 国际标准。</li></ul></li></ul>
+</section>
+<section class="sec" id="sec4-13">
+<h3><span class="h3n">4.13</span><span>背包与 NTRU（了解）</span></h3>
+<ul><li><span class="tag tag-must">必背</span><strong>背包（Merkle-Hellman）</strong>：私钥是<strong>超递增向量</strong> <i class="m">a</i><sub>1</sub>&lt;…&lt;<i class="m">a</i><sub><i class="m">N</i></sub>（满足 <i class="m">a</i><sub>1</sub>+…+<i class="m">a</i>_(<i class="m">i</i>−1)&lt;<i class="m">a</i><sub><i class="m">i</i></sub>）、模 <i class="m">M</i>&gt;Σ<i class="m">a</i><sub><i class="m">i</i></sub>、乘数 <i class="m">U</i>（gcd(<i class="m">U</i>,<i class="m">M</i>)=1）；公钥 <i class="m">b</i><sub><i class="m">i</i></sub> ≡ <i class="m">U</i>·<i class="m">a</i><sub><i class="m">i</i></sub> (mod <i class="m">M</i>)；加密 <i class="m">c</i> = Σ<i class="m">m</i><sub><i class="m">i</i></sub>·<i class="m">b</i><sub><i class="m">i</i></sub>。<ul><li>解密：先算 <i class="m">C</i> ≡ <i class="m">U</i><sup>−1</sup><i class="m">c</i> (mod <i class="m">M</i>) = Σ<i class="m">m</i><sub><i class="m">i</i></sub>·<i class="m">a</i><sub><i class="m">i</i></sub>，再解超递增背包（反复取最大件）恢复明文。</li><li>现状：已被 Shamir 等用格基归约（LLL）攻破，只有教学与设计思想价值。</li></ul></li><li><span class="tag tag-kao">考点</span><strong>NTRU</strong>：参数 (<i class="m">N</i>,<i class="m">q</i>,<i class="m">p</i>)，运算在环 <i class="m">Z</i>[<i class="m">x</i>]/(<i class="m">x</i><sup><i class="m">N</i></sup>−1) 上；私钥 <i class="m">f</i>、<i class="m">g</i> 系数取 {0,±1}，公钥 <strong><i class="m">h</i> = <i class="m">f</i><sup>−1</sup>·<i class="m">g</i> (mod <i class="m">q</i>)</strong>；加密 <i class="m">c</i> = <i class="m">p</i>·<i class="m">r</i>·<i class="m">h</i> + <i class="m">m</i>，解密 <i class="m">d</i> = <i class="m">f</i>·<i class="m">c</i> = <i class="m">p</i>·<i class="m">g</i>·<i class="m">r</i> + <i class="m">f</i>·<i class="m">m</i>，若系数不越界（|系数| ≤ <i class="m">q</i>/2）则能正确恢复。<ul><li>安全性等价于在 CS 格中找"小尺寸"向量；密钥短、速度快，是<strong>格密码</strong>代表，也是 NIST 后量子方向重要一族。</li></ul></li></ul>
+</section>
+<section class="sec" id="sec4-14">
+<h3><span class="h3n">4.14</span><span>计算题套路（务必动手）</span></h3>
+<ol><li><strong>求逆元</strong>：写 ax+my=1，扩展欧几里得回代。例 67<sup>−1</sup> mod 119：67×16+119×(−9)=1 → 逆元 16。</li><li><strong>模幂</strong>：平方—乘，指数二进制逐位"平方、该位为 1 再乘"。例 312<sup>13</sup> mod 667（13=1101<sub>2</sub>）→ 468。</li><li><strong>RSA</strong>：先算 φ(<i class="m">n</i>)，由 ed ≡ 1 求 <i class="m">d</i>，再 <i class="m">c</i>=<i class="m">m</i><sup><i class="m">e</i></sup>、<i class="m">m</i>=<i class="m">c</i><sup><i class="m">d</i></sup>。例 <i class="m">p</i>=11,<i class="m">q</i>=17,<i class="m">e</i>=3 → <i class="m">d</i>=107，43<sup>3</sup> mod 187=32，32<sup>107</sup> mod 187=43。</li><li><strong>ElGamal</strong>：先 <i class="m">y</i>=<i class="m">g</i><sup><i class="m">x</i></sup>，再 <i class="m">C</i><sub>1</sub>=<i class="m">g</i><sup><i class="m">k</i></sup>、<i class="m">C</i><sub>2</sub>=<i class="m">m</i>·<i class="m">y</i><sup><i class="m">k</i></sup>；解密需算 (<i class="m">C</i><sub>1</sub><sup><i class="m">x</i></sup>)<sup>−1</sup>。</li><li><strong>Rabin</strong>：先 <i class="m">c</i>=<i class="m">m</i><sup>2</sup> mod <i class="m">n</i>，解密用两个 (<i class="m">p</i>+1)/4 次幂，4 根按"两两和为 <i class="m">n</i>"检查，再用冗余挑真明文。</li><li><strong>ECC 点运算</strong>：先判是否同点（选点加/倍点公式）→ 求 λ（分母求逆）→ <i class="m">x</i><sub>3</sub>=λ<sup>2</sup>−<i class="m">x</i><sub>1</sub>−<i class="m">x</i><sub>2</sub> → 回代 <i class="m">y</i><sub>3</sub> → 结果化到 [0,<i class="m">p</i>)。</li><li><strong>验算习惯</strong>：求出明文后回代加密一次，或检查是否落在 [0,<i class="m">n</i>) 与冗余格式内。</li></ol>
+</section>
+</div>
+<div class="chapter" id="ch5">
+<h2><span class="num">五、</span><span>哈希函数与消息认证码</span></h2>
+<section class="sec" id="sec5-1">
+<h3><span class="h3n">5.1</span><span>定义与安全性质</span></h3>
+<ul><li>定义：哈希函数 <i class="m">H</i>:{0,1}* → {0,1}<sup><i class="m">n</i></sup>，把任意长度消息 <i class="m">M</i> 压缩成固定 <i class="m">n</i> 位摘要 <i class="m">h</i>=<i class="m">H</i>(<i class="m">M</i>)。</li><li><span class="tag tag-must">必背</span>三条设计目标：易计算、压缩（任意长→定长）、单向 + 抗碰撞。</li><li><span class="tag tag-must">必背</span>三个安全性质（难度由高到低略说）：<ul><li><strong>单向性（原像抵抗）</strong>：给定 <i class="m">h</i> 找 <i class="m">M</i> 使 <i class="m">H</i>(<i class="m">M</i>)=<i class="m">h</i> 不可行，复杂度约 <strong>2<sup><i class="m">n</i></sup></strong>；</li><li><strong>抗弱碰撞（第二原像抵抗）</strong>：给定 <i class="m">M</i><sub>1</sub> 找 <i class="m">M</i><sub>2</sub>≠<i class="m">M</i><sub>1</sub> 使 <i class="m">H</i>(<i class="m">M</i><sub>1</sub>)=<i class="m">H</i>(<i class="m">M</i><sub>2</sub>) 不可行，约 <strong>2<sup><i class="m">n</i></sup></strong>；</li><li><strong>抗强碰撞</strong>：找任意 <i class="m">M</i><sub>1</sub>≠<i class="m">M</i><sub>2</sub> 碰撞不可行，约 <strong>2<sup><i class="m">n</i>/2</sup></strong>（生日攻击）——<strong>它最强，是衡量哈希强度的标准</strong>。</li></ul></li><li><span class="tag tag-must">必背</span><strong>雪崩效应</strong>：输入改 1 bit，输出约一半比特改变；输出长度一般 ≥128 位（现 ≥256 位）。</li><li><span class="tag tag-err">易错</span>碰撞<strong>必然存在</strong>（输入无限、输出 2<sup><i class="m">n</i></sup>，鸽巢原理），安全要求只是"找不到"，不是"不存在"。</li><li><span class="tag tag-kao">考点</span>设计禁忌：可加性 <i class="m">H</i>(<i class="m">x</i><sub>1</sub>)+<i class="m">H</i>(<i class="m">x</i><sub>2</sub>)=<i class="m">H</i>(<i class="m">x</i><sub>1</sub>+<i class="m">x</i><sub>2</sub>)、线性 aH(<i class="m">x</i>)=<i class="m">H</i>(ax)、局部置换、连续性、输出过短——都能被用来构造原像或碰撞。</li><li><span class="tag tag-must">必背</span>三种使用方式（考纲"使用方式"就是这三个）：<ol><li><strong>公平提交</strong>：先送 <i class="m">H</i>(<i class="m">x</i>,<i class="m">r</i>) 承诺，事后再送 (<i class="m">x</i>,<i class="m">r</i>) 验证，承诺后不能改口；</li><li><strong>简易身份识别</strong>：<i class="m">B</i> 发随机 <i class="m">x</i><sub>1</sub>，<i class="m">A</i> 回 <i class="m">H</i>(<i class="m">x</i><sub>1</sub>,口令)，每次随机防重放；</li><li><strong>数字签名辅助</strong>：签名 <i class="m">H</i>(<i class="m">m</i>) 而不是 <i class="m">m</i> 本身。</li></ol></li><li><span class="tag tag-must">必背</span>报文保护的三种经典组合：<ol><li><i class="m">M</i>‖<i class="m">H</i>(<i class="m">M</i>)：只检错，<strong>无密钥、可被整体替换</strong>；</li><li><i class="m">M</i>‖<i class="m">E</i><sub><i class="m">K</i></sub>[<i class="m">H</i>(<i class="m">M</i>)]：哈希值加密，提供完整性与认证，不保密；</li><li><i class="m">E</i><sub><i class="m">K</i></sub>[<i class="m">M</i>‖<i class="m">H</i>(<i class="m">M</i>)]：整体加密，同时保密与完整。</li></ol></li><li><span class="tag tag-err">易错</span>哈希<strong>不提供机密性</strong>；无密钥哈希抗不住主动篡改，需要 MAC 或签名。</li></ul>
+</section>
+<section class="sec" id="sec5-2">
+<h3><span class="h3n">5.2</span><span>生日攻击</span></h3>
+<ul><li><span class="tag tag-must">必背</span>生日悖论：365 天中 23 人就有约 50.7% 概率至少两人同生日；<i class="m">n</i> 人碰撞概率 ≈ 1−<i class="m">e</i><sup>−<i class="m">n</i><sup>2</sup>/(2<i class="m">N</i>)</sup>，<i class="m">n</i>≈1.177√<i class="m">N</i> 时约 1/2。</li><li><span class="tag tag-must">必背</span><strong>第 <i class="m">I</i> 类生日攻击（目标固定）</strong>：给定一个消息 <i class="m">M</i>（或它的摘要）<strong>找另一条不同的消息 <i class="m">M</i>′ 使 <i class="m">H</i>(<i class="m">M</i>′)=<i class="m">H</i>(<i class="m">M</i>)</strong>，属于第二原像（弱碰撞）攻击，平均约 <strong>2<sup><i class="m">n</i></sup></strong> 次；若改成"给一个摘要反求任意原像"则是原像攻击，复杂度同为 2<sup><i class="m">n</i></sup>。</li><li><span class="tag tag-must">必背</span><strong>第 II 类生日攻击（碰撞）</strong>：找任意 <i class="m">M</i><sub>1</sub>≠<i class="m">M</i><sub>2</sub> 使 <i class="m">H</i>(<i class="m">M</i><sub>1</sub>)=<i class="m">H</i>(<i class="m">M</i><sub>2</sub>)，约 <strong>2<sup><i class="m">n</i>/2</sup></strong> 次即可。</li><li><span class="tag tag-must">必背</span>关键数字：<i class="m">m</i>=128 → 碰撞 2<sup>64</sup>；<i class="m">m</i>=160 → 2<sup>80</sup>；<i class="m">m</i>=256 → 2<sup>128</sup>；<i class="m">m</i>=64 → 2<sup>32</sup>。</li><li><span class="tag tag-must">必背</span>结论：哈希的"安全强度"只有输出位数的<strong>一半</strong>——128 位哈希只相当于 64 位安全强度，已不够；这就是 SHA-256 成为门槛的原因。</li></ul>
+</section>
+<figure class="note-fig">
+<img src="assets/note-15.jpg" alt="第 43 页 · 生日攻击：为什么碰撞复杂度是 2^(m/2)" loading="lazy" decoding="async" width="950" height="807">
+<figcaption><span class="fign">笔记</span><span>第 43 页 · 生日攻击：为什么碰撞复杂度是 2<sup><i class="m">m</i>/2</sup></span><span class="zoom">点击放大</span></figcaption>
+</figure>
+<section class="sec" id="sec5-3">
+<h3><span class="h3n">5.3</span><span>迭代结构与长度扩展攻击</span></h3>
+<ul><li><span class="tag tag-must">必背</span><strong>Merkle-Damgård 结构</strong>：填充 <i class="m">M</i>‖1‖0<sup><i class="m">k</i></sup>‖len(<i class="m">M</i>) 到块长整数倍；<i class="m">h</i><sub>0</sub>=IV，逐块 <i class="m">h</i><sub><i class="m">i</i></sub> = <i class="m">f</i>(<i class="m">h</i><sub><i class="m">i</i>−1</sub>, <i class="m">M</i><sub><i class="m">i</i></sub>)，输出 <i class="m">h</i><sub><i class="m">L</i></sub>。</li><li>填充规则：MD5/SHA-1/SHA-256 补到 <strong>448 mod 512</strong> 后加 <strong>64 位</strong>长度；SHA-512 补到 <strong>896 mod 1024</strong> 后加 <strong>128 位</strong>长度。</li><li>压缩函数 <i class="m">f</i>：定长输入 → 更短定长输出；若 <i class="m">f</i> 抗碰撞且填充无歧义，则整体 <i class="m">H</i> 抗碰撞。</li><li><span class="tag tag-must">必背</span><strong>长度扩展攻击</strong>：已知 <i class="m">H</i>(<i class="m">M</i>) 与 len(<i class="m">M</i>)，<strong>无需密钥</strong>即可算出 <i class="m">H</i>(<i class="m">M</i>‖pad‖<i class="m">X</i>)=<i class="m">f</i>(<i class="m">H</i>(<i class="m">M</i>),<i class="m">X</i>′)；对 MD5、SHA-1、SHA-2 全部有效。</li><li><span class="tag tag-must">必背</span>防御：<strong>HMAC</strong>（密钥参与内外两层）、SHA-3（Sponge 结构，天然免疫）、签名前对摘要再加盐、绝不把 <i class="m">H</i>(<i class="m">M</i>) 直接当 MAC 用。</li></ul>
+</section>
+<section class="sec" id="sec5-4">
+<h3><span class="h3n">5.4</span><span>MD5 与 SHA 系列</span></h3>
+<div class="tbl-wrap"><table><thead><tr><th>算法</th><th>输出</th><th>分组</th><th>轮/步</th><th>结构</th></tr></thead><tbody><tr><td>MD5</td><td>128 位</td><td>512 位</td><td>4 轮×16 步</td><td>MD，小端</td></tr><tr><td>SHA-1</td><td>160 位</td><td>512 位</td><td>80 步（4×20）</td><td>MD，大端</td></tr><tr><td>SHA-256</td><td>256 位</td><td>512 位</td><td>64 轮</td><td>MD，大端</td></tr><tr><td>SHA-512</td><td>512 位</td><td>1024 位</td><td>80 轮</td><td>MD，大端</td></tr><tr><td>SHA-3</td><td>224/256/384/512</td><td>—</td><td>—</td><td><strong>Sponge（Keccak）</strong></td></tr></tbody></table></div>
+<ul><li>MD5：4 个 32 位寄存器 <i class="m">A</i>,<i class="m">B</i>,<i class="m">C</i>,<i class="m">D</i>（初值 0<i class="m">x</i>67452301 等），每步 <i class="m">a</i> = <i class="m">b</i> + ((<i class="m">a</i> + <i class="m">F</i>(<i class="m">b</i>,<i class="m">c</i>,<i class="m">d</i>) + <i class="m">X</i>[<i class="m">k</i>] + <i class="m">T</i>[<i class="m">i</i>]) 循环左移 <i class="m">s</i> 位)，<i class="m">F</i> 依次取与/或/异或/选择，<i class="m">T</i>[<i class="m">i</i>] 取 2<sup>32</sup>·|sin <i class="m">i</i>| 的整数部分。</li><li><span class="tag tag-kao">考点</span>MD5 已在 2004 年被王小云团队攻破（可实用地构造碰撞），<strong>不能用于签名与证书</strong>；SHA-1 于 2017 年被 SHAttered 实际碰撞，也应淘汰。</li><li>SHA-2 目前仍安全；SHA-3 用 Sponge（吸收 + 挤压），<strong>天然抗长度扩展</strong>，与 SHA-2 并存。</li></ul>
+</section>
+<figure class="note-fig">
+<img src="assets/note-16.jpg" alt="第 44 页 · MD5 的 512 位分组与压缩函数结构" loading="lazy" decoding="async" width="950" height="1498">
+<figcaption><span class="fign">笔记</span><span>第 44 页 · MD5 的 512 位分组与压缩函数结构</span><span class="zoom">点击放大</span></figcaption>
+</figure>
+<section class="sec" id="sec5-5">
+<h3><span class="h3n">5.5</span><span>消息认证码：CBC-MAC 与 HMAC</span></h3>
+<ul><li>定义：收发双方共享密钥 <i class="m">K</i>，MAC = <i class="m">C</i><sub><i class="m">K</i></sub>(<i class="m">M</i>) 为定长标签；接收方用同一 <i class="m">K</i> 重算比对。</li><li><span class="tag tag-must">必背</span>MAC 的三个作用：<strong>完整性、数据源认证、防篡改防伪造</strong>，配合序号/时戳可防重放；<strong>不提供机密性</strong>。</li><li>MAC 一般无逆函数（单向），知道 <i class="m">K</i> 也只能由 <i class="m">M</i> 算 <i class="m">C</i>；但<strong>双方都能生成，故不能抗抵赖</strong>。</li><li><span class="tag tag-must">必背</span><strong>CBC-MAC（DAA）</strong>：IV=0，<i class="m">C</i><sub>0</sub>=0，<i class="m">C</i><sub><i class="m">i</i></sub>=<i class="m">E</i><sub><i class="m">K</i></sub>(<i class="m">M</i><sub><i class="m">i</i></sub>⊕<i class="m">C</i><sub><i class="m">i</i>−1</sub>)，<strong>MAC 取最后一块 <i class="m">C</i><sub><i class="m">n</i></sub></strong>（DAA 常取前 32 位）。</li><li><span class="tag tag-must">必背</span>CBC-MAC 缺陷：只对<strong>固定长度</strong>消息安全。变长时有长度扩展——已知单块 <i class="m">M</i> 的 MAC <i class="m">t</i>=<i class="m">E</i><sub><i class="m">K</i></sub>(<i class="m">M</i>)，则 <i class="m">M</i>‖(<i class="m">t</i>⊕<i class="m">M</i>) 的 CBC-MAC 仍为 <i class="m">t</i>。</li><li>改进：消息前加长度、末块再用另一密钥加密（<strong>CMAC/OMAC</strong>，NIST 标准）、或限定固定长度。</li><li><span class="tag tag-must">必背</span><strong>HMAC 结构</strong>：</li></ul>
+<div class="formula">HMAC<sub><i class="m">K</i></sub>(<i class="m">M</i>) = <i class="m">H</i>[(<i class="m">K</i><sup>+</sup>⊕opad) ‖ <i class="m">H</i>((<i class="m">K</i><sup>+</sup>⊕ipad) ‖ <i class="m">M</i>)]</div>
+<p>其中 ipad=0<i class="m">x</i>36 重复、opad=0<i class="m">x</i>5<i class="m">C</i> 重复，<i class="m">K</i><sup>+</sup> 为 <i class="m">K</i> 补零或哈希到分组长度。</p>
+<ul><li><span class="tag tag-kao">考点</span>HMAC 安全性：以 <i class="m">H</i> 的压缩函数为伪随机函数（PRF），<strong>不要求 <i class="m">H</i> 抗碰撞</strong>；即使 <i class="m">H</i> 有碰撞，HMAC 在 PRF 假设下仍安全。用于 TLS、IPsec、SSH。</li><li><span class="tag tag-err">易错</span>HMAC 是<strong>两次哈希</strong>；CBC-MAC 基于分组密码且要求定长；两者都不提供不可否认性。</li></ul>
+</section>
+<figure class="note-fig">
+<img src="assets/note-17.jpg" alt="第 47 页 · HMAC 的内外层结构与 ipad/opad" loading="lazy" decoding="async" width="950" height="1436">
+<figcaption><span class="fign">笔记</span><span>第 47 页 · HMAC 的内外层结构与 ipad/opad</span><span class="zoom">点击放大</span></figcaption>
+</figure>
+<section class="sec" id="sec5-6">
+<h3><span class="h3n">5.6</span><span>MAC、哈希、加密、签名的分工</span></h3>
+<div class="tbl-wrap"><table><thead><tr><th>需求</th><th>该用什么</th></tr></thead><tbody><tr><td>只检错（防传输错误）</td><td>哈希/CRC（无密钥）</td></tr><tr><td>防篡改 + 防冒充，且双方共享密钥</td><td><strong>MAC</strong>（HMAC/CBC-MAC）</td></tr><tr><td>公开验证 + 不可否认</td><td><strong>数字签名</strong></td></tr><tr><td>保密</td><td>加密（对称或公钥）</td></tr></tbody></table></div>
+<ul><li>与加密的关系：加密给机密性但<strong>不保证完整性</strong>（CBC/CTR 都可被篡改），故常用 <strong>先加密再 MAC</strong>（Encrypt-then-MAC）。</li><li>与签名的关系：MAC 对称、可否认；签名非对称、可公开验证、不可否认。</li></ul>
+</section>
+</div>
+<div class="chapter" id="ch6">
+<h2><span class="num">六、</span><span>数字签名</span></h2>
+<section class="sec" id="sec6-1">
+<h3><span class="h3n">6.1</span><span>基本概念与应满足的条件</span></h3>
+<ul><li>方案：签名者用私钥对消息（的摘要）签名 <i class="m">s</i>=Sig<sub><i class="m">S</i></sub><i class="m">K</i>(<i class="m">H</i>(<i class="m">m</i>))；验证者用公钥检验 Ver<sub><i class="m">P</i></sub><i class="m">K</i>(<i class="m">m</i>,<i class="m">s</i>)=1/0。</li><li><span class="tag tag-must">必背</span>应满足的条件：①签名与消息绑定，消息一改签名即失效；②只能用签名者私有信息生成；③签名与验证都可行；④伪造在计算上不可行；⑤<strong>可公开验证</strong>（第三方可仲裁）。</li><li><span class="tag tag-must">必背</span>应具有的性质：<strong>完整性</strong>（签名与消息不可分割）、<strong>身份唯一性</strong>（不可伪造）、<strong>不可否认性</strong>（公开可验证）。</li><li><span class="tag tag-must">必背</span>与手写签名的区别：手写签名与内容无关、可复制、难自动验证；数字签名是消息的<strong>函数</strong>、副本绑定同一消息、可公开自动验证。</li><li><span class="tag tag-must">必背</span>与 MAC 的区别：MAC 对称、双方可生成、无第三方不可否认；签名非对称、仅私钥方能生成、公开可验证、可抗抵赖。</li><li><span class="tag tag-must">必背</span>签名前<strong>必须哈希</strong>：防存在性伪造、防长度扩展、提高效率。</li><li><span class="tag tag-kao">考点</span>不哈希的 RSA 签名可被<strong>存在性伪造</strong>：任选 <i class="m">s</i>，令 <i class="m">m</i>=<i class="m">s</i><sup><i class="m">e</i></sup> mod <i class="m">n</i>，则 (<i class="m">m</i>,<i class="m">s</i>) 就是合法签名；故必须签"有意义消息的哈希"或加填充。</li><li>重放：签名本身不保证新鲜性，可重发旧签名；对策是时戳、nonce、序号、挑战—应答。</li><li>结合加密：常用<strong>先签名后加密</strong>同时保证认证与机密性；先加密后签名可能遭转发攻击。</li></ul>
+</section>
+<figure class="note-fig">
+<img src="assets/note-18.jpg" alt="第 48 页 · 数字签名应满足的性质与流程" loading="lazy" decoding="async" width="950" height="1349">
+<figcaption><span class="fign">笔记</span><span>第 48 页 · 数字签名应满足的性质与流程</span><span class="zoom">点击放大</span></figcaption>
+</figure>
+<section class="sec" id="sec6-2">
+<h3><span class="h3n">6.2</span><span>RSA 签名</span></h3>
+<ul><li><span class="tag tag-must">必背</span>签名：<strong><i class="m">s</i> = <i class="m">H</i>(<i class="m">m</i>)<sup><i class="m">d</i></sup> mod <i class="m">n</i></strong>；验证：<strong><i class="m">s</i><sup><i class="m">e</i></sup> mod <i class="m">n</i> =? <i class="m">H</i>(<i class="m">m</i>)</strong>。</li><li>正确性：<i class="m">s</i><sup><i class="m">e</i></sup> = (<i class="m">H</i>(<i class="m">m</i>)<sup><i class="m">d</i></sup>)<sup><i class="m">e</i></sup> = <i class="m">H</i>(<i class="m">m</i>)<sup>ed</sup> ≡ <i class="m">H</i>(<i class="m">m</i>) (mod <i class="m">n</i>)（要求 <i class="m">H</i>(<i class="m">m</i>)&lt;<i class="m">n</i>）。</li><li><span class="tag tag-must">必背</span>安全性：伪造等价于解 RSA 问题或找哈希碰撞。</li><li><span class="tag tag-must">必背</span>不用哈希的<strong>乘法同态伪造</strong>：<i class="m">s</i><sub>1</sub>=<i class="m">m</i><sub>1</sub><sup><i class="m">d</i></sup>、<i class="m">s</i><sub>2</sub>=<i class="m">m</i><sub>2</sub><sup><i class="m">d</i></sup>，则 <i class="m">s</i><sub>1</sub><i class="m">s</i><sub>2</sub>=(<i class="m">m</i><sub>1</sub><i class="m">m</i><sub>2</sub>)<sup><i class="m">d</i></sup> 就是 <i class="m">m</i><sub>1</sub><i class="m">m</i><sub>2</sub> 的合法签名——加哈希或填充即可阻断。</li><li>特点：签名<strong>确定性</strong>（同消息同签名）、长度=|<i class="m">n</i>|、验证快（<i class="m">e</i> 取 65537）。</li><li><span class="tag tag-err">易错</span>同一密钥不宜既加密又签名（防交叉攻击）；实用必须用 <strong>PKCS#1 <i class="m">v</i>1.5 或 PSS</strong> 填充，不能裸 RSA。</li></ul>
+</section>
+<section class="sec" id="sec6-3">
+<h3><span class="h3n">6.3</span><span>ElGamal 签名</span></h3>
+<ul><li>密钥：<i class="m">p</i>、本原元 <i class="m">g</i>、私钥 <i class="m">x</i>，公钥 <strong><i class="m">y</i> = <i class="m">g</i><sup><i class="m">x</i></sup> mod <i class="m">p</i></strong>。</li><li><span class="tag tag-must">必背</span>签名：选随机 <i class="m">k</i>（gcd(<i class="m">k</i>,<i class="m">p</i>−1)=1），<strong><i class="m">r</i> = <i class="m">g</i><sup><i class="m">k</i></sup> mod <i class="m">p</i></strong>，<strong><i class="m">s</i> = (<i class="m">H</i>(<i class="m">m</i>) − <i class="m">x</i>·<i class="m">r</i>)·<i class="m">k</i><sup>−1</sup> mod (<i class="m">p</i>−1)</strong>；签名为 (<i class="m">r</i>,<i class="m">s</i>)。</li><li><span class="tag tag-must">必背</span>验证：<strong><i class="m">y</i><sup><i class="m">r</i></sup>·<i class="m">r</i><sup><i class="m">s</i></sup> ≡ <i class="m">g</i><sup><i class="m">H</i>(<i class="m">m</i>)</sup> (mod <i class="m">p</i>)</strong>。</li><li>正确性：<i class="m">y</i><sup><i class="m">r</i></sup> <i class="m">r</i><sup><i class="m">s</i></sup> = <i class="m">g</i><sup>xr</sup>·<i class="m">g</i><sup><i class="m">k</i>(<i class="m">H</i>−xr)/<i class="m">k</i></sup> = <i class="m">g</i><sup>xr+<i class="m">H</i>−xr</sup> = <i class="m">g</i><sup><i class="m">H</i></sup>。</li><li><span class="tag tag-must">必背</span><i class="m">k</i> 重用风险：两次签名同 <i class="m">k</i>，由 <i class="m">s</i><sub>1</sub>−<i class="m">s</i><sub>2</sub>=<i class="m">k</i><sup>−1</sup>(<i class="m">h</i><sub>1</sub>−<i class="m">h</i><sub>2</sub>) 求出 <i class="m">k</i>，再由 <i class="m">x</i>=(<i class="m">h</i><sub>1</sub>−<i class="m">s</i><sub>1</sub><i class="m">k</i>)<i class="m">r</i><sup>−1</sup> 求出私钥。</li><li><i class="m">k</i> 要求：每次随机、保密、与 <i class="m">p</i>−1 互素；<i class="m">k</i> 泄露等于私钥泄露。</li><li>特点：<strong>非确定性签名</strong>（同消息不同 <i class="m">k</i> 得不同 (<i class="m">r</i>,<i class="m">s</i>)）、签名长度 2|<i class="m">p</i>|、计算量较大。</li></ul>
+</section>
+<section class="sec" id="sec6-4">
+<h3><span class="h3n">6.4</span><span>Schnorr 签名</span></h3>
+<ul><li>参数：<i class="m">p</i> 素数、<strong><i class="m">q</i> 素数且 <i class="m">q</i> | <i class="m">p</i>−1</strong>、<strong><i class="m">g</i> 的阶为 <i class="m">q</i></strong>（<i class="m">g</i><sup><i class="m">q</i></sup>≡1，<i class="m">g</i>≠1）；私钥 <i class="m">x</i>(1&lt;<i class="m">x</i>&lt;<i class="m">q</i>)，公钥 <strong><i class="m">y</i> = <i class="m">g</i><sup><i class="m">x</i></sup> mod <i class="m">p</i></strong>。</li><li><span class="tag tag-must">必背</span>签名：选 <i class="m">k</i>；<strong><i class="m">r</i> = <i class="m">g</i><sup><i class="m">k</i></sup> mod <i class="m">p</i></strong>；<strong><i class="m">e</i> = <i class="m">H</i>(<i class="m">r</i>‖<i class="m">m</i>)</strong>；<strong><i class="m">s</i> = (<i class="m">k</i> + <i class="m">x</i>·<i class="m">e</i>) mod <i class="m">q</i></strong>；签名为 <strong>(<i class="m">e</i>, <i class="m">s</i>)</strong>。</li><li><span class="tag tag-must">必背</span>验证：算 <strong><i class="m">r</i>′ = <i class="m">g</i><sup><i class="m">s</i></sup>·<i class="m">y</i><sup>−<i class="m">e</i></sup> mod <i class="m">p</i></strong>，检验 <strong><i class="m">e</i> = <i class="m">H</i>(<i class="m">r</i>′‖<i class="m">m</i>)</strong>。</li><li>正确性：<i class="m">g</i><sup><i class="m">s</i></sup>·<i class="m">y</i><sup>−<i class="m">e</i></sup> = <i class="m">g</i><sup><i class="m">k</i>+xe</sup>·<i class="m">g</i><sup>−xe</sup> = <i class="m">g</i><sup><i class="m">k</i></sup> = <i class="m">r</i>，故 <i class="m">r</i>′=<i class="m">r</i>。</li><li><span class="tag tag-must">必背</span>优点：签名<strong>短</strong>（<i class="m">e</i>、<i class="m">s</i> 各约 160 位，共 320 位，远小于 ElGamal 的 2|<i class="m">p</i>|）；<strong><i class="m">r</i> 可预计算</strong>，在线签名只需 1 次模乘和加法，速度快，适合智能卡。</li><li>与 ElGamal 区别：Schnorr 把离散对数放到 <strong><i class="m">q</i> 阶子群</strong>（<i class="m">q</i>≪<i class="m">p</i>），安全性略降但效率大增。</li></ul>
+</section>
+<section class="sec" id="sec6-5">
+<h3><span class="h3n">6.5</span><span>DSA 签名</span></h3>
+<ul><li>背景：1991 年 NIST 提出 DSS，1994 年成为 FIPS 186；是 ElGamal 变体 + Schnorr 短签名思想，<strong>只用于签名</strong>。</li><li>参数：<i class="m">p</i>（512~1024 位，现 2048/3072）、<i class="m">q</i>（160 位，现 224/256）且 <i class="m">q</i> | <i class="m">p</i>−1；<strong><i class="m">g</i> = <i class="m">j</i><sup>(<i class="m">p</i>−1)/<i class="m">q</i></sup> mod <i class="m">p</i></strong>（阶为 <i class="m">q</i>）；私钥 <i class="m">x</i>，公钥 <strong><i class="m">y</i> = <i class="m">g</i><sup><i class="m">x</i></sup> mod <i class="m">p</i></strong>。</li><li><span class="tag tag-must">必背</span>签名：选 <i class="m">k</i>；<strong><i class="m">r</i> = (<i class="m">g</i><sup><i class="m">k</i></sup> mod <i class="m">p</i>) mod <i class="m">q</i></strong>；<strong><i class="m">s</i> = <i class="m">k</i><sup>−1</sup>(<i class="m">H</i>(<i class="m">m</i>) + <i class="m">x</i>·<i class="m">r</i>) mod <i class="m">q</i></strong>；签名 (<i class="m">r</i>,<i class="m">s</i>)。</li><li><span class="tag tag-must">必背</span>验证：若 0&lt;<i class="m">r</i>,<i class="m">s</i>&lt;<i class="m">q</i>，算 <strong><i class="m">w</i>=<i class="m">s</i><sup>−1</sup> mod <i class="m">q</i></strong>，<strong><i class="m">u</i><sub>1</sub>=<i class="m">H</i>(<i class="m">m</i>)<i class="m">w</i> mod <i class="m">q</i></strong>，<strong><i class="m">u</i><sub>2</sub>=<i class="m">r</i>·<i class="m">w</i> mod <i class="m">q</i></strong>，<strong><i class="m">v</i> = ((<i class="m">g</i><sup><i class="m">u</i></sup><sub>1</sub>·<i class="m">y</i><sup><i class="m">u</i></sup><sub>2</sub>) mod <i class="m">p</i>) mod <i class="m">q</i></strong>，检验 <strong><i class="m">v</i> =? <i class="m">r</i></strong>。</li><li>正确性：<i class="m">u</i><sub>1</sub>+xu<sub>2</sub> = (<i class="m">H</i>+xr)<i class="m">s</i><sup>−1</sup> ≡ <i class="m">k</i> (mod <i class="m">q</i>)，故 <i class="m">g</i><sup><i class="m">u</i></sup><sub>1</sub><i class="m">y</i><sup><i class="m">u</i></sup><sub>2</sub> = <i class="m">g</i><sup><i class="m">k</i></sup> mod <i class="m">p</i>，再 mod <i class="m">q</i> 即 <i class="m">r</i>。</li><li><span class="tag tag-must">必背</span><i class="m">k</i> 安全：<i class="m">k</i> 泄露 → <i class="m">x</i>=(sk−<i class="m">H</i>)<i class="m">r</i><sup>−1</sup> mod <i class="m">q</i>；<i class="m">k</i> 重用 → 两式联立解出 <i class="m">k</i> 与 <i class="m">x</i>。这题几乎每年都考。</li><li>优化：<i class="m">r</i> 与消息无关，可预计算 <i class="m">g</i><sup><i class="m">k</i></sup> 与 <i class="m">k</i><sup>−1</sup>；验证需两次模幂。</li></ul>
+</section>
+<figure class="note-fig">
+<img src="assets/note-19.jpg" alt="第 62 页 · DSA 两次签名用同一个 k 会怎样被反推私钥" loading="lazy" decoding="async" width="950" height="1354">
+<figcaption><span class="fign">笔记</span><span>第 62 页 · DSA 两次签名用同一个 <i class="m">k</i> 会怎样被反推私钥</span><span class="zoom">点击放大</span></figcaption>
+</figure>
+<section class="sec" id="sec6-6">
+<h3><span class="h3n">6.6</span><span>四种签名体制对比</span></h3>
+<div class="tbl-wrap"><table><thead><tr><th></th><th>RSA 签名</th><th>ElGamal 签名</th><th>Schnorr 签名</th><th>DSA</th></tr></thead><tbody><tr><td>数学基础</td><td>大整数分解</td><td>离散对数（模 <i class="m">p</i>）</td><td>离散对数（<i class="m">q</i> 阶子群）</td><td>离散对数（<i class="m">q</i> 阶子群）</td></tr><tr><td>签名内容</td><td><i class="m">s</i>=<i class="m">H</i>(<i class="m">m</i>)<sup><i class="m">d</i></sup> mod <i class="m">n</i></td><td>(<i class="m">r</i>,<i class="m">s</i>)</td><td>(<i class="m">e</i>,<i class="m">s</i>)</td><td>(<i class="m">r</i>,<i class="m">s</i>)</td></tr><tr><td>是否随机</td><td>否（确定）</td><td>是（随机 <i class="m">k</i>）</td><td>是（随机 <i class="m">k</i>）</td><td>是（随机 <i class="m">k</i>）</td></tr><tr><td>签名长度</td><td>约 |<i class="m">n</i>|</td><td>约 2|<i class="m">p</i>|</td><td>约 2|<i class="m">q</i>|（短）</td><td>约 2|<i class="m">q</i>|</td></tr><tr><td>验证运算</td><td>1 次模幂</td><td>2 次模幂</td><td>1~2 次模幂</td><td>2 次模幂</td></tr><tr><td>主要风险</td><td>同态伪造、填充</td><td><i class="m">k</i> 重用</td><td><i class="m">k</i> 重用</td><td><i class="m">k</i> 重用、<i class="m">k</i> 泄露</td></tr></tbody></table></div>
+<ul><li><span class="tag tag-kao">考点</span>四者共同的"死穴"都是随机数 <i class="m">k</i>：<strong>必须每次新取、保密、不可预测</strong>。这也解释为什么签名系统必须配 CSPRNG。</li></ul>
+</section>
+<section class="sec" id="sec6-7">
+<h3><span class="h3n">6.7</span><span>其他签名（了解）</span></h3>
+<ul><li><strong>盲签名（Chaum 1983）</strong>：签名者不知道所签内容。RSA 版：<i class="m">A</i> 选盲因子 <i class="m">k</i>，送 <i class="m">t</i>=mk<sup><i class="m">e</i></sup> 给 <i class="m">B</i>，<i class="m">B</i> 返回 <i class="m">t</i><sup><i class="m">d</i></sup>，<i class="m">A</i> 算出 <i class="m">s</i>=<i class="m">t</i><sup><i class="m">d</i></sup>/<i class="m">k</i>=<i class="m">m</i><sup><i class="m">d</i></sup>。三性质：不可见性、不可追踪性、不可否认性。用于电子现金/电子投票。</li><li><strong>群签名</strong>：群成员可代表群签名，验证者只知是群内某人，争议时管理员可定位；用于投标、匿名举报。</li><li><strong>不可否认签名</strong>：验证必须签名者配合，可控制验证范围。</li><li>其他：代理签名、环签名、多重签名；标准如 GOST（俄）、ESIGN（NTT）。</li></ul>
+</section>
+</div>
+<div class="chapter" id="ch7">
+<h2><span class="num">七、</span><span>密钥管理与安全协议</span></h2>
+<section class="sec" id="sec7-1">
+<h3><span class="h3n">7.1</span><span>密钥管理总览</span></h3>
+<ul><li><span class="tag tag-kao">考点</span>密钥管理内容：产生、分配、存储、使用、更新、撤销、销毁、备份与恢复。</li><li>密钥分级：<strong>主密钥（KEK）</strong>保护密钥加密密钥，<strong>会话密钥</strong>一次一密、用完即弃。</li><li><span class="tag tag-must">必背</span><strong>密钥分配 vs 密钥协商</strong>：分配由一方或 KDC 生成后传送；协商由双方共同计算（如 DH），任何一方都不能单独决定结果。</li></ul>
+</section>
+<section class="sec" id="sec7-2">
+<h3><span class="h3n">7.2</span><span>对称密钥分配：KDC 与 Needham-Schroeder</span></h3>
+<ul><li>点对点：<i class="m">A</i> 选定会话密钥 <i class="m">K</i><sub><i class="m">s</i></sub>，经安全信道交给 <i class="m">B</i>；适合小规模，<i class="m">n</i> 人两两通信需 <strong><i class="m">n</i>(<i class="m">n</i>−1)/2</strong> 个密钥。</li><li><span class="tag tag-must">必背</span>KDC 方案：每用户与 KDC 共享主密钥 <i class="m">K</i><sub><i class="m">A</i></sub>、<i class="m">K</i><sub><i class="m">B</i></sub>；KDC 生成会话密钥 <i class="m">K</i><sub><i class="m">s</i></sub>，用双方主密钥分别加密后分发；<strong><i class="m">n</i> 个用户只需 <i class="m">n</i> 个主密钥</strong>。</li><li><span class="tag tag-must">必背</span>Needham-Schroeder 五步：</li></ul>
+<div class="formula">① <i class="m">A</i>→KDC: ID<sub><i class="m">A</i></sub>‖ID<sub><i class="m">B</i></sub>‖<i class="m">N</i><sub>1</sub></div>
+<div class="formula">② KDC→<i class="m">A</i>: <i class="m">E</i><sub>Ka</sub>[<i class="m">N</i><sub>1</sub>‖ID<sub><i class="m">B</i></sub>‖<i class="m">K</i><sub><i class="m">s</i></sub>‖<i class="m">E</i><sub>Kb</sub>(<i class="m">K</i><sub><i class="m">s</i></sub>‖ID<sub><i class="m">A</i></sub>)]</div>
+<div class="formula">③ <i class="m">A</i>→<i class="m">B</i>: <i class="m">E</i><sub>Kb</sub>(<i class="m">K</i><sub><i class="m">s</i></sub>‖ID<sub><i class="m">A</i></sub>)</div>
+<div class="formula">④ <i class="m">B</i>→<i class="m">A</i>: <i class="m">E</i><sub>Ks</sub>(<i class="m">N</i><sub>2</sub>)</div>
+<div class="formula">⑤ <i class="m">A</i>→<i class="m">B</i>: <i class="m">E</i><sub>Ks</sub>(<i class="m">N</i><sub>2</sub>−1)</div>
+<ul><li>各步作用：②的 <i class="m">N</i><sub>1</sub> 让 <i class="m">A</i> 确信 <i class="m">K</i><sub><i class="m">s</i></sub> 新鲜；③④⑤ 让 <i class="m">B</i> 确信 <i class="m">A</i> 在线且持有 <i class="m">K</i><sub><i class="m">s</i></sub>；<i class="m">N</i><sub>2</sub>−1 让 <i class="m">A</i> 确信 <i class="m">B</i> 也持有 <i class="m">K</i><sub><i class="m">s</i></sub>，实现双向认证与密钥确认。</li><li><span class="tag tag-must">必背</span><strong>重放缺陷</strong>：<i class="m">N</i><sub>1</sub> 只在 <i class="m">A</i> 与 KDC 之间用，<strong><i class="m">B</i> 无法判断票据是新是旧</strong>；若旧 <i class="m">K</i><sub><i class="m">s</i></sub> 泄露，攻击者可重放第 ③ 步冒充 <i class="m">A</i>，<i class="m">B</i> 仍会接受。</li><li>改进：<strong>时间戳</strong>（Denning-Sacco、Kerberos）、<i class="m">B</i> 的 nonce 参与票据（Otway-Rees）。</li><li>KDC 优缺点：集中管理、便于撤销、支持临时会话密钥；但<strong>是在线单点故障与性能瓶颈</strong>，必须高度可信。</li></ul>
+</section>
+<figure class="note-fig">
+<img src="assets/note-20.jpg" alt="第 35 页 · 基于 KDC 的单钥密钥分配流程" loading="lazy" decoding="async" width="950" height="1316">
+<figcaption><span class="fign">笔记</span><span>第 35 页 · 基于 KDC 的单钥密钥分配流程</span><span class="zoom">点击放大</span></figcaption>
+</figure>
+<section class="sec" id="sec7-3">
+<h3><span class="h3n">7.3</span><span>基于公钥的密钥分配与中间人</span></h3>
+<ul><li>简单分配：<i class="m">A</i>→<i class="m">B</i>: ID<sub><i class="m">A</i></sub>‖PK<sub><i class="m">A</i></sub>；<i class="m">B</i> 生成 <i class="m">K</i><sub><i class="m">s</i></sub> 并送 <i class="m">E</i><sub>PK<sub><i class="m">A</i></sub></sub>(<i class="m">K</i><sub><i class="m">s</i></sub>)。只保证机密性，<strong>不保证公钥属于 <i class="m">A</i></strong>。</li><li><span class="tag tag-must">必背</span>中间人攻击：<i class="m">E</i> 截获 <i class="m">A</i> 的公钥，把自己的 PK<sub><i class="m">E</i></sub> 发给 <i class="m">B</i>；<i class="m">B</i> 用 PK<sub><i class="m">E</i></sub> 加密 <i class="m">K</i><sub><i class="m">s</i></sub>；<i class="m">E</i> 解密后再用 <i class="m">A</i> 的公钥加密转发——双方都以为在和对方通信。</li><li><span class="tag tag-must">必背</span>保密 + 认证的分配（三步握手）：<i class="m">A</i>→<i class="m">B</i>: <i class="m">E</i><sub>PKb</sub>(ID<sub><i class="m">A</i></sub>‖<i class="m">N</i><sub>1</sub>)；<i class="m">B</i>→<i class="m">A</i>: <i class="m">E</i><sub>PKa</sub>(<i class="m">N</i><sub>1</sub>‖<i class="m">N</i><sub>2</sub>)；<i class="m">A</i>→<i class="m">B</i>: <i class="m">E</i><sub>PKb</sub>(<i class="m">N</i><sub>2</sub>)；确认身份后再传 <i class="m">K</i><sub><i class="m">s</i></sub> 或改用 DH。</li><li>也可用签名认证，但签名本身仍需可信公钥 → <strong>最终仍回到证书</strong>。</li><li><span class="tag tag-must">必背</span>核心问题：公钥分配要解决的是"<strong>公钥与身份的绑定与认证</strong>"，不是公钥的保密；没有认证的公钥交换挡不住中间人。</li></ul>
+</section>
+<section class="sec" id="sec7-4">
+<h3><span class="h3n">7.4</span><span>公钥管理的四种方式</span></h3>
+<div class="tbl-wrap"><table><thead><tr><th>方式</th><th>做法</th><th>弱点</th></tr></thead><tbody><tr><td>公开发布</td><td>用户把公钥发给他人或上网</td><td>任何人可伪造、替换（最弱）</td></tr><tr><td>公用目录</td><td>可信管理员维护 {ID, PK} 动态目录</td><td>目录须安全，可被篡改或假冒登记</td></tr><tr><td>公钥管理机构</td><td>用户向权威申请，权威签名回复公钥</td><td>权威必须在线，易成瓶颈</td></tr><tr><td>公钥证书</td><td>CA 离线签发证书，随身份分发</td><td>需 CRL/OCSP 处理撤销</td></tr></tbody></table></div>
+<ul><li><span class="tag tag-must">必背</span>安全性递增：公开发布 &lt; 公用目录 &lt; 公钥管理机构 &lt; <strong>公钥证书</strong>；证书方式把"在线信任"变成"离线签名 + 信任链"，是当前主流（<i class="m">X</i>.509）。</li></ul>
+</section>
+<section class="sec" id="sec7-5">
+<h3><span class="h3n">7.5</span><span>随机数与伪随机</span></h3>
+<ul><li><span class="tag tag-must">必背</span>随机性三性质：<strong>均匀性、独立性、不可预测性</strong>；密码学随机数必须<strong>不可预测</strong>。</li><li>TRNG（真随机）取物理噪声（热噪声、量子、键盘间隔）；PRNG（伪随机）用确定性算法 + 种子，安全性取决于种子与周期。</li><li><span class="tag tag-must">必背</span>CSPRNG 的判据："下一比特测试"——已知前 <i class="m">n</i> 位，预测第 <i class="m">n</i>+1 位的优势可忽略。密钥、会话密钥、<strong>签名的 <i class="m">k</i></strong>、IV、盐都必须用 CSPRNG。</li><li><span class="tag tag-kao">考点</span>线性同余 LCG：<i class="m">X</i><sub><i class="m">n</i>+1</sub>=(aX<sub><i class="m">n</i></sub>+<i class="m">c</i>) mod <i class="m">m</i>；满周期条件（Hull-Dobell）：gcd(<i class="m">c</i>,<i class="m">m</i>)=1、<i class="m">a</i>−1 被 <i class="m">m</i> 的所有素因子整除、<i class="m">m</i> 为 4 的倍数时 <i class="m">a</i>−1 被 4 整除。</li><li>LCG 弱点：周期与低位规律明显、可被格攻击，<strong>不能直接用于密码</strong>。</li><li><span class="tag tag-kao">考点</span>三个可证明安全的生成器：<ul><li><strong>BBS</strong>：<i class="m">n</i>=pq（<i class="m">p</i> ≡ <i class="m">q</i> ≡ 3 mod 4），<i class="m">x</i><sub><i class="m">i</i>+1</sub>=<i class="m">x</i><sub><i class="m">i</i></sub><sup>2</sup> mod <i class="m">n</i>，输出最低位，安全性等价于分解 <i class="m">n</i>；</li><li><strong>Rabin 生成器</strong>：<i class="m">x</i><sub><i class="m">i</i>+1</sub>=<i class="m">x</i><sub><i class="m">i</i></sub><sup>2</sup> mod <i class="m">n</i>，输出奇偶位；</li><li><strong>离散指数比特（Blum-Micali）</strong>：<i class="m">x</i><sub><i class="m">i</i>+1</sub>=<i class="m">g</i><sup><i class="m">x</i><sub><i class="m">i</i></sub></sup> mod <i class="m">p</i>，输出 1 位，安全性基于离散对数。</li></ul></li></ul>
+</section>
+<section class="sec" id="sec7-6">
+<h3><span class="h3n">7.6</span><span>秘密分割与门限方案</span></h3>
+<ul><li><span class="tag tag-must">必背</span>（<i class="m">k</i>,<i class="m">n</i>）门限方案：把秘密 <i class="m">S</i> 分成 <i class="m">n</i> 个份额，<strong>任意 ≥<i class="m">k</i> 个可恢复 <i class="m">S</i>，任意 ≤<i class="m">k</i>−1 个得不到 <i class="m">S</i> 的任何信息</strong>（完善保密）；<i class="m">k</i>=<i class="m">n</i> 时为全票方案。</li><li>应用：密钥托管、发射控制、遗嘱公证、多方计算、容错存储。</li><li><span class="tag tag-must">必背</span><strong>Shamir 方案</strong>：选素数 <i class="m">p</i>&gt;<i class="m">S</i>，构造 <strong><i class="m">t</i>−1 次多项式 <i class="m">h</i>(<i class="m">x</i>)=<i class="m">S</i>+<i class="m">a</i><sub>1</sub><i class="m">x</i>+…+<i class="m">a</i><sub><i class="m">t</i>−1</sub><i class="m">x</i><sup><i class="m">t</i>−1</sup> mod <i class="m">p</i></strong>；第 <i class="m">i</i> 个份额是 (<i class="m">x</i><sub><i class="m">i</i></sub>, <i class="m">h</i>(<i class="m">x</i><sub><i class="m">i</i></sub>))。</li><li>重构：任取 <i class="m">t</i> 个份额做 <strong>Lagrange 插值求 <i class="m">h</i>(0)</strong>，即</li></ul>
+<div class="formula"><i class="m">S</i> = <i class="m">h</i>(0) = <span class="bigop"><span class="up"><i class="m">t</i></span><span class="sig">Σ</span><span class="lo"><i class="m">i</i>=1</span></span> <i class="m">y</i><sub><i class="m">i</i></sub> · <span class="bigop"><span class="sig">∏</span><span class="lo"><i class="m">j</i>≠<i class="m">i</i></span></span> <span class="frac"><span class="fn">0−<i class="m">x</i><sub><i class="m">j</i></sub></span><span class="fd"><i class="m">x</i><sub><i class="m">i</i></sub>−<i class="m">x</i><sub><i class="m">j</i></sub></span></span> (mod <i class="m">p</i>)</div>
+<ul><li>安全性原理：<i class="m">t</i>−1 个点对任意候选 <i class="m">S</i>′ 都能唯一确定一条 <i class="m">t</i>−1 次曲线，故所有 <i class="m">S</i>′ 等可能；<i class="m">t</i> 个点则唯一解。</li><li><span class="tag tag-kao">考点</span><strong>CRT 方案（Asmuth-Bloom）</strong>：选两两互素的模数 <i class="m">m</i><sub>1</sub>&lt;…&lt;<i class="m">m</i><sub><i class="m">n</i></sub>，满足 ∏<sub><i class="m">i</i>=1</sub><sup><i class="m">k</i></sup> <i class="m">m</i><sub><i class="m">i</i></sub> &gt; <i class="m">S</i>·∏<sub><i class="m">i</i>=1</sub><sup><i class="m">k</i>−1</sup> <i class="m">m</i><sub><i class="m">n</i>−<i class="m">i</i>+1</sub>；令 <i class="m">M</i>=∏<i class="m">m</i><sub><i class="m">i</i></sub>，随机 <i class="m">A</i>，<strong><i class="m">y</i>=<i class="m">S</i>+<i class="m">A</i>·<i class="m">M</i></strong>，份额 <i class="m">s</i><sub><i class="m">i</i></sub>=<i class="m">y</i> mod <i class="m">m</i><sub><i class="m">i</i></sub>；重构时用 CRT 求得 <i class="m">y</i>，再 <strong><i class="m">S</i> = <i class="m">y</i> mod <i class="m">M</i></strong>。</li><li><span class="tag tag-must">必背</span>两种方案的立足点：Shamir 靠<strong>多项式插值</strong>，CRT 靠<strong>中国剩余定理</strong>；都需要可信分发者，都要防份额伪造与重放。</li></ul>
+</section>
+<figure class="note-fig">
+<img src="assets/note-21.jpg" alt="第 39 页 · Shamir 门限方案的手算例题（例 5-4）" loading="lazy" decoding="async" width="950" height="894">
+<figcaption><span class="fign">笔记</span><span>第 39 页 · Shamir 门限方案的手算例题（例 5-4）</span><span class="zoom">点击放大</span></figcaption>
+</figure>
+<section class="sec" id="sec7-7">
+<h3><span class="h3n">7.7</span><span>Kerberos</span></h3>
+<ul><li>组成：<strong>KDC（含 AS 认证服务器 + TGS 票据授权服务器）</strong>、票据 Ticket、认证符 Authenticator、会话密钥；基于对称密码。</li><li><span class="tag tag-must">必背</span>六步流程（记"两轮交换 + 双向认证"）：<ol><li><i class="m">C</i>→AS: ID<sub><i class="m">C</i></sub>‖ID<sub><i class="m">T</i></sub>GS‖TS<sub>1</sub>；</li><li>AS→<i class="m">C</i>: <i class="m">E</i><sub>Kc</sub>[<i class="m">K</i><sub><i class="m">c</i>,tgs</sub>‖ID<sub><i class="m">T</i></sub>GS‖TS<sub>2</sub>‖lifetime‖<strong>Ticket<sub><i class="m">t</i></sub>gs</strong>]，其中 Ticket<sub><i class="m">t</i></sub>gs=<i class="m">E</i><sub>Ktgs</sub>[<i class="m">K</i><sub><i class="m">c</i>,tgs</sub>‖ID<sub><i class="m">C</i></sub>‖AD<sub><i class="m">C</i></sub>‖ID<sub><i class="m">T</i></sub>GS‖TS<sub>2</sub>‖lifetime]；</li><li><i class="m">C</i>→TGS: ID<sub><i class="m">V</i></sub>‖Ticket<sub><i class="m">t</i></sub>gs‖<strong>Auth<sub><i class="m">C</i></sub></strong>（Auth<sub><i class="m">C</i></sub>=<i class="m">E</i><sub>Kc,tgs</sub>[ID<sub><i class="m">C</i></sub>‖AD<sub><i class="m">C</i></sub>‖TS<sub>3</sub>]）；</li><li>TGS→<i class="m">C</i>: <i class="m">E</i><sub>Kc,tgs</sub>[<i class="m">K</i><sub><i class="m">c</i>,<i class="m">v</i></sub>‖ID<sub><i class="m">V</i></sub>‖TS<sub>4</sub>‖<strong>Ticket<sub><i class="m">v</i></sub></strong>]，Ticket<sub><i class="m">v</i></sub>=<i class="m">E</i><sub>Kv</sub>[<i class="m">K</i><sub><i class="m">c</i>,<i class="m">v</i></sub>‖ID<sub><i class="m">C</i></sub>‖AD<sub><i class="m">C</i></sub>‖ID<sub><i class="m">V</i></sub>‖TS<sub>4</sub>‖lifetime]；</li><li><i class="m">C</i>→<i class="m">V</i>: Ticket<sub><i class="m">v</i></sub>‖Auth<sub><i class="m">C</i></sub>′（Auth<sub><i class="m">C</i></sub>′=<i class="m">E</i><sub>Kc,<i class="m">v</i></sub>[ID<sub><i class="m">C</i></sub>‖AD<sub><i class="m">C</i></sub>‖TS<sub>5</sub>]）；</li><li><i class="m">V</i>→<i class="m">C</i>: <i class="m">E</i><sub>Kc,<i class="m">v</i></sub>[TS<sub>5</sub>+1]（可选，双向认证）。</li></ol></li><li><span class="tag tag-must">必背</span>两条防重放机制：<strong>票据可复用（有效期内）</strong>、<strong>认证符一次性（靠时间戳）</strong>。</li><li><span class="tag tag-must">必背</span>特点：单点登录（SSO）、全对称密钥、支持双向认证；缺点：<strong>要求时钟同步</strong>、KDC 单点故障、AS-REP 可离线口令猜测、跨域信任复杂。</li></ul>
+</section>
+<figure class="note-fig">
+<img src="assets/note-22.jpg" alt="第 57 页 · Kerberos 六步认证过程" loading="lazy" decoding="async" width="950" height="1289">
+<figcaption><span class="fign">笔记</span><span>第 57 页 · Kerberos 六步认证过程</span><span class="zoom">点击放大</span></figcaption>
+</figure>
+<section class="sec" id="sec7-8">
+<h3><span class="h3n">7.8</span><span><i class="m">X</i>.509 证书与 PKI</span></h3>
+<ul><li><span class="tag tag-must">必背</span>数字证书：由各方共同信任的 <strong>CA 签发</strong>，把<strong>用户身份与公钥绑定</strong>；作用类似身份证，可公开分发、离线验证。</li><li><span class="tag tag-must">必背</span><i class="m">X</i>.509 证书字段：<strong>版本、序列号、签名算法标识、颁发者、有效期、主体、主体公钥信息</strong>、颁发者唯一标识、主体唯一标识、扩展、<strong>CA 签名</strong>。</li><li><span class="tag tag-must">必背</span>证书验证路径：用签发者公钥验签 → 逐级向上直到<strong>信任根</strong> → 每级查有效期、用途、策略、CRL/OCSP 撤销状态。<strong>路径越长信任度越低</strong>。</li><li><span class="tag tag-must">必背</span>PKI 组成：<strong>CA</strong>（核心）、<strong>RA</strong>（注册审核）、<strong>证书库/目录</strong>（<i class="m">X</i>.500/LDAP）、<strong>CRL/OCSP</strong>、密钥管理（备份恢复、更新归档）、安全策略与交叉认证。</li><li>CA 职能：证书发放、更新、撤销、验证，发布 CRL；私钥泄露、身份变更、不再信任时撤销。</li><li>认证路径结构：树型（单一根）、森林型（多根但被共同信任）、通用结构（网状需寻找路径）。</li></ul>
+</section>
+<section class="sec" id="sec7-9">
+<h3><span class="h3n">7.9</span><span>SSL / TLS</span></h3>
+<ul><li><span class="tag tag-must">必背</span>分层：<strong>握手协议、更改密码规格协议、报警协议、记录协议</strong>；记录层建立在 TCP 之上，为应用层提供安全通道。</li><li>记录协议：分段 →（可选压缩）→ 加 MAC → 加密 → 加记录头；机密性靠对称加密，完整性靠 MAC。</li><li><span class="tag tag-must">必背</span>握手四阶段：<ol><li><strong>建立安全能力</strong>：ClientHello（版本、random<sub><i class="m">C</i></sub>、套件列表、压缩方法）→ ServerHello（选定版本/套件、random<sub><i class="m">S</i></sub>）；</li><li><strong>服务器认证与密钥交换</strong>：Certificate（服务器公钥）、ServerKeyExchange（必要时）、CertificateRequest（可选）、ServerHelloDone；</li><li><strong>客户端认证与密钥交换</strong>：验证证书 →（可选）送客户端证书 → ClientKeyExchange（用服务器公钥加密 <strong>premaster secret</strong>）→（可选）CertificateVerify；</li><li><strong>完成</strong>：双方发 ChangeCipherSpec（切换新密钥），再发 Finished（校验握手完整性）。</li></ol></li><li><span class="tag tag-must">必背</span>密钥导出：master<sub><i class="m">s</i></sub>ecret = PRF(premaster, "master secret", random<sub><i class="m">C</i></sub>‖random<sub><i class="m">S</i></sub>)；key<sub><i class="m">b</i></sub>lock = PRF(master<sub><i class="m">s</i></sub>ecret, "key expansion", …)，再切成加密/MAC/IV 密钥。</li><li><span class="tag tag-kao">考点</span>TLS 1.3：1-RTT 握手、<strong>强制 (EC)DHE 前向安全</strong>、只保留 AEAD、废除 RSA 密钥交换与 CBC；0-RTT 有重放风险；握手报文加密。</li><li>现状：SSL 3.0 已废弃，TLS 1.0/1.1 已弃用，用 <strong>TLS 1.2/1.3</strong>。</li></ul>
+</section>
+<figure class="note-fig">
+<img src="assets/note-23.jpg" alt="第 56 页 · SSL/TLS 握手四阶段与 IPsec 层次" loading="lazy" decoding="async" width="950" height="1297">
+<figcaption><span class="fign">笔记</span><span>第 56 页 · SSL/TLS 握手四阶段与 IPsec 层次</span><span class="zoom">点击放大</span></figcaption>
+</figure>
+<section class="sec" id="sec7-10">
+<h3><span class="h3n">7.10</span><span>IPsec 与 IKE</span></h3>
+<ul><li><span class="tag tag-must">必背</span>IPsec：<strong>网络层</strong>安全，提供访问控制、无连接完整性、数据源认证、防重放、保密性；由 <strong>AH 与 ESP</strong> 两个协议实现，依赖 <strong>SPD（安全策略库）与 SAD（安全关联库）</strong>。</li><li><span class="tag tag-must">必背</span><strong>AH</strong>（认证头，协议号 <strong>51</strong>）：提供完整性、源认证、防重放，<strong>不加密</strong>；对整个 IP 包（除可变字段）算 HMAC。</li><li><span class="tag tag-must">必背</span><strong>ESP</strong>（封装安全载荷，协议号 <strong>50</strong>）：提供加密 + 可选完整性/认证/防重放；传输模式保护上层协议，隧道模式保护整个 IP 包（VPN）。</li><li><span class="tag tag-must">必背</span>两种模式：<strong>传输模式</strong>（主机到主机、端到端，保护载荷）；<strong>隧道模式</strong>（网关到网关，保护整个原始 IP 包）。</li><li><span class="tag tag-kao">考点</span>SA 是<strong>单向</strong>的，由三元组 (SPI, 目的 IP, 安全协议标识) 唯一标识；SAD 存参数，SPD 存策略（丢弃 / 绕过 / 采用 IPsec）。</li><li><span class="tag tag-must">必背</span><strong>IKE</strong>（UDP 500）：<strong>阶段 1</strong> 建立 ISAKMP SA（主模式或野蛮模式，PSK 或证书，DH 协商）；<strong>阶段 2</strong> 用快速模式建立 IPsec SA；IKEv2 简化流程、支持 NAT 穿越。</li></ul>
+</section>
+<section class="sec" id="sec7-11">
+<h3><span class="h3n">7.11</span><span>协议分层与用途对照</span></h3>
+<div class="tbl-wrap"><table><thead><tr><th>协议</th><th>所处层次</th><th>主要用途</th><th>基于什么密码</th></tr></thead><tbody><tr><td>Kerberos</td><td>应用层</td><td>身份认证 + 会话密钥分发</td><td>对称（KDC）</td></tr><tr><td><i class="m">X</i>.509 / PKI</td><td>支撑设施</td><td>公钥与身份绑定、证书管理</td><td>公钥签名（CA）</td></tr><tr><td>SSL / TLS</td><td>传输层之上</td><td>为应用提供安全通道</td><td>对称 + 公钥 + 哈希</td></tr><tr><td>IPsec / IKE</td><td>网络层</td><td>主机/网关间安全、VPN</td><td>对称 + 公钥（IKE 协商）</td></tr></tbody></table></div>
+<ul><li><span class="tag tag-must">必背</span>一句话串起本章：<strong>对称加密解决"快"，公钥解决"密钥怎么给"，证书解决"公钥是谁的"，Kerberos/TLS/IPsec 则是把这些零件组装到具体层次上的工程协议。</strong></li></ul>
+</section>
+</div>
+<div class="chapter" id="ch8">
+<h2><span class="num">八、</span><span>考前速查<span class="h2s">数字·公式·易混·答题套路</span></span></h2>
+<figure class="note-fig">
+<img src="assets/note-24.jpg" alt="手写速查页：攻击类型与安全服务" loading="lazy" decoding="async" width="1300" height="2330">
+<figcaption><span class="fign">笔记</span><span>手写速查页 —— 四类攻击的对照、MAC 与签名的边界、IPSec/SSL 的层次、SSL 记录协议五步，以及「谁能提供什么」的服务矩阵。</span><span class="zoom">点击放大</span></figcaption>
+</figure>
+
+<section class="sec" id="sec8-1">
+<h3><span class="h3n">8.1</span><span>关键数字表（默写用）</span></h3>
+<div class="tbl-wrap"><table><thead><tr><th>算法/方案</th><th>分组·输出</th><th>密钥</th><th>轮数/其他</th></tr></thead><tbody><tr><td><i class="m">n</i> 级 LFSR</td><td>周期 ≤ 2<sup><i class="m">n</i></sup>−1</td><td>特征多项式 <i class="m">n</i> 次</td><td><i class="m">m</i> 序列 = 本原多项式，线性复杂度 <i class="m">n</i></td></tr><tr><td>DES</td><td>64 位</td><td>64 位（有效 <strong>56</strong>）</td><td>16 轮；子密钥 <strong>48</strong> 位；8 个 <i class="m">S</i> 盒（6→4）</td></tr><tr><td>3DES</td><td>64 位</td><td>112（两密钥）/168（三密钥）</td><td>EDE；<i class="m">k</i><sub>1</sub>=<i class="m">k</i><sub>2</sub> 时退化为 DES</td></tr><tr><td>IDEA</td><td>64 位</td><td>128 位</td><td>8 轮；52 个 16 位子密钥</td></tr><tr><td>AES</td><td>128 位</td><td>128/192/256</td><td>10/12/14 轮；<i class="m">S</i> 盒 8→8</td></tr><tr><td>SM4</td><td>128 位</td><td>128 位</td><td>32 轮</td></tr><tr><td>MD5</td><td>输出 <strong>128</strong> 位</td><td>—</td><td>分组 512 位，MD 结构</td></tr><tr><td>SHA-1</td><td>输出 <strong>160</strong> 位</td><td>—</td><td>分组 512 位</td></tr><tr><td>SHA-256</td><td>输出 <strong>256</strong> 位</td><td>—</td><td>分组 512 位</td></tr><tr><td>SHA-3</td><td>可变长</td><td>—</td><td>Sponge，<i class="m">b</i>=<i class="m">r</i>+<i class="m">c</i></td></tr><tr><td>HMAC</td><td>同底层哈希</td><td>ipad=0<i class="m">x</i>36，opad=0<i class="m">x</i>5<i class="m">C</i></td><td>可预计算内/外层状态</td></tr><tr><td>RSA</td><td>—</td><td><i class="m">n</i> ≥ 1024（现用 2048/3072）；<i class="m">e</i>=65537</td><td>分解 <i class="m">n</i> 是唯一已知攻破途径</td></tr><tr><td>Rabin</td><td>—</td><td><i class="m">n</i>=pq，<i class="m">p</i> ≡ <i class="m">q</i> ≡ 3 mod 4</td><td>解密出 <strong>4 个根</strong></td></tr><tr><td>ElGamal</td><td>—</td><td><i class="m">p</i>、<i class="m">g</i>、<i class="m">x</i></td><td>密文 2 倍膨胀，概率加密</td></tr><tr><td>DSA</td><td>—</td><td><i class="m">p</i> 512–1024，<i class="m">q</i> 160</td><td>签名 (<i class="m">r</i>,<i class="m">s</i>)</td></tr><tr><td>ECC</td><td>—</td><td>160 位 ≈ RSA 1024</td><td>ECDLP，点运算</td></tr></tbody></table></div>
+</section>
+<section class="sec" id="sec8-2">
+<h3><span class="h3n">8.2</span><span>公式墙</span></h3>
+<ul><li>一次一密：<i class="m">c</i> = <i class="m">m</i> ⊕ <i class="m">k</i>，<i class="m">m</i> = <i class="m">c</i> ⊕ <i class="m">k</i>。</li><li>移位密码：<i class="m">E</i><sub><i class="m">k</i></sub>(<i class="m">i</i>) = (<i class="m">i</i> + <i class="m">k</i>) mod <i class="m">q</i>；仿射：<i class="m">E</i><sub><i class="m">k</i></sub>(<i class="m">i</i>) = (<i class="m">k</i><sub>1</sub><i class="m">i</i> + <i class="m">k</i><sub>0</sub>) mod <i class="m">q</i>。</li><li>维吉尼亚：<i class="m">c</i><sub><i class="m">i</i></sub> = (<i class="m">m</i><sub><i class="m">i</i></sub> + <i class="m">k</i><sub><i class="m">i</i></sub>) mod <i class="m">q</i>。</li><li>LFSR：<i class="m">a</i><sub><i class="m">k</i>+<i class="m">n</i></sub> = <i class="m">c</i><sub>1</sub><i class="m">a</i><sub><i class="m">k</i>+<i class="m">n</i>−1</sub> ⊕ … ⊕ <i class="m">c</i><sub><i class="m">n</i></sub> <i class="m">a</i><sub><i class="m">k</i></sub>；特征多项式 <i class="m">p</i>(<i class="m">x</i>)=1+<i class="m">c</i><sub>1</sub><i class="m">x</i>+…+<i class="m">c</i><sub><i class="m">n</i></sub><i class="m">x</i><sup><i class="m">n</i></sup>。</li><li>Feistel：<i class="m">L</i><sub><i class="m">i</i></sub> = <i class="m">R</i><sub><i class="m">i</i>−1</sub>，<i class="m">R</i><sub><i class="m">i</i></sub> = <i class="m">L</i><sub><i class="m">i</i>−1</sub> ⊕ <i class="m">F</i>(<i class="m">R</i><sub><i class="m">i</i>−1</sub>, <i class="m">K</i><sub><i class="m">i</i></sub>)；解密子密钥逆序。</li><li>DES 的 <i class="m">f</i>：<i class="m">f</i>(<i class="m">R</i>,<i class="m">K</i>) = <i class="m">P</i>( <i class="m">S</i>( <i class="m">E</i>(<i class="m">R</i>) ⊕ <i class="m">K</i> ) )。</li><li>CBC：<i class="m">C</i><sub><i class="m">i</i></sub> = <i class="m">E</i><sub><i class="m">K</i></sub>(<i class="m">P</i><sub><i class="m">i</i></sub> ⊕ <i class="m">C</i><sub><i class="m">i</i>−1</sub>)，<i class="m">C</i><sub>0</sub>=IV。</li><li>CFB：<i class="m">C</i><sub><i class="m">i</i></sub> = <i class="m">P</i><sub><i class="m">i</i></sub> ⊕ MSB<sub><i class="m">r</i></sub>(<i class="m">E</i><sub><i class="m">K</i></sub>(<i class="m">C</i><sub><i class="m">i</i>−1</sub>))。</li><li>OFB：<i class="m">O</i><sub><i class="m">i</i></sub> = <i class="m">E</i><sub><i class="m">K</i></sub>(<i class="m">O</i><sub><i class="m">i</i>−1</sub>)，<i class="m">C</i><sub><i class="m">i</i></sub> = <i class="m">P</i><sub><i class="m">i</i></sub> ⊕ <i class="m">O</i><sub><i class="m">i</i></sub>。</li><li>CTR：<i class="m">C</i><sub><i class="m">i</i></sub> = <i class="m">P</i><sub><i class="m">i</i></sub> ⊕ <i class="m">E</i><sub><i class="m">K</i></sub>(IV+<i class="m">i</i>)。</li><li>AES 列混淆：<i class="m">b</i> = <i class="m">C</i>·<i class="m">a</i>，<i class="m">C</i> = <span class="mat"><span class="mr"><span>02</span><span>03</span><span>01</span><span>01</span></span><span class="mr"><span>01</span><span>02</span><span>03</span><span>01</span></span><span class="mr"><span>01</span><span>01</span><span>02</span><span>03</span></span><span class="mr"><span>03</span><span>01</span><span>01</span><span>02</span></span></span>（GF(2<sup>8</sup>)，模 <i class="m">x</i><sup>4</sup>+1）。</li><li>RSA：<i class="m">c</i> = <i class="m">m</i><sup><i class="m">e</i></sup> mod <i class="m">n</i>，<i class="m">m</i> = <i class="m">c</i><sup><i class="m">d</i></sup> mod <i class="m">n</i>，ed ≡ 1 mod φ(<i class="m">n</i>)。</li><li>RSA-CRT：<i class="m">m</i> = <i class="m">m</i><sub><i class="m">q</i></sub> + <i class="m">h</i>·<i class="m">q</i>，<i class="m">h</i> = <i class="m">q</i><sup>−1</sup>(<i class="m">m</i><sub><i class="m">p</i></sub> − <i class="m">m</i><sub><i class="m">q</i></sub>) mod <i class="m">p</i>。</li><li>Rabin：<i class="m">c</i> = <i class="m">m</i><sup>2</sup> mod <i class="m">n</i>；<i class="m">m</i><sub><i class="m">p</i></sub> = <i class="m">c</i><sup>(<i class="m">p</i>+1)/4</sup> mod <i class="m">p</i>。</li><li>ElGamal 加密：(<i class="m">C</i><sub>1</sub>, <i class="m">C</i><sub>2</sub>) = (<i class="m">g</i><sup><i class="m">k</i></sup>, <i class="m">m</i>·<i class="m">y</i><sup><i class="m">k</i></sup>)；解密 <i class="m">m</i> = <i class="m">C</i><sub>2</sub>·(<i class="m">C</i><sub>1</sub><sup><i class="m">x</i></sup>)<sup>−1</sup>。</li><li>DH：<i class="m">K</i> = (<i class="m">g</i><sup><i class="m">b</i></sup>)<sup><i class="m">a</i></sup> = (<i class="m">g</i><sup><i class="m">a</i></sup>)<sup><i class="m">b</i></sup> = <i class="m">g</i><sup>ab</sup> mod <i class="m">p</i>。</li><li>ECC 点加：λ=(<i class="m">y</i><sub>2</sub>−<i class="m">y</i><sub>1</sub>)/(<i class="m">x</i><sub>2</sub>−<i class="m">x</i><sub>1</sub>)；倍点 λ=(3<i class="m">x</i><sub>1</sub><sup>2</sup>+<i class="m">a</i>)/(2<i class="m">y</i><sub>1</sub>)；<i class="m">x</i><sub>3</sub>=λ<sup>2</sup>−<i class="m">x</i><sub>1</sub>−<i class="m">x</i><sub>2</sub>；<i class="m">y</i><sub>3</sub>=λ(<i class="m">x</i><sub>1</sub>−<i class="m">x</i><sub>3</sub>)−<i class="m">y</i><sub>1</sub>。</li><li>EC-ElGamal：<i class="m">C</i><sub>1</sub>=kG，<i class="m">C</i><sub>2</sub>=<i class="m">P</i><sub><i class="m">m</i></sub>+kQ；解密 <i class="m">P</i><sub><i class="m">m</i></sub>=<i class="m">C</i><sub>2</sub>−dC<sub>1</sub>。</li><li>Schnorr 验证：<i class="m">r</i>′ = <i class="m">g</i><sup><i class="m">s</i></sup>·<i class="m">y</i><sup>−<i class="m">e</i></sup> mod <i class="m">p</i>，检查 <i class="m">e</i> = <i class="m">H</i>(<i class="m">m</i>‖<i class="m">r</i>′)（若采用"公钥 <i class="m">y</i>=<i class="m">g</i><sup>−<i class="m">x</i></sup>"的写法，则验证式改为 <i class="m">r</i>′ = <i class="m">g</i><sup><i class="m">s</i></sup>·<i class="m">y</i><sup><i class="m">e</i></sup>，两种写法等价，答题时任选一套即可）。</li><li>DSA：<i class="m">r</i> = (<i class="m">g</i><sup><i class="m">k</i></sup> mod <i class="m">p</i>) mod <i class="m">q</i>，<i class="m">s</i> = <i class="m">k</i><sup>−1</sup>(<i class="m">H</i>(<i class="m">m</i>)+xr) mod <i class="m">q</i>；验证 <i class="m">v</i> = ((<i class="m">g</i><sup><i class="m">u</i></sup><sub>1</sub> <i class="m">y</i><sup><i class="m">u</i></sup><sub>2</sub>) mod <i class="m">p</i>) mod <i class="m">q</i> = <i class="m">r</i>。</li><li>HMAC：HMAC<sub><i class="m">K</i></sub>(<i class="m">M</i>) = <i class="m">H</i>((<i class="m">K</i>⊕opad) ‖ <i class="m">H</i>((<i class="m">K</i>⊕ipad) ‖ <i class="m">M</i>))。</li><li>生日攻击：复杂度 2<sup><i class="m">m</i>/2</sup>（<i class="m">m</i> 为输出位数）。</li></ul>
+</section>
+<section class="sec" id="sec8-3">
+<h3><span class="h3n">8.3</span><span>二十组易混对照</span></h3>
+<div class="tbl-wrap"><table><thead><tr><th>左边</th><th>右边</th><th>一句话区分</th></tr></thead><tbody><tr><td>无条件安全</td><td>计算安全</td><td>前者不看算力（一次一密），后者依赖困难假设</td></tr><tr><td>被动攻击</td><td>主动攻击</td><td>前者只窃听、难检测；后者会改、难预防</td></tr><tr><td>扩散 Diffusion</td><td>混淆 Confusion</td><td>扩散糊住"明文—密文"关系；混淆糊住"密钥—密文"关系</td></tr><tr><td>Feistel</td><td>SPN</td><td>Feistel 每轮只动一半且加解密相似；SPN 每轮动整个状态但要逆变换</td></tr><tr><td>2DES</td><td>3DES-EDE</td><td>2DES 被中途相遇降到 2<sup>57</sup>；EDE 才是真 112 位</td></tr><tr><td>CBC 错误传播</td><td>CFB / OFB</td><td>CBC 2 块；CFB 多段且自同步；OFB 只错对应位却怕失步</td></tr><tr><td>单向函数</td><td>陷门单向函数</td><td>后者"知道陷门就能求逆"，才是公钥密码的基础</td></tr><tr><td>CDH</td><td>DDH</td><td>前者算 <i class="m">g</i><sup>ab</sup>，后者判断它像不像随机</td></tr><tr><td>RSA 加密</td><td>RSA 签名</td><td>加密用对方公钥、签名用自己私钥；顺序正好相反</td></tr><tr><td>Rabin</td><td>RSA</td><td>Rabin 可证明等价于分解；RSA 只是"相信"等价</td></tr><tr><td>ElGamal 加密</td><td>ElGamal 签名</td><td>加密要随机 <i class="m">k</i> 与 <i class="m">y</i><sup><i class="m">k</i></sup>；签名要随机 <i class="m">k</i> 与 <i class="m">k</i><sup>−1</sup></td></tr><tr><td>MAC</td><td>数字签名</td><td>MAC 双方共钥、可否认；签名公私钥、不可否认</td></tr><tr><td>抗弱碰撞</td><td>抗强碰撞</td><td>前者给定 <i class="m">x</i><sub>1</sub> 找 <i class="m">x</i><sub>2</sub>；后者任意两消息碰撞，更难</td></tr><tr><td>HMAC</td><td>CBC-MAC</td><td>HMAC 用 ipad/opad 双哈希；CBC-MAC 取 CBC 末块</td></tr><tr><td>消息新鲜性</td><td>主体活现性</td><td>前者管"消息是不是新的"，后者管"对方是不是真在线"</td></tr><tr><td>身份证实</td><td>身份识别</td><td>前者一对一验证"我是谁"，后者一对多检索"你是谁"</td></tr><tr><td>链路加密</td><td>端到端加密</td><td>前者逐段解密、保护路由；后者中间不解密、路由明文</td></tr><tr><td>Kerberos AS</td><td>TGS</td><td>AS 发 TGT（证明你是谁），TGS 发服务票据（换服务密钥）</td></tr><tr><td>IPsec AH</td><td>ESP</td><td>AH 只认证不加密；ESP 加密 + 可选认证</td></tr><tr><td>传输模式</td><td>隧道模式</td><td>前者保护载荷（端到端），后者保护整个 IP 包（网关到网关）</td></tr></tbody></table></div>
+</section>
+<section class="sec" id="sec8-4">
+<h3><span class="h3n">8.4</span><span>简答题的得分点写法</span></h3>
+<ul><li><span class="tag tag-must">必背</span>固定结构：<strong>一句话定义 + 3~5 个关键词（分点）+ 一句对比或优缺点 + 一句结论</strong>。阅卷按点给分，不必逐字背。</li><li>举例（Feistel）：①定义：分组密码的迭代结构，把分组分成左右两半；②迭代：<i class="m">L</i><sub><i class="m">i</i></sub>=<i class="m">R</i><sub><i class="m">i</i>−1</sub>，<i class="m">R</i><sub><i class="m">i</i></sub>=<i class="m">L</i><sub><i class="m">i</i>−1</sub>⊕<i class="m">F</i>(<i class="m">R</i><sub><i class="m">i</i>−1</sub>,<i class="m">K</i><sub><i class="m">i</i></sub>)；③解密：同一算法、子密钥逆序；④关键优势：<strong>轮函数不必可逆</strong>，加解密相似、省硬件；⑤结论：DES 采用该结构。</li><li>举例（CBC）：①定义/公式：<i class="m">C</i><sub><i class="m">i</i></sub>=<i class="m">E</i><sub><i class="m">K</i></sub>(<i class="m">P</i><sub><i class="m">i</i></sub>⊕<i class="m">C</i><sub><i class="m">i</i>−1</sub>)，<i class="m">C</i><sub>0</sub>=IV；②特点：隐蔽统计特性、2 块错误传播、自同步；③并行性：加密不可、解密可；④IV 要求：随机不可预测。</li><li><span class="tag tag-kao">考点</span>问"为什么/优缺点"时，一定分条 + 用"因为…所以…"连接，避免只写结论。</li><li><span class="tag tag-err">易错</span>答题时把"加密/解密"、"公钥/私钥"、"选择明文/已知明文"写反，是失分重灾区——写完回读一遍角色。</li></ul>
+</section>
+<section class="sec" id="sec8-5">
+<h3><span class="h3n">8.5</span><span>复习路线与考纲优先级</span></h3>
+<ul><li><span class="tag tag-must">必背</span>按考纲六模块的复习顺序（也是本清单的章节顺序）：<ol><li>基础概念 + 古典密码（送分，先把术语写对）；</li><li>流密码（LFSR、<i class="m">m</i> 序列、同步/自同步）——概念题为主；</li><li>分组密码（DES/AES/五模式）——<strong>分值最重</strong>，简答 + 计算都可能出；</li><li>公钥密码（RSA 必会算，DH/ElGamal/ECC 会写流程）；</li><li>哈希与 MAC（性质、生日攻击、HMAC 结构）；</li><li>数字签名（RSA/DSA/Schnorr/ElGamal 四套流程）；</li><li>安全协议（Kerberos、<i class="m">X</i>.509/PKI、SSL/TLS、IPsec）；</li><li><strong>攻击面对照</strong>（第九章）——配合三、四章，把"每种算法怕哪种攻击"过一遍。</li></ol></li><li><span class="tag tag-kao">考点</span>计算题要单独练的四类：<strong>LFSR 递推与周期、RSA 加解密与求逆元、椭圆曲线点运算、生日攻击复杂度</strong>。</li><li><span class="tag tag-kao">考点</span>考纲明确要求但容易漏的：信息论安全（一次一密）、CBC-MAC、IPsec 与 IKE、<i class="m">X</i>.509 与 PKI、传输层安全。</li><li>课件超出考纲、了解即可（不必深挖）：差分/线性密码分析的具体算法、SAFER+、IDEA 细节、背包与 NTRU、Shamir 门限秘密分割、后量子算法。</li><li>本清单中标注<span class="tag tag-must">必背</span>的条目建议能默写关键词；<span class="tag tag-kao">考点</span>条目至少能认出并说一句；其余条目读懂即可。</li></ul>
+</section>
+<div class="chapter" id="ch9">
+<h2><span class="num">九、</span><span>攻击面全景<span class="h2s">攻击类型 · 专属攻击 · 抗攻击能力矩阵</span></span></h2>
+<div class="note">本章回答三类问题：<b>①</b> 每种密码体制最怕哪种攻击模型（唯密文 / 已知明文 / 选择明文 / 选择密文）；<b>②</b> 每种算法各自有哪些"专属"攻击（不是通用模型能概括的）；<b>③</b> 每个算法的抗攻击能力到底强在哪、弱在哪。建议配合第三、四章一起看。</div>
+
+<section class="sec" id="sec9-1">
+<h3><span class="h3n">9.1</span><span>攻击者能力谱系（五种标准模型 + 四种扩展）</span></h3>
+<div class="tbl-wrap"><table><thead><tr><th>模型</th><th>攻击者手里有什么</th><th>目标</th><th>典型手段</th><th>经典例子</th></tr></thead><tbody>
+<tr><td>唯密文 COA</td><td>算法 + 一段或若干段密文</td><td>恢复明文或密钥</td><td>统计分析、穷举、结构分析</td><td>凯撒的频率分析；DES 的 2<sup>56</sup> 穷搜</td></tr>
+<tr><td>已知明文 KPA</td><td>若干组"明文—密文"对</td><td>恢复密钥或解出新密文</td><td>线性密码分析、解线性方程组</td><td>DES 线性分析（2<sup>43</sup> 对）；Hill 密码解出 <i class="m">K</i></td></tr>
+<tr><td>选择明文 CPA</td><td>加密黑盒，可自选任意明文</td><td>恢复密钥或解出目标密文</td><td>差分分析、构造特殊明文</td><td>DES 差分分析（2<sup>47</sup> 对）；RSA 低指数广播；可能字攻击</td></tr>
+<tr><td>选择密文 CCA</td><td>解密黑盒（非自适应，事先选好）</td><td>恢复目标明文</td><td>构造密文、观察解密结果</td><td>RSA 乘法同态构造；Bleichenbacher 填充预言</td></tr>
+<tr><td>自适应选择密文 CCA2</td><td>解密黑盒，可根据上次结果继续问</td><td>同上，能力最强</td><td>逐步逼近、预言机查询</td><td>PKCS#1 <i class="m">v</i>1.5 填充预言攻击（ROBOT）</td></tr>
+</tbody></table></div>
+<ul>
+<li><span class="tag tag-must">必背</span>强度顺序：<strong>COA &lt; KPA &lt; CPA &lt; CCA &lt; CCA2</strong>。给方案定安全性时，至少要说明它在此谱系中的哪一档是安全的（如"RSA-OAEP 在 CCA2 下安全"）。</li>
+<li><span class="tag tag-kao">考点</span>四种扩展模型（考纲不强调，但简答题常用来加分）：
+<ol>
+<li><strong>选择消息攻击（签名）</strong>：可让签名者对任意消息签名，再伪造一条没签过的消息 —— 安全目标是"存在性不可伪造（EUF-CMA）"；</li>
+<li><strong>相关密钥 / 相关消息攻击</strong>：密钥或消息之间存在已知关系（如 AES-256 的相关密钥攻击、WEP 的 IV 复用）；</li>
+<li><strong>侧信道攻击（SCA）</strong>：不破数学，而是看物理泄露 —— 计时、功耗（SPA/DPA）、缓存争用、电磁辐射；</li>
+<li><strong>故障攻击（DFA）</strong>：在运算中注入错误，用错误结果反推密钥（RSA-CRT 一次故障即可分解 <i class="m">n</i>）。</li>
+</ol></li>
+</ul>
+</section>
+
+<section class="sec" id="sec9-2">
+<h3><span class="h3n">9.2</span><span>攻击类型 ↔ 算法：谁怕哪种攻击</span></h3>
+<div class="tbl-wrap"><table><thead><tr><th>算法 / 方案</th><th>最现实的攻击模型</th><th>该模型下的代表攻击</th><th>一句话结论</th></tr></thead><tbody>
+<tr><td>移位 / 仿射 / 维吉尼亚</td><td>COA</td><td>频率分析、Kasiski + 重合指数</td><td>唯密文即可破，无现代意义</td></tr>
+<tr><td>Hill 密码</td><td>KPA</td><td>用 <i class="m">L</i> 组明密文解矩阵方程</td><td>抗频率分析，但不抗已知明文</td></tr>
+<tr><td>一次一密 OTP</td><td>—</td><td>（仅密钥重用）两次一密</td><td>无条件安全，前提是密钥真随机且只用一次</td></tr>
+<tr><td>LFSR 流密码</td><td>KPA</td><td>2<i class="m">n</i> bit 密钥流反解反馈系数</td><td>线性复杂度太低，必须加非线性</td></tr>
+<tr><td>DES</td><td>COA（穷搜）/ CPA（差分）/ KPA（线性）</td><td>2<sup>56</sup> 穷搜、2<sup>47</sup> 选择明文、2<sup>43</sup> 已知明文</td><td>结构不弱，<strong>密钥太短</strong>才是死因</td></tr>
+<tr><td>3DES（112 位）</td><td>COA</td><td>2<sup>112</sup> 穷搜（实际不可行）</td><td>安全但慢、分组小</td></tr>
+<tr><td>AES-128</td><td>侧信道 / 故障</td><td>缓存计时、DFA；理论有 biclique 2<sup>126</sup></td><td>数学上无实用攻击，<strong>实现才是短板</strong></td></tr>
+<tr><td>RSA</td><td>COA（分解）/ CPA（小指数、共模）/ CCA（填充预言）</td><td>NFS、<i class="m">H</i>åstad 广播、Bleichenbacher</td><td>参数 + 填充决定安全，不是算法本身</td></tr>
+<tr><td>Rabin</td><td>CCA</td><td>4 个平方根造成解密不唯一、可被选择密文区分</td><td>安全性可证明等价于分解，但必须加冗余</td></tr>
+<tr><td>ElGamal</td><td>CPA（可能字）/ CCA（同态）</td><td><i class="m">k</i> 重用、乘性同态篡改</td><td>概率加密抗可能字，但同态性要防</td></tr>
+<tr><td>Diffie-Hellman</td><td>主动攻击（无认证）</td><td>中间人替换 <i class="m">g</i><sup><i class="m">a</i></sup> / <i class="m">g</i><sup><i class="m">b</i></sup></td><td>协议本身不认证身份，必须配证书/签名</td></tr>
+<tr><td>ECC</td><td>COA（ECDLP）/ CPA（无效曲线）</td><td>Pollard-ρ <i class="m">O</i>(√<i class="m">n</i>)、无效曲线攻击</td><td>曲线选错（超奇异/异常）会瞬间崩</td></tr>
+<tr><td>MD5 / SHA-1</td><td>碰撞攻击</td><td>王小云 2004；SHAttered 2017</td><td>抗碰撞已破，禁用</td></tr>
+<tr><td>SHA-2 / SHA-3</td><td>—（只余生日界）</td><td>碰撞 2<sup>128</sup>（SHA-256）</td><td>目前安全</td></tr>
+<tr><td>CBC-MAC</td><td>选择消息</td><td>变长消息的长度扩展</td><td>必须固定长度或用 CMAC</td></tr>
+<tr><td>HMAC</td><td>选择消息</td><td>无实用攻击（依赖压缩函数是 PRF）</td><td>即使底层哈希有碰撞也可用</td></tr>
+<tr><td>DSA / ECDSA / Schnorr</td><td>选择消息</td><td><i class="m">k</i> 重用或 <i class="m">k</i> 可预测</td><td>随机数一失守，私钥必泄</td></tr>
+<tr><td>Kerberos / TLS / IPsec</td><td>主动攻击（Dolev-Yao）</td><td>重放、MITM、降级、票据盗用</td><td>协议漏洞多在"认证与新鲜性"上</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="sec" id="sec9-3">
+<h3><span class="h3n">9.3</span><span>各算法的"专属攻击"清单</span></h3>
+
+<p><strong>一、古典密码与流密码</strong></p>
+<ul>
+<li><strong>频率分析</strong>（COA）：字母、双字母、单词长度的统计；单表代换必破。</li>
+<li><strong>Kasiski 测试 / 重合指数</strong>（COA）：先定维吉尼亚的周期 <i class="m">d</i>，再按列做频率分析。</li>
+<li><strong>已知明文解方程</strong>（KPA）：仿射、Hill 直接解线性方程组求密钥。</li>
+<li><strong>2<i class="m">n</i> bit 反解</strong>（KPA）：<i class="m">n</i> 级 LFSR 只需 2<i class="m">n</i> bit 密钥流即可解出全部反馈系数 —— 这是"LFSR 不能直接当密钥流"的根因。</li>
+<li><strong>相关攻击</strong>（CPA/KPA）：Geffe 生成器输出与 LFSR1、LFSR3 的符合率均为 3/4，可分离出各条驱动序列。</li>
+<li><strong>插入/删除比特</strong>：同步流密码一旦失步即全乱，属于工程攻击面。</li>
+</ul>
+
+<p><strong>二、DES / 3DES</strong></p>
+<ul>
+<li><strong>穷举密钥</strong>（COA）：2<sup>56</sup> ≈ 7.2×10<sup>16</sup>，1998 年 EFF 机器 56 小时、1999 年 22 小时。</li>
+<li><strong>差分密码分析</strong>（CPA）：Biham-Shamir，选 2<sup>47</sup> 组明文可破 16 轮 DES；<strong>轮数少时几分钟可破 8 轮</strong>。</li>
+<li><strong>线性密码分析</strong>（KPA）：Matsui，约 2<sup>43</sup> 组已知明密文。</li>
+<li><strong>互补特性</strong>（CPA）：<i class="m">E</i><sub><i class="m">k</i></sub>(<i class="m">x</i>) 与 <i class="m">E</i><sub><i class="m">k</i>̄</sub>(<i class="m">x</i>̄) 互补 → 穷搜密钥空间减半（2<sup>56</sup>→2<sup>55</sup>）。</li>
+<li><strong>弱密钥 / 半弱密钥</strong>：4 个弱密钥 + 12 个半弱密钥，使加密两次还原；随机选钥命中概率可忽略。</li>
+<li><strong>中途相遇</strong>（COA，针对 2DES）：时间 2<sup>57</sup>、空间 2<sup>56</sup> 即可破"112 位"的二重 DES → 这是不用 2DES 的原因。</li>
+</ul>
+
+<p><strong>三、AES</strong></p>
+<ul>
+<li><strong>积分 / Square 攻击</strong>（CPA）：利用 4 轮内"每个字节取遍 256 个值"的平衡性，主要威胁<strong>减少轮数</strong>的版本。</li>
+<li><strong>Biclique 攻击</strong>：对完整 AES-128 的理论复杂度约 2<sup>126</sup>（仅比穷搜快 4 倍），无实用意义。</li>
+<li><strong>相关密钥攻击</strong>：AES-256 在"密钥有已知差分"的强假设下可被攻破（2<sup>176</sup> 量级），实际协议不会提供这种能力。</li>
+<li><strong>缓存计时攻击</strong>：查表型实现（<i class="m">T</i>-table）的缓存命中差异可泄露密钥；对策 AES-NI / 位切片 / 常数时间实现。</li>
+<li><strong>故障攻击（DFA）</strong>：在第 8 轮注入 1 字节故障，几十个错误密文即可恢复末轮密钥。</li>
+<li><strong>模式误用</strong>：ECB 泄露明文结构；CTR/GCM 的 nonce 重用会直接泄露明文异或（GCM 还会毁掉认证密钥）。</li>
+</ul>
+
+<p><strong>四、RSA</strong></p>
+<ul>
+<li><strong>大整数分解</strong>（COA）：数域筛 NFS，亚指数；<i class="m">n</i> ≥ 2048 位才够用。</li>
+<li><strong>低指数广播（<i class="m">H</i>åstad）</strong>（CPA）：同一 <i class="m">m</i> 用 <i class="m">e</i>=3 发给 3 个互素模数，CRT 合并后直接开三次方。</li>
+<li><strong>共模攻击</strong>（CPA）：多用户共用 <i class="m">n</i>、不同 <i class="m">e</i>，且 gcd(<i class="m">e</i><sub>1</sub>,<i class="m">e</i><sub>2</sub>)=1 时，用 Beaumont 恒等式直接恢复 <i class="m">m</i>。</li>
+<li><strong>小私钥攻击（Wiener）</strong>：<i class="m">d</i> &lt; <i class="m">n</i><sup>0</sup>.25/3 时用连分数可从 (<i class="m">n</i>,<i class="m">e</i>) 直接求出 <i class="m">d</i>；Boneh-Durfee 推广到 <i class="m">d</i> &lt; <i class="m">n</i><sup>0</sup>.292。</li>
+<li><strong>Coppersmith</strong>：已知明文的部分比特（如高位）时，可用格方法恢复其余部分。</li>
+<li><strong>填充预言（Bleichenbacher）</strong>（CCA）：对 PKCS#1 <i class="m">v</i>1.5，利用"解密是否合法"这一个比特，几千次查询即可解出明文；OAEP 可防。</li>
+<li><strong>乘法同态伪造</strong>（CPA/CCA）：<i class="m">c</i><sub>1</sub><i class="m">c</i><sub>2</sub> 对应 <i class="m">m</i><sub>1</sub><i class="m">m</i><sub>2</sub>，可伪造或做选择密文攻击；签名场景下无哈希时可做存在性伪造。</li>
+<li><strong>CRT 故障攻击</strong>：CRT 解密时注入一次错误，用 gcd(<i class="m">c</i><sup><i class="m">d</i></sup>′−<i class="m">m</i>, <i class="m">n</i>) 即可分解 <i class="m">n</i>。</li>
+<li><strong>计时攻击</strong>：模幂的平方-乘分支与 Montgomery 归约的时间差异；对策常数时间、盲化。</li>
+</ul>
+
+<p><strong>五、ElGamal / DH / Rabin</strong></p>
+<ul>
+<li><strong><i class="m">k</i> 重用</strong>（ElGamal 加密）：同一 <i class="m">k</i> 加密两条消息，可由 <i class="m">c</i><sub>2</sub>/<i class="m">c</i><sub>2</sub>′ 直接得 <i class="m">m</i>/<i class="m">m</i>′；签名场景更致命（见 9.3 八）。</li>
+<li><strong>可能字攻击</strong>（CPA）：明文空间小则逐个加密比对；随机化 <i class="m">k</i> 天然抵抗。</li>
+<li><strong>同态篡改</strong>（CCA）：<i class="m">C</i><sub>2</sub>·<i class="m">y</i><sup>Δ</sup> 可让明文乘上已知因子，故需要"先加密后 MAC"或 CCA 安全方案。</li>
+<li><strong>小子群 / Pohlig-Hellman</strong>：<i class="m">p</i>−1 光滑时 DLP 可被分解到小素数上求解；用安全素数或 <i class="m">q</i> 阶子群规避。</li>
+<li><strong>DH 中间人</strong>：无认证时替换 <i class="m">g</i><sup><i class="m">a</i></sup>、<i class="m">g</i><sup><i class="m">b</i></sup>；对策证书、STS、PAKE。</li>
+<li><strong>无效公钥</strong>：不校验 1&lt;<i class="m">Y</i>&lt;<i class="m">p</i>−1 会遭小子群攻击；ECDH 不校验点在曲线上会遭无效曲线攻击。</li>
+<li><strong>Rabin 的 4 个根</strong>：解密不唯一，本身不构成攻击，但给选择密文区分提供了入口，必须加冗余。</li>
+</ul>
+
+<p><strong>六、椭圆曲线 ECC</strong></p>
+<ul>
+<li><strong>ECDLP</strong>（COA）：通用算法只有 Pollard-ρ，<i class="m">O</i>(√<i class="m">n</i>)，无亚指数算法 —— 这是 ECC 密钥短的根据。</li>
+<li><strong>MOV / Frey-<i class="m">R</i>ück 攻击</strong>：超奇异曲线把 ECDLP 归约到 GF(<i class="m">p</i><sup><i class="m">k</i></sup>) 的 DLP，<i class="m">k</i> 小时可解 → 禁用超奇异曲线。</li>
+<li><strong>SSAS 攻击</strong>：若 #<i class="m">E</i>(<i class="m">F</i><sub><i class="m">p</i></sub>)=<i class="m">p</i>（异常曲线），可用 <i class="m">p</i> 进对数在多项式时间解 ECDLP → 校验曲线阶。</li>
+<li><strong>无效曲线攻击</strong>：只校验 <i class="m">x</i> 不校验 <i class="m">y</i>，攻击者把点换到弱曲线上；对策"点在曲线上"检查。</li>
+<li><strong>扭曲曲线 / 小子群</strong>：基点阶含小因子时，用小子群泄低位；对策基点阶为大素数并做协因子清除。</li>
+<li><strong>侧信道</strong>：双倍-加法的分支与倍点次数泄露标量比特（SPA），DPA 更进一步；对策 Montgomery ladder、常数时间、随机化标量。</li>
+</ul>
+
+<p><strong>七、哈希与 MAC</strong></p>
+<ul>
+<li><strong>生日攻击</strong>（碰撞）：<i class="m">O</i>(2<sup><i class="m">n</i>/2</sup>)；SHA-256 即 2<sup>128</sup>。</li>
+<li><strong>碰撞攻击</strong>：MD5（2004 王小云，可实用构造）、SHA-1（2017 SHAttered，2<sup>63</sup> 级）；SHA-2/3 暂无。</li>
+<li><strong>长度扩展</strong>（MD 结构）：已知 <i class="m">H</i>(<i class="m">M</i>) 与 len(<i class="m">M</i>)，无需密钥即可算 <i class="m">H</i>(<i class="m">M</i>‖pad‖<i class="m">X</i>)；对 HMAC 无效（外层再哈希一次），对 SHA-3 无效（Sponge）。</li>
+<li><strong>选择前缀碰撞</strong>：可让两份不同文件摘要相同（证书伪造、恶意软件免杀）。</li>
+<li><strong>CBC-MAC 的变长缺陷</strong>：<i class="m">M</i>‖(MAC(<i class="m">M</i>)⊕<i class="m">M</i>) 的 MAC 不变；修复用 CMAC 或固定长度。</li>
+<li><strong>MAC 伪造 / 重放</strong>：输出 <i class="m">m</i> 位则伪造约 2<sup><i class="m">m</i></sup>；生日法 2<sup><i class="m">m</i>/2</sup>；重放需序号/时戳/nonce 对抗。</li>
+<li><strong>离线字典</strong>：口令哈希若无盐或迭代次数低，可被彩虹表/GPU 暴力破解；用 Argon2/scrypt/PBKDF2 + 盐。</li>
+</ul>
+
+<p><strong>八、数字签名</strong></p>
+<ul>
+<li><strong>随机数 <i class="m">k</i> 重用/可预测</strong>（DSA/ECDSA/ElGamal/Schnorr）：两次签名即可解出私钥（索尼 PS3 的 ECDSA 事故）；对策每次新 <i class="m">k</i> 或 RFC 6979 确定性 <i class="m">k</i>。</li>
+<li><strong>RSA 签名的存在性伪造</strong>：无哈希时任取 <i class="m">s</i> 令 <i class="m">m</i>=<i class="m">s</i><sup><i class="m">e</i></sup>，或利用乘性同态 <i class="m">s</i><sub>1</sub><i class="m">s</i><sub>2</sub> 伪造 <i class="m">m</i><sub>1</sub><i class="m">m</i><sub>2</sub>；对策先哈希 + PSS/PKCS#1 <i class="m">v</i>1.5。</li>
+<li><strong>签名验证缺失</strong>：只验签名不验证书链、不验用途（如把 CA 证书当终端证书），是 TLS 中间人的常见成因。</li>
+<li><strong>重放</strong>：签名本身不带新鲜性，需时间戳/序号/挑战值。</li>
+<li><strong>盲签名滥用</strong>：签名者不知内容却要负责，需限定用途与额度。</li>
+</ul>
+
+<p><strong>九、安全协议</strong></p>
+<ul>
+<li><strong>重放</strong>：Needham-Schroeder 第 ③ 步的旧票据重放（无时间戳）；Kerberos 靠时间戳 + 票据有效期化解。</li>
+<li><strong>中间人</strong>：无认证的 DH / 公钥分配；对策证书、STS、指纹校验。</li>
+<li><strong>降级攻击</strong>：TLS 的版本/套件降级（POODLE 针对 SSL 3.0 的 CBC 填充）；TLS 1.3 用降级保护字段防范。</li>
+<li><strong>填充预言</strong>：CBC 模式的 TLS 记录层（BEAST/POODLE/ROBOT）；对策 AEAD、常数时间校验。</li>
+<li><strong>票据/令牌盗用</strong>：Kerberos 的票据可被窃取重放（有效期内）；对策短有效期、绑定 IP、加密保护。</li>
+<li><strong>配置错误</strong>：IPsec 的弱 DH 组、未启用 PFS、SPD 过宽；TLS 允许弱套件。</li>
+</ul>
+</section>
+
+<section class="sec" id="sec9-4">
+<h3><span class="h3n">9.4</span><span>抗攻击能力矩阵（背这一张就够）</span></h3>
+<div class="tbl-wrap"><table><thead><tr><th>算法 / 方案</th><th>唯密文</th><th>已知明文</th><th>选择明文</th><th>选择密文</th><th>穷举</th><th>差分/线性</th><th>侧信道</th><th>量子（Shor/Grover）</th></tr></thead><tbody>
+<tr><td>凯撒 / 仿射 / 维吉尼亚</td><td class="c-no">✗</td><td class="c-no">✗</td><td class="c-no">✗</td><td class="c-no">✗</td><td class="c-no">✗</td><td class="c-mid">—</td><td class="c-mid">—</td><td class="c-mid">—</td></tr>
+<tr><td>DES（16 轮）</td><td class="c-mid">△</td><td class="c-ok">✓</td><td class="c-ok">✓</td><td class="c-ok">✓</td><td class="c-no">✗ 2<sup>56</sup></td><td class="c-ok">✓</td><td class="c-mid">△</td><td class="c-mid">△ Grover</td></tr>
+<tr><td>3DES（112 位）</td><td class="c-ok">✓</td><td class="c-ok">✓</td><td class="c-ok">✓</td><td class="c-ok">✓</td><td class="c-ok">✓</td><td class="c-ok">✓</td><td class="c-mid">△</td><td class="c-mid">△</td></tr>
+<tr><td>AES-128</td><td class="c-ok">✓</td><td class="c-ok">✓</td><td class="c-ok">✓</td><td class="c-ok">✓</td><td class="c-ok">✓ 2<sup>128</sup></td><td class="c-ok">✓</td><td class="c-mid">△</td><td class="c-mid">△ 2<sup>64</sup></td></tr>
+<tr><td>LFSR 流密码</td><td class="c-mid">△</td><td class="c-no">✗ 2<i class="m">n</i> bit</td><td class="c-no">✗</td><td class="c-no">✗</td><td class="c-mid">△</td><td class="c-no">✗ 线性</td><td class="c-no">✗</td><td class="c-mid">△</td></tr>
+<tr><td>RSA-2048（OAEP）</td><td class="c-ok">✓</td><td class="c-ok">✓</td><td class="c-ok">✓</td><td class="c-ok">✓</td><td class="c-ok">✓</td><td class="c-mid">—</td><td class="c-mid">△</td><td class="c-no">✗ Shor</td></tr>
+<tr><td>RSA 裸加密（无填充）</td><td class="c-ok">✓</td><td class="c-ok">✓</td><td class="c-no">✗ 小指数</td><td class="c-no">✗ 同态</td><td class="c-ok">✓</td><td class="c-mid">—</td><td class="c-mid">△</td><td class="c-no">✗</td></tr>
+<tr><td>Rabin</td><td class="c-ok">✓</td><td class="c-ok">✓</td><td class="c-ok">✓</td><td class="c-no">✗ 4 根</td><td class="c-ok">✓</td><td class="c-mid">—</td><td class="c-mid">△</td><td class="c-no">✗</td></tr>
+<tr><td>ElGamal</td><td class="c-ok">✓</td><td class="c-ok">✓</td><td class="c-mid">△ 可能字</td><td class="c-no">✗ 同态</td><td class="c-ok">✓</td><td class="c-mid">—</td><td class="c-mid">△</td><td class="c-no">✗</td></tr>
+<tr><td>DH（无认证）</td><td class="c-ok">✓</td><td class="c-ok">✓</td><td class="c-ok">✓</td><td class="c-ok">✓</td><td class="c-ok">✓</td><td class="c-mid">—</td><td class="c-mid">△</td><td class="c-no">✗</td></tr>
+<tr><td>ECC-256（标准曲线）</td><td class="c-ok">✓</td><td class="c-ok">✓</td><td class="c-ok">✓</td><td class="c-ok">✓</td><td class="c-ok">✓</td><td class="c-mid">—</td><td class="c-mid">△</td><td class="c-no">✗</td></tr>
+<tr><td>MD5 / SHA-1</td><td class="c-mid">△ 原像</td><td class="c-mid">△</td><td class="c-no">✗ 碰撞</td><td class="c-mid">—</td><td class="c-ok">✓</td><td class="c-no">✗ 长度扩展</td><td class="c-mid">△</td><td class="c-mid">△</td></tr>
+<tr><td>SHA-256</td><td class="c-ok">✓</td><td class="c-ok">✓</td><td class="c-ok">✓</td><td class="c-mid">—</td><td class="c-ok">✓</td><td class="c-no">✗ 长度扩展</td><td class="c-mid">△</td><td class="c-mid">△ 2<sup>128</sup></td></tr>
+<tr><td>SHA-3</td><td class="c-ok">✓</td><td class="c-ok">✓</td><td class="c-ok">✓</td><td class="c-mid">—</td><td class="c-ok">✓</td><td class="c-ok">✓ 抗扩展</td><td class="c-mid">△</td><td class="c-mid">△</td></tr>
+<tr><td>CBC-MAC</td><td class="c-mid">—</td><td class="c-mid">—</td><td class="c-no">✗ 变长</td><td class="c-mid">—</td><td class="c-ok">✓</td><td class="c-mid">—</td><td class="c-ok">✓</td><td class="c-mid">△</td></tr>
+<tr><td>HMAC-SHA256</td><td class="c-mid">—</td><td class="c-mid">—</td><td class="c-ok">✓</td><td class="c-mid">—</td><td class="c-ok">✓</td><td class="c-ok">✓</td><td class="c-ok">✓</td><td class="c-mid">△</td></tr>
+<tr><td>RSA-PSS 签名</td><td class="c-mid">—</td><td class="c-mid">—</td><td class="c-ok">✓</td><td class="c-mid">—</td><td class="c-ok">✓</td><td class="c-ok">✓ 抗伪造</td><td class="c-mid">△</td><td class="c-no">✗</td></tr>
+<tr><td>DSA / ECDSA</td><td class="c-mid">—</td><td class="c-mid">—</td><td class="c-ok">✓</td><td class="c-mid">—</td><td class="c-ok">✓</td><td class="c-no">✗ <i class="m">k</i> 重用</td><td class="c-mid">△</td><td class="c-no">✗</td></tr>
+</tbody></table></div>
+<ul>
+<li><span class="tag tag-err">易错</span>矩阵里"✓"指<strong>在该模型下没有实用攻击</strong>，不是"数学上证明安全"。RSA/ECC 的"✓"都建立在"分解/离散对数难"的假设上，量子计算机（Shor）会一键清零。</li>
+<li><span class="tag tag-err">易错</span>"DES 抵抗差分/线性"要限定<strong>16 轮</strong>；"AES 抗侧信道"是错的，AES 的软件查表实现在缓存攻击下很脆弱。</li>
+<li><span class="tag tag-kao">考点</span>简答题问"某算法能抵抗哪些攻击"，按这个顺序答：<strong>唯密文 → 已知明文 → 选择明文 → 选择密文 → 专属攻击 → 结论</strong>，每档给一句理由。</li>
+</ul>
+</section>
+
+<section class="sec" id="sec9-5">
+<h3><span class="h3n">9.5</span><span>参数与实现：把攻击面一个个堵上</span></h3>
+<div class="tbl-wrap"><table><thead><tr><th>对象</th><th>必须做的设置</th><th>对应的攻击</th></tr></thead><tbody>
+<tr><td>RSA 密钥</td><td><i class="m">n</i> ≥ 2048 位；<i class="m">e</i> = 65537；<i class="m">p</i>、<i class="m">q</i> 为强素数且 |<i class="m">p</i>−<i class="m">q</i>| 大；<i class="m">d</i> &gt; <i class="m">n</i><sup>0</sup>.25；每用户独立 <i class="m">n</i></td><td>分解、小 <i class="m">d</i>（Wiener）、共模、<i class="m">p</i>−1 分解</td></tr>
+<tr><td>RSA 填充</td><td>加密用 OAEP，签名用 PSS；绝不裸 RSA</td><td>Bleichenbacher 填充预言、同态伪造、存在性伪造</td></tr>
+<tr><td>RSA 实现</td><td>模幂常数时间 + 盲化；CRT 解密做结果校验（<i class="m">g</i><sup><i class="m">d</i></sup> 重加密比对）</td><td>计时攻击、CRT 故障攻击</td></tr>
+<tr><td>DH 参数</td><td>2048 位以上安全素数或标准群；校验 1 &lt; <i class="m">Y</i> &lt; <i class="m">p</i>−1；优先 (EC)DHE 提供前向保密</td><td>小子群、无效公钥、中间人、历史流量解密</td></tr>
+<tr><td>ECC 曲线</td><td>用标准曲线（<i class="m">P</i>-256 / Curve25519 / SM2）；校验点在曲线上；基点阶为大素数并清协因子</td><td>MOV、SSAS、无效曲线、小子群</td></tr>
+<tr><td>AES 模式</td><td>GCM/CTR 的 nonce 绝不重用；大数据用 CBC+HMAC 或 AEAD；不用 ECB</td><td>nonce 重用、ECB 结构泄露、填充预言</td></tr>
+<tr><td>AES 实现</td><td>硬件 AES-NI 或位切片；关键路径常数时间；对故障做冗余校验</td><td>缓存计时、DFA</td></tr>
+<tr><td>哈希</td><td>新系统只用 SHA-256/3；口令用 Argon2/scrypt + 盐；签名前必须哈希</td><td>碰撞、彩虹表、长度扩展、伪造</td></tr>
+<tr><td>MAC</td><td>HMAC-SHA256 或 AES-CMAC；先加密后 MAC（EtM）；带序号/时戳防重放</td><td>伪造、长度扩展、重放</td></tr>
+<tr><td>签名</td><td>每次新 <i class="m">k</i>（或 RFC 6979）；先哈希再签；验签要校验证书链与用途</td><td><i class="m">k</i> 重用、伪造、中间人</td></tr>
+<tr><td>协议</td><td>TLS 1.2+ 且禁弱套件、开 HSTS；Kerberos 时钟同步；IPsec 用强 DH 组并启用 PFS</td><td>降级、BEAST/POODLE/ROBOT、重放</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="sec" id="sec9-6">
+<h3><span class="h3n">9.6</span><span>答题模板与易错点</span></h3>
+<ul>
+<li><span class="tag tag-must">必背</span><strong>"某算法抗哪些攻击"模板</strong>：
+<ol>
+<li>先给结论：该算法在 XX 模型下安全，在 YY 下不安全；</li>
+<li>唯密文：结构是否可分析（如 DES 的位混淆、AES 的 SPN）＋ 密钥空间是否够大；</li>
+<li>已知明文：线性分析、差分分析、解方程（古典/Hill）等具体复杂度；</li>
+<li>选择明文：差分、积分、可能字、广播、构造密文；</li>
+<li>选择密文：同态性、填充预言、解密不唯一；</li>
+<li>专属弱点：RSA 的共模/小 <i class="m">d</i>/CRT 故障、ElGamal 的 <i class="m">k</i>、DSA 的 <i class="m">k</i>、ECC 的曲线、CBC-MAC 的变长；</li>
+<li>结论：一句话说明"安全性依赖什么假设 / 参数"。</li>
+</ol></li>
+<li><span class="tag tag-err">易错</span>把"算法安全"与"用法安全"混为一谈：AES 安全 ≠ ECB 安全；RSA 安全 ≠ 裸 RSA 安全；SHA-256 安全 ≠ <i class="m">H</i>(<i class="m">K</i>‖<i class="m">M</i>) 安全（长度扩展）。</li>
+<li><span class="tag tag-err">易错</span>"选择明文攻击"不等于"选择密文攻击"：前者有加密盒，后者有解密盒；Bleichenbacher 属于 CCA 而非 CPA。</li>
+<li><span class="tag tag-err">易错</span>"穷举 2<sup>56</sup> 不可行"是 1970 年代的说法；现在专用硬件几天可破，答 DES 时要说明"密钥长度不足是根本原因"。</li>
+<li><span class="tag tag-kao">考点</span>若题目给一个具体场景（如"某系统用 RSA 加密口令"），按"算法 → 模式/填充 → 随机数 → 密钥管理"四层找漏洞，比只答算法更有分。</li>
+</ul>
+</section>
+</div>
+</div></div>
+  </div>
+</main>
+
+<button class="totop" id="totop" title="回到顶部">↑</button>
+
+<script>
+const TOC_DATA = [];
+
+/* ---------- 目录高亮 ---------- */
+const subLinks = Array.from(document.querySelectorAll('.toc-sub'));
+const sections = Array.from(document.querySelectorAll('.sec'));
+
+function setActive(id){
+  subLinks.forEach(a => a.classList.toggle('on', a.dataset.id === id));
+}
+const io = new IntersectionObserver(entries => {
+  entries.forEach(en => { if(en.isIntersecting) setActive(en.target.id); });
+}, {rootMargin:'-10% 0px -75% 0px', threshold:0});
+sections.forEach(s => io.observe(s));
+
+/* ---------- 阅读进度（rAF 节流 + 缓存高度，避免滚动时反复强制布局） ---------- */
+const prog = document.getElementById('prog');
+const totop = document.getElementById('totop');
+const docEl = document.documentElement;
+let maxScroll = 0, ticking = false;
+function recalcHeight(){ maxScroll = docEl.scrollHeight - docEl.clientHeight; }
+function paintScroll(){
+  const y = window.scrollY || docEl.scrollTop;
+  prog.style.width = (maxScroll > 0 ? (y / maxScroll * 100) : 0) + '%';
+  totop.classList.toggle('on', y > 600);
+}
+function onScroll(){
+  if(ticking) return;
+  ticking = true;
+  requestAnimationFrame(() => { paintScroll(); ticking = false; });
+}
+window.addEventListener('scroll', onScroll, {passive:true});
+window.addEventListener('resize', () => { recalcHeight(); paintScroll(); }, {passive:true});
+window.addEventListener('load', () => { recalcHeight(); paintScroll(); });
+recalcHeight();
+paintScroll();
+
+/* ---------- 回到顶部 ---------- */
+totop.addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
+
+/* ---------- 移动端目录 ---------- */
+const navBtn = document.getElementById('navBtn');
+navBtn && navBtn.addEventListener('click', () => document.body.classList.add('nav-open'));
+document.addEventListener('click', e => {
+  if(document.body.classList.contains('nav-open')){
+    if(e.target.closest('.toc') || e.target.closest('.side-tools') || e.target.closest('.side-head')
+       || e.target.closest('.mobile-bar')) return;
+    document.body.classList.remove('nav-open');
+  }
+});
+document.querySelectorAll('.toc a').forEach(a => a.addEventListener('click', () => {
+  setTimeout(() => document.body.classList.remove('nav-open'), 100);
+}));
+
+/* ---------- 背诵模式 ---------- */
+const reciteBtn = document.getElementById('recite');
+let recite = false;
+try { recite = localStorage.getItem('crypto-recite') === '1'; } catch(e){}
+function applyRecite(){
+  document.body.classList.toggle('recite', recite);
+  reciteBtn.classList.toggle('on', recite);
+  reciteBtn.textContent = recite ? '◉ 背诵中' : '◐ 背诵模式';
+  try { localStorage.setItem('crypto-recite', recite ? '1' : '0'); } catch(e){}
+}
+reciteBtn.addEventListener('click', () => { recite = !recite; applyRecite(); });
+document.getElementById('doc').addEventListener('click', e => {
+  if(recite && e.target.tagName === 'STRONG') e.target.classList.toggle('shown');
+});
+applyRecite();
+
+/* ---------- 纸色 ---------- */
+const papers = ['cream','white','mist'];
+const paperNames = {cream:'米黄', white:'本白', mist:'青灰'};
+let paperIdx = 0;
+try { paperIdx = Math.max(0, papers.indexOf(localStorage.getItem('crypto-paper') || 'cream')); } catch(e){}
+function applyPaper(){
+  const p = papers[paperIdx];
+  document.documentElement.dataset.paper = p;
+  document.getElementById('dot').style.background = getComputedStyle(document.documentElement).getPropertyValue('--sheet').trim();
+  try { localStorage.setItem('crypto-paper', p); } catch(e){}
+}
+document.getElementById('paper').addEventListener('click', () => {
+  paperIdx = (paperIdx + 1) % papers.length; applyPaper();
+});
+applyPaper();
+
+/* ---------- 折叠小节（点标题折叠，按钮批量） ---------- */
+const collapseBtn = document.getElementById('expandAll');
+let allCollapsed = false;
+
+document.getElementById('doc').addEventListener('click', e => {
+  const h = e.target.closest('h3');
+  if(!h || e.target.tagName === 'A') return;
+  const sec = h.closest('.sec');
+  if(!sec) return;
+  sec.classList.toggle('collapsed');
+  syncCollapseBtn();
+});
+
+function syncCollapseBtn(){
+  const total = document.querySelectorAll('.sec').length;
+  const collapsed = document.querySelectorAll('.sec.collapsed').length;
+  allCollapsed = total > 0 && collapsed === total;
+  collapseBtn.textContent = allCollapsed ? '展开全部' : '折叠全部';
+}
+
+collapseBtn.addEventListener('click', () => {
+  allCollapsed = !allCollapsed;
+  document.querySelectorAll('.sec').forEach(s => s.classList.toggle('collapsed', allCollapsed));
+  collapseBtn.textContent = allCollapsed ? '展开全部' : '折叠全部';
+});
+
+/* ---------- 打印 ---------- */
+document.getElementById('printBtn').addEventListener('click', () => window.print());
+
+/* ---------- 搜索 ---------- */
+const qEl = document.getElementById('q');
+const sCount = document.getElementById('scount');
+let searchTimer;
+
+function clearMarks(){
+  document.querySelectorAll('mark').forEach(m => {
+    const parent = m.parentNode;
+    parent.replaceChild(document.createTextNode(m.textContent), m);
+    parent.normalize();
+  });
+}
+
+function highlight(root, needle){
+  if(!needle) return 0;
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+    acceptNode(node){
+      if(!node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+      const p = node.parentNode.nodeName;
+      if(p === 'SCRIPT' || p === 'STYLE' || p === 'MARK') return NodeFilter.FILTER_REJECT;
+      return NodeFilter.FILTER_ACCEPT;
+    }
+  });
+  const nodes = [];
+  while(walker.nextNode()) nodes.push(walker.currentNode);
+  let count = 0;
+  nodes.forEach(node => {
+    const text = node.nodeValue;
+    const lower = text.toLowerCase();
+    let idx = lower.indexOf(needle);
+    if(idx === -1) return;
+    const frag = document.createDocumentFragment();
+    let last = 0;
+    while(idx !== -1){
+      frag.appendChild(document.createTextNode(text.slice(last, idx)));
+      const mark = document.createElement('mark');
+      mark.textContent = text.slice(idx, idx + needle.length);
+      frag.appendChild(mark);
+      count++;
+      last = idx + needle.length;
+      idx = lower.indexOf(needle, last);
+    }
+    frag.appendChild(document.createTextNode(text.slice(last)));
+    node.parentNode.replaceChild(frag, node);
+  });
+  return count;
+}
+
+function runSearch(){
+  const raw = qEl.value.trim();
+  const needle = raw.toLowerCase();
+  clearMarks();
+
+  if(!needle){
+    document.querySelectorAll('.chapter, .sec').forEach(el => el.classList.remove('hidden'));
+    sCount.classList.remove('on');
+    return;
+  }
+
+  // 搜索时展开所有小节，否则命中内容可能被折叠
+  document.querySelectorAll('.sec').forEach(s => s.classList.remove('collapsed'));
+  syncCollapseBtn();
+
+  let total = 0, hitSections = 0;
+  document.querySelectorAll('.chapter').forEach(ch => {
+    let chHits = 0;
+    ch.querySelectorAll('.sec').forEach(sec => {
+      const txt = sec.textContent.toLowerCase();
+      const hit = txt.includes(needle);
+      sec.classList.toggle('hidden', !hit);
+      if(hit){ hitSections++; chHits++; total += highlight(sec, needle); }
+    });
+    const headHit = ch.querySelector('h2').textContent.toLowerCase().includes(needle);
+    ch.classList.toggle('hidden', !(chHits > 0 || headHit));
+  });
+
+  sCount.classList.add('on');
+  sCount.innerHTML = '命中 <b>' + hitSections + '</b> 节 · <b>' + total + '</b> 处';
+}
+
+qEl.addEventListener('input', () => {
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(runSearch, 140);
+});
+document.addEventListener('keydown', e => {
+  if(e.key === '/' && document.activeElement !== qEl){
+    e.preventDefault(); qEl.focus();
+  }
+  if(e.key === 'Escape'){
+    if(document.activeElement === qEl){ qEl.value = ''; runSearch(); qEl.blur(); }
+    document.body.classList.remove('nav-open');
+  }
+  if(e.key === 'r' && (e.metaKey || e.ctrlKey) === false && document.activeElement.tagName !== 'INPUT'){
+    recite = !recite; applyRecite();
+  }
+});
+
+/* 首屏定位：如果 URL 带 hash，滚动到对应位置 */
+if(location.hash){
+  const el = document.querySelector(location.hash);
+  if(el) setTimeout(() => el.scrollIntoView({block:'start'}), 60);
+}
+syncCollapseBtn();
+</script>
+
+<div class="fig-modal" id="figModal"><img alt=""></div>
+<script>
+/* 打印前把懒加载图片全部唤醒，避免打印空白 */
+window.addEventListener('beforeprint', function(){
+  document.querySelectorAll('img[loading="lazy"]').forEach(function(img){ img.loading = 'eager'; });
+});
+</script>
+<script>
+(function(){
+  var m = document.getElementById('figModal'), mi = m.querySelector('img');
+  document.querySelectorAll('.note-fig img').forEach(function(img){
+    img.addEventListener('click', function(){
+      mi.src = img.src; mi.alt = img.alt || ''; m.classList.add('on');
+    });
+  });
+  m.addEventListener('click', function(){ m.classList.remove('on'); });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape') m.classList.remove('on');
+  });
+})();
+</script>
+</body>
+</html>
