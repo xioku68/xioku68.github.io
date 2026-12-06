@@ -4,55 +4,55 @@
   <subtitle>专注于网络安全、考研专业课与技术学习笔记。</subtitle>
   <link href="https://xioku.top/atom.xml" rel="self"/>
   <link href="https://xioku.top/"/>
-  <updated>2026-12-06T09:07:19.413Z</updated>
+  <updated>2026-12-06T14:42:43.511Z</updated>
   <id>https://xioku.top/</id>
   <author><name>Xioku</name></author>
   <entry>
-    <title>计算机网络背诵笔记：123 道简答 + 251 条填空</title>
+    <title>西电 893 计算机网络背诵笔记：123 道简答 + 251 条填空</title>
     <link href="https://xioku.top/2026/12/06/计算机网络背诵笔记/"/>
     <id>https://xioku.top/2026/12/06/计算机网络背诵笔记/</id>
     <published>2026-12-06T10:20:00.000Z</published>
-    <updated>2026-12-06T09:07:19.413Z</updated>
+    <updated>2026-12-06T14:42:43.511Z</updated>
     <summary>把计算机网络的两套背诵材料做成了网页版：一套按题背，一套按空背，互相配套。</summary>
   </entry>
   <entry>
-    <title>密码学知识点清单（893 考纲整理）</title>
+    <title>西电 893 密码学知识点清单：考纲 8 章 76 节全整理</title>
     <link href="https://xioku.top/2026/12/06/密码学知识点清单/"/>
     <id>https://xioku.top/2026/12/06/密码学知识点清单/</id>
     <published>2026-12-06T09:10:00.000Z</published>
-    <updated>2026-12-06T08:59:48.139Z</updated>
+    <updated>2026-12-06T14:42:43.506Z</updated>
     <summary>把密码学这门课的复习笔记整理成了一份在线清单，按考纲六个模块重新编排，一共 8 章 + 一章「攻击面全景」，76 个小节。</summary>
   </entry>
   <entry>
-    <title>西电 951/952/953/893 历年真题（在线版）</title>
+    <title>西电考研真题 951/952/953/893 在线版（2017–2026）</title>
     <link href="https://xioku.top/2026/12/02/西电考研真题-在线版/"/>
     <id>https://xioku.top/2026/12/02/西电考研真题-在线版/</id>
     <published>2026-12-02T11:30:00.000Z</published>
-    <updated>2026-12-02T11:29:55.114Z</updated>
+    <updated>2026-12-06T14:42:43.520Z</updated>
     <summary>把之前攒的西电真题搬成网页版了。在线翻、直接打印都行。</summary>
   </entry>
   <entry>
-    <title>计算机网络</title>
+    <title>计算机网络复习笔记：408 / 893 考点整理</title>
     <link href="https://xioku.top/2026/07/12/计算机网络/"/>
     <id>https://xioku.top/2026/07/12/计算机网络/</id>
     <published>2026-07-12T04:02:00.000Z</published>
-    <updated>2026-07-12T16:20:24.971Z</updated>
+    <updated>2026-12-06T14:42:43.528Z</updated>
     <summary>本文整理计算机网络的基本概念、协议与重点知识。</summary>
   </entry>
   <entry>
-    <title>查找、排序与算法</title>
+    <title>查找与排序算法笔记：408 / 893 高频考点</title>
     <link href="https://xioku.top/2026/07/12/查找-排序-算法/"/>
     <id>https://xioku.top/2026/07/12/查找-排序-算法/</id>
     <published>2026-07-12T04:01:00.000Z</published>
-    <updated>2026-07-12T16:19:41.178Z</updated>
+    <updated>2026-12-06T14:42:43.541Z</updated>
     <summary>本文整理查找、排序及相关算法的核心知识。</summary>
   </entry>
   <entry>
-    <title>数据结构</title>
+    <title>数据结构复习笔记：408 / 893 考点与代码</title>
     <link href="https://xioku.top/2026/07/12/数据结构/"/>
     <id>https://xioku.top/2026/07/12/数据结构/</id>
     <published>2026-07-12T04:00:00.000Z</published>
-    <updated>2026-07-12T16:19:29.365Z</updated>
+    <updated>2026-12-06T14:42:43.534Z</updated>
     <summary>本文整理考研数据结构核心知识，包括线性表、树、图、查找、排序等内容。</summary>
   </entry>
   <entry>
