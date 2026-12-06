@@ -48,10 +48,18 @@
       <a class="btn" href="/notes/">学习笔记</a>
       <a class="btn" href="/archives/">全部文章</a>
     </div>
-    <form action="/search/" method="get">
-      <input type="search" name="q" placeholder="搜索文章、真题或笔记…" aria-label="搜索">
+    <form id="site-search" action="https://www.baidu.com/s" method="get" target="_blank" rel="noopener">
+      <input id="site-search-q" type="search" placeholder="站内搜索（百度）…" aria-label="搜索">
       <button type="submit">搜索</button>
     </form>
+    <script>
+      document.getElementById('site-search').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var q = document.getElementById('site-search-q').value.trim();
+        if (!q) return;
+        window.open('https://www.baidu.com/s?wd=' + encodeURIComponent('site:xioku.top ' + q), '_blank', 'noopener');
+      });
+    </script>
   </div>
 </body>
 </html>
