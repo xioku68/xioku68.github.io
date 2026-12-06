@@ -1196,7 +1196,7 @@ pre .javascript .function {
 }
 .links-of-author a::before,
 .links-of-author span.exturl::before {
-  background: #7c184f;
+  background: #afd5ff;
   border-radius: 50%;
   content: ' ';
   display: inline-block;
@@ -3389,6 +3389,7 @@ a[data-cat="工具"] {
 @media (max-width: 767px) {
   .search-popup {
     width: 100% !important;
+    max-width: none !important;
     height: 100% !important;
     max-height: none !important;
     margin: 0 !important;
