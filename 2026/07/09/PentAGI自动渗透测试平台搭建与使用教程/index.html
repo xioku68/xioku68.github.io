@@ -32,10 +32,10 @@
 <meta property="article:published_time" content="2026-07-09T01:50:00.000Z">
 <meta property="article:modified_time" content="2026-07-09T08:42:50.258Z">
 <meta property="article:author" content="Xioku">
-<meta property="article:tag" content="渗透测试">
 <meta property="article:tag" content="PentAGI">
 <meta property="article:tag" content="AI">
 <meta property="article:tag" content="自动化">
+<meta property="article:tag" content="渗透测试">
 <meta name="twitter:card" content="summary">
 
 <link rel="canonical" href="https://xioku.top/2026/07/09/PentAGI%E8%87%AA%E5%8A%A8%E6%B8%97%E9%80%8F%E6%B5%8B%E8%AF%95%E5%B9%B3%E5%8F%B0%E6%90%AD%E5%BB%BA%E4%B8%8E%E4%BD%BF%E7%94%A8%E6%95%99%E7%A8%8B/">
@@ -934,10 +934,10 @@
 
       <footer class="post-footer">
           <div class="post-tags">
-              <a href="/tags/%E6%B8%97%E9%80%8F%E6%B5%8B%E8%AF%95/" rel="tag"># 渗透测试</a>
               <a href="/tags/PentAGI/" rel="tag"># PentAGI</a>
               <a href="/tags/AI/" rel="tag"># AI</a>
               <a href="/tags/%E8%87%AA%E5%8A%A8%E5%8C%96/" rel="tag"># 自动化</a>
+              <a href="/tags/%E6%B8%97%E9%80%8F%E6%B5%8B%E8%AF%95/" rel="tag"># 渗透测试</a>
           </div>
 
         
@@ -1338,6 +1338,33 @@ window.addEventListener('pjax:success', () => {
     });
   }
 
+  /* 提取码复制 */
+  function initCodeCopy() {
+    each('.copy-code', function (btn) {
+      if (btn.dataset.copyReady) return;
+      btn.dataset.copyReady = '1';
+      btn.addEventListener('click', function () {
+        var code = btn.getAttribute('data-code') || '';
+        var done = function () {
+          btn.textContent = '已复制';
+          btn.classList.add('done');
+          setTimeout(function () { btn.textContent = '复制'; btn.classList.remove('done'); }, 1600);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(code).then(done, function () {});
+        } else {
+          var ta = document.createElement('textarea');
+          ta.value = code;
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); } catch (e) {}
+          document.body.removeChild(ta);
+          done();
+        }
+      });
+    });
+  }
+
   /* 分类配色 */
   function initCats() {
     each('a[href*="/categories/"], .category-list-link', function (a) {
@@ -1383,6 +1410,7 @@ window.addEventListener('pjax:success', () => {
     initReadtime();
     initTOC();
     initCopy();
+    initCodeCopy();
     initCats();
     initTabbar();
   }

@@ -656,6 +656,33 @@ window.addEventListener('pjax:success', () => {
     });
   }
 
+  /* 提取码复制 */
+  function initCodeCopy() {
+    each('.copy-code', function (btn) {
+      if (btn.dataset.copyReady) return;
+      btn.dataset.copyReady = '1';
+      btn.addEventListener('click', function () {
+        var code = btn.getAttribute('data-code') || '';
+        var done = function () {
+          btn.textContent = '已复制';
+          btn.classList.add('done');
+          setTimeout(function () { btn.textContent = '复制'; btn.classList.remove('done'); }, 1600);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(code).then(done, function () {});
+        } else {
+          var ta = document.createElement('textarea');
+          ta.value = code;
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); } catch (e) {}
+          document.body.removeChild(ta);
+          done();
+        }
+      });
+    });
+  }
+
   /* 分类配色 */
   function initCats() {
     each('a[href*="/categories/"], .category-list-link', function (a) {
@@ -701,6 +728,7 @@ window.addEventListener('pjax:success', () => {
     initReadtime();
     initTOC();
     initCopy();
+    initCodeCopy();
     initCats();
     initTabbar();
   }
