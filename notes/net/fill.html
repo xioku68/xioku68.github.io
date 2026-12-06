@@ -1,0 +1,1286 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>计算机网络 · 填空与简答背诵笔记</title>
+<meta name="description" content="408 计算机网络填空与简答背诵笔记：214 条挖空 + 37 道简答，支持遮答案自测、搜索筛选与进度保存。">
+<meta name="theme-color" content="#14615a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314615a'/%3E%3Cpath d='M18 22h28M18 32h28M18 42h18' stroke='%23fff' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#f6f7f4;
+  --panel:#ffffff;
+  --ink:#1b2430;
+  --ink2:#39465a;
+  --muted:#78838f;
+  --line:#e3e7e2;
+  --accent:#14615a;
+  --accent-soft:#e7f2ef;
+  --gold:#9a6b12;
+  --gold-soft:#fbf1d6;
+  --gold-line:#dfc189;
+  --glass:rgba(255,255,255,.9);
+  --shadow:0 1px 2px rgba(18,50,45,.04),0 10px 30px -22px rgba(18,50,45,.45);
+  --radius:12px;
+}
+html[data-theme="dark"]{
+  --bg:#11161a;
+  --panel:#171e23;
+  --ink:#e7edf0;
+  --ink2:#c3ccd4;
+  --muted:#8d99a4;
+  --line:#26313a;
+  --accent:#5fc2b5;
+  --accent-soft:#16312f;
+  --gold:#e0b463;
+  --gold-soft:#332a17;
+  --gold-line:#8a6c31;
+  --glass:rgba(23,30,35,.9);
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 12px 30px -20px rgba(0,0,0,.8);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:150px}
+body{
+  margin:0;
+  font-family:system-ui,-apple-system,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  font-size:15px;
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:"";
+  position:fixed;inset:0;
+  background-image:radial-gradient(circle at 1px 1px,rgba(20,80,70,.055) 1px,transparent 0);
+  background-size:24px 24px;
+  pointer-events:none;
+  z-index:0;
+}
+a{color:var(--accent)}
+/* ============ 顶栏 ============ */
+.topbar{
+  position:sticky;top:0;z-index:40;
+  background:var(--glass);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.bar-inner{
+  max-width:1220px;margin:0 auto;padding:10px 24px;
+  display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.logo{
+  width:38px;height:38px;flex:none;border-radius:10px;
+  background:linear-gradient(145deg,var(--accent),#0b3f3b);
+  color:#fff;display:grid;place-items:center;
+  font-weight:700;font-size:18px;letter-spacing:1px;
+  box-shadow:0 6px 14px -8px rgba(11,63,59,.9);
+}
+.brand h1{font-size:17px;margin:0;letter-spacing:.4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.brand .sub{margin:0;font-size:11.5px;color:var(--muted);letter-spacing:.3px}
+.tools{margin-left:auto;display:flex;align-items:center;gap:8px}
+.btn{
+  font:inherit;font-size:13px;cursor:pointer;
+  border:1px solid var(--line);background:var(--panel);color:var(--ink2);
+  padding:6px 13px;border-radius:8px;transition:.15s;white-space:nowrap;
+}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+.btn.primary:hover{filter:brightness(1.08);color:#fff}
+html[data-theme="dark"] .btn.primary{color:#0c1917}
+html[data-theme="dark"] .btn.primary:hover{color:#0c1917}
+.btn.icon{padding:6px 10px;font-size:14px}
+.btn.ghost{background:transparent;border-color:transparent;color:var(--muted)}
+.btn.ghost:hover{background:var(--accent-soft);color:var(--accent)}
+.second{border-top:1px dashed var(--line);padding-top:9px;padding-bottom:10px}
+.search{
+  flex:1 1 260px;min-width:180px;font:inherit;font-size:13.5px;
+  padding:7px 12px;border-radius:8px;border:1px solid var(--line);
+  background:var(--panel);color:var(--ink);outline:none;transition:.15s;
+}
+.search:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.progress-wrap{display:flex;align-items:center;gap:9px;flex:none}
+.progress{width:130px;height:7px;border-radius:99px;background:var(--line);overflow:hidden}
+.pbar{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#1b7a6f,#4ec0ae);transition:width .35s ease}
+#pnum{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;min-width:64px}
+/* 筛选 chips 与互链按钮 */
+.filters{display:flex;align-items:center;gap:6px;flex-wrap:wrap;flex:none}
+.chip{
+  font:inherit;font-size:12.5px;cursor:pointer;border:1px solid var(--line);
+  background:var(--panel);color:var(--ink2);padding:4px 11px;border-radius:99px;transition:.15s;
+}
+.chip:hover{border-color:var(--accent);color:var(--accent)}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+html[data-theme="dark"] .chip.on{color:#0c1917}
+.chip.ok.on{background:var(--gold);border-color:var(--gold);color:#fff}
+html[data-theme="dark"] .chip.ok.on{color:#0c1917}
+.btn.link{text-decoration:none;display:inline-flex;align-items:center;gap:5px}
+/* ============ 布局 ============ */
+.layout{
+  position:relative;z-index:1;
+  max-width:1220px;margin:0 auto;padding:26px 24px 90px;
+  display:grid;grid-template-columns:226px minmax(0,1fr);gap:38px;
+}
+.sidebar{position:sticky;top:132px;align-self:start;max-height:calc(100vh - 160px);overflow:auto}
+.side-title{font-size:11px;letter-spacing:2.5px;color:var(--muted);margin:0 0 10px 10px;text-transform:uppercase}
+#toc a{
+  display:block;padding:6px 11px;border-radius:8px;text-decoration:none;
+  color:var(--ink2);font-size:13.5px;border-left:2px solid transparent;
+  transition:.15s;line-height:1.5;
+}
+#toc a:hover{background:var(--accent-soft);color:var(--accent)}
+#toc a.active{background:var(--accent-soft);color:var(--accent);font-weight:600;border-left-color:var(--accent)}
+.side-foot{margin-top:18px;padding:12px;border-radius:10px;background:var(--accent-soft);font-size:12px;color:var(--ink2);line-height:1.7}
+.side-foot b{color:var(--accent)}
+/* ============ 引导卡 ============ */
+.intro{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  padding:18px 20px;box-shadow:var(--shadow);margin-bottom:8px;
+}
+.intro h2{margin:0 0 6px;font-size:16px;letter-spacing:.5px}
+.intro p{margin:4px 0;font-size:13.5px;color:var(--ink2)}
+.kbd{
+  display:inline-block;padding:0 6px;border:1px solid var(--line);border-bottom-width:2px;
+  border-radius:5px;font-size:12px;color:var(--muted);background:var(--bg);
+}
+/* ============ 章节 ============ */
+.chapter{margin-top:10px}
+.chap-head{
+  display:flex;align-items:flex-start;gap:14px;
+  margin:34px 0 12px;padding-bottom:10px;border-bottom:2px solid var(--line);
+}
+.chap-num{
+  font-family:Georgia,"Times New Roman",serif;font-size:32px;line-height:1;
+  font-weight:700;color:var(--accent);opacity:.3;padding-top:2px;
+}
+.chap-head h2{margin:0;font-size:21px;letter-spacing:.6px}
+.chap-desc{margin:3px 0 0;font-size:12.5px;color:var(--muted)}
+.chap-count{
+  margin-left:auto;font-size:12px;color:var(--muted);white-space:nowrap;
+  border:1px solid var(--line);border-radius:99px;padding:2px 11px;
+}
+.group{margin-bottom:16px}
+.group h3{
+  display:flex;align-items:center;gap:9px;
+  font-size:14.5px;margin:20px 0 10px;color:var(--ink2);letter-spacing:.3px;
+}
+.group h3::before{
+  content:"";width:4px;height:15px;border-radius:2px;flex:none;
+  background:linear-gradient(180deg,var(--accent),#59c0b1);
+}
+.tag{
+  font-size:10.5px;font-weight:500;letter-spacing:.6px;color:var(--accent);
+  background:var(--accent-soft);border-radius:5px;padding:1px 7px;
+}
+.tag.qa{color:var(--gold);background:var(--gold-soft)}
+/* ============ 条目 ============ */
+.item{
+  position:relative;
+  background:var(--panel);border:1px solid var(--line);border-radius:10px;
+  padding:12px 46px 12px 15px;margin-bottom:9px;
+  box-shadow:var(--shadow);
+  transition:border-color .18s,box-shadow .18s,background .18s;
+}
+.item:hover{border-color:color-mix(in srgb,var(--accent) 35%,var(--line))}
+.item.done{
+  border-color:color-mix(in srgb,var(--accent) 32%,var(--line));
+  background:linear-gradient(90deg,var(--accent-soft) 0%,var(--panel) 38%);
+}
+.q{font-size:14.5px;color:var(--ink)}
+.qi{
+  font-size:11px;color:var(--muted);margin-right:7px;
+  font-variant-numeric:tabular-nums;font-family:Georgia,serif;
+}
+.mark{
+  position:absolute;right:11px;top:11px;width:23px;height:23px;
+  border-radius:50%;border:1.5px solid var(--line);background:transparent;
+  color:transparent;cursor:pointer;font-size:12px;line-height:1;
+  display:grid;place-items:center;transition:.15s;padding:0;
+}
+.mark:hover{border-color:var(--accent);color:var(--accent)}
+.item.done .mark{background:var(--accent);border-color:var(--accent);color:#fff}
+/* ============ 挖空 ============ */
+.blank{
+  display:inline;
+  color:transparent;
+  background:var(--gold-soft);
+  border-bottom:2px solid var(--gold-line);
+  border-radius:4px;
+  padding:0 3px;
+  cursor:pointer;
+  user-select:none;
+  transition:color .18s,background .18s;
+  -webkit-tap-highlight-color:transparent;
+}
+.blank:hover{background:color-mix(in srgb,var(--gold-soft) 70%,var(--gold-line))}
+html.show .blank,
+.blank.revealed{
+  color:var(--ink);
+  font-weight:600;
+  background:transparent;
+  border-bottom:2px solid color-mix(in srgb,var(--gold) 55%,transparent);
+}
+html.show .blank:hover,
+.blank.revealed:hover{background:var(--gold-soft)}
+/* ============ 简答 ============ */
+.ans{
+  margin-top:9px;padding-top:9px;border-top:1px dashed var(--line);
+  font-size:14px;color:var(--ink2);
+  filter:blur(5px);opacity:.45;cursor:pointer;
+  transition:filter .25s,opacity .25s;user-select:none;
+}
+html.show .ans{filter:none;opacity:1;cursor:auto;user-select:auto}
+.ans.shown{filter:none;opacity:1;cursor:auto;user-select:auto}
+.ans p{margin:5px 0}
+.ans ul,.ans ol{margin:5px 0;padding-left:21px}
+.ans li{margin:2px 0}
+.ans b,.ans strong{color:var(--ink)}
+.ans .kp{color:var(--gold);font-weight:600}
+.ans .lead{color:var(--accent);font-weight:600}
+/* ============ 表格 ============ */
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--panel);margin-bottom:14px;box-shadow:var(--shadow)}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:520px}
+th,td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:8px 11px;text-align:left;vertical-align:top}
+th{background:var(--accent-soft);color:var(--accent);font-weight:600;white-space:nowrap}
+td:first-child,th:first-child{font-weight:600;color:var(--ink);white-space:nowrap}
+tr:last-child td{border-bottom:none}
+th:last-child,td:last-child{border-right:none}
+tbody tr:hover{background:color-mix(in srgb,var(--accent-soft) 40%,transparent)}
+/* ============ 数字卡 ============ */
+.numgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:10px}
+.numcard{
+  background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--accent);
+  border-radius:8px;padding:10px 12px;
+}
+.numcard .k{font-family:Georgia,serif;font-size:18px;font-weight:700;color:var(--accent);line-height:1.3}
+.numcard .v{font-size:12px;color:var(--muted);margin-top:2px;line-height:1.5}
+.empty{color:var(--muted);text-align:center;padding:40px 0;font-size:14px}
+/* ============ 顶部按钮 ============ */
+#toTop{
+  position:fixed;right:22px;bottom:22px;z-index:45;
+  width:42px;height:42px;border-radius:50%;border:1px solid var(--line);
+  background:var(--panel);color:var(--accent);font-size:16px;cursor:pointer;
+  box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.2s;
+}
+#toTop.on{opacity:1;pointer-events:auto}
+#toTop:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+.marker-note{font-size:12px;color:var(--muted);margin:2px 0 0}
+/* ============ 响应式 ============ */
+@media (max-width:960px){
+  .layout{grid-template-columns:minmax(0,1fr);gap:16px;padding:18px 16px 80px}
+  .sidebar{position:static;max-height:none;overflow-x:auto;overflow-y:hidden;padding-bottom:8px}
+  .side-title,.side-foot{display:none}
+  #toc{display:flex;gap:8px;width:max-content}
+  #toc a{white-space:nowrap;border-left:none;border:1px solid var(--line);background:var(--panel);border-radius:99px;padding:5px 12px;font-size:12.5px}
+  #toc a.active{border-color:var(--accent)}
+  .brand h1{font-size:15px;min-width:0}
+  .brand{min-width:0}
+  html{scroll-padding-top:180px}
+  .chap-num{font-size:26px}
+}
+@media (max-width:560px){
+  .progress{width:84px}
+  .tools{gap:6px}
+  .item{padding-right:40px}
+}
+/* ============ 打印 ============ */
+@media print{
+  body{background:#fff;color:#000;font-size:11.5pt}
+  body::before{display:none}
+  .topbar,.sidebar,#toTop{display:none}
+  .layout{display:block;max-width:none;padding:0}
+  .item{box-shadow:none;break-inside:avoid;margin-bottom:5px;border-color:#bbb}
+  .blank{color:#7a4a00!important;background:#f4f4f4!important;border-bottom:1px solid #7a4a00;font-weight:600}
+  .ans{filter:none!important;opacity:1!important;cursor:auto}
+  .mark{display:none}
+  .chap-head{break-after:avoid}
+  h2,h3{break-after:avoid}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="bar-inner">
+    <div class="brand">
+      <div class="logo">计</div>
+      <div>
+        <h1>计算机网络 · 填空与简答背诵笔记</h1>
+        <p class="sub">408 考点 · 逐条挖空 · 筛选复习 · 与「简答专册」配套</p>
+      </div>
+    </div>
+    <div class="tools">
+      <a class="btn ghost" href="/" title="返回博客">博客</a>
+      <a class="btn link" href="qa.html" title="打开简答题专册（123 题）">简答专册 →</a>
+      <button id="btnMode" class="btn primary" type="button">遮住答案</button>
+      <button id="btnTheme" class="btn icon" type="button" title="切换深浅色">☾</button>
+    </div>
+  </div>
+  <div class="bar-inner second">
+    <input id="search" class="search" type="search" placeholder="搜索知识点，如「快重传」「ARP」「最小帧长」（按 / 聚焦）">
+    <div class="filters" id="typeFilter">
+      <button class="chip on" data-type="全部" type="button">全部</button>
+      <button class="chip" data-type="fill" type="button">填空</button>
+      <button class="chip" data-type="qa" type="button">简答</button>
+      <button class="chip ok" id="btnUndone" type="button">只看未掌握</button>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress"><div id="pbar" class="pbar"></div></div>
+      <span id="pnum">0 / 0</span>
+    </div>
+    <button id="btnReset" class="btn ghost" type="button">重置进度</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar">
+    <p class="side-title">目录</p>
+    <nav id="toc"></nav>
+    <div class="side-foot">
+      <b>背诵建议</b><br>
+      ① 先通读一遍「显示答案」；<br>
+      ② 切「遮住答案」自测，点空白核对；<br>
+      ③ 答对的条目打 ✓，二刷只看未掌握；<br>
+      ④ 按 <span class="kbd">M</span> 可随时切换遮 / 显。
+    </div>
+  </aside>
+  <main id="main"></main>
+</div>
+
+<button id="toTop" type="button" title="回到顶部">↑</button>
+
+<script>
+const SECTIONS = [
+/* ---------------- 第 1 章 ---------------- */
+{
+  id:'s1', num:'01', short:'体系结构与性能',
+  title:'计算机网络体系结构与性能',
+  desc:'概念、分层模型、时延计算与三种交换方式——选择填空的必争分数',
+  groups:[
+    {name:'基本概念', tag:'填空', type:'fill', items:[
+      {t:'计算机网络的主要功能：{{数据通信}}、{{资源共享}}、{{分布式处理}}、{{负载均衡}}、{{提高可靠性}}。'},
+      {t:'计算机网络是把{{地理位置不同}}、具有{{独立功能}}的多台计算机用通信线路连接起来，实现{{资源共享}}的系统。'},
+      {t:'按覆盖范围分为{{局域网 LAN}}、{{城域网 MAN}}、{{广域网 WAN}}、{{个人区域网 PAN}}；按使用者分为{{公用网}}和{{专用网}}。'},
+      {t:'常见拓扑结构：{{总线型}}、{{星型}}、{{环型}}、{{网状型}}。'},
+      {t:'衡量网络的三个准则是{{性能}}、{{可靠性}}、{{安全性}}。'},
+      {t:'数据通信系统由{{报文}}、{{发送方}}、{{接收方}}、{{传输介质}}、{{协议}}组成。'},
+      {t:'数据传输按流向分为{{单工}}、{{半双工}}、{{全双工}}。'}
+    ]},
+    {name:'分层、协议与服务', tag:'填空', type:'fill', items:[
+      {t:'协议三要素：{{语法}}（格式）、{{语义}}（含义与动作）、{{时序}}（顺序与定时）。'},
+      {t:'服务原语四类：{{请求 Request}}、{{指示 Indication}}、{{响应 Response}}、{{证实 Confirm}}。'},
+      {t:'OSI 七层自下而上：物理层、数据链路层、网络层、传输层、{{会话层}}、{{表示层}}、{{应用层}}。'},
+      {t:'TCP/IP 四层：网络接口层、{{网际层}}、{{传输层}}、{{应用层}}。'},
+      {t:'五层结构把网络接口层拆成{{物理层}}和{{数据链路层}}。'},
+      {t:'各层数据单元：物理层{{比特}}、链路层{{帧}}、网络层{{分组（数据报）}}、传输层{{报文段}}、应用层{{报文}}。'},
+      {t:'协议是{{水平}}的（对等实体之间），服务是{{垂直}}的（上层使用下层提供的服务）。'},
+      {t:'实体指{{任何可发送或接收信息的硬件或软件进程}}；对等实体指{{同一层次中的实体}}。'},
+      {t:'面向连接服务分三阶段：{{连接建立}}、{{数据传输}}、{{连接释放}}。'},
+      {t:'上层通过{{服务访问点 SAP}} 使用下层提供的服务，下层通过{{原语}}向上层报告。'},
+      {t:'分层的优点：{{各层独立}}、{{灵活性好}}、{{结构上可分割}}、{{易于实现和维护}}、{{促进标准化}}。'}
+    ]},
+    {name:'性能指标与交换方式', tag:'填空', type:'fill', items:[
+      {t:'速率单位{{bit/s}}；带宽在计网中指{{数字信道能传送的最高数据率}}。'},
+      {t:'时延由{{发送时延}}、{{传播时延}}、{{处理时延}}、{{排队时延}}四部分组成。'},
+      {t:'发送时延＝{{数据长度 ÷ 发送速率}}；传播时延＝{{信道长度 ÷ 电磁波传播速率}}。'},
+      {t:'时延带宽积＝{{传播时延 × 带宽}}，表示{{链路上正在传播的比特数}}，又称以比特为单位的链路长度。'},
+      {t:'RTT 指{{从发送方发出数据到收到确认所经历的时间}}。'},
+      {t:'信道利用率 U 越高，时延越大：D = {{D₀ / (1 − U)}}。'},
+      {t:'电路交换三阶段：{{连接建立}}、{{数据传输}}、{{连接拆除}}。'},
+      {t:'报文交换与分组交换都采用{{存储转发}}；分组交换把长报文划分成{{更小的分组}}。'},
+      {t:'分组交换分为{{数据报}}和{{虚电路}}两类；Internet 采用{{数据报}}方式。'},
+      {t:'电路交换时延{{最小}}但信道利用率{{低}}；分组交换时延{{较小}}且利用率{{高}}。'},
+      {t:'以太网从交换技术上看属于{{分组交换}}。'},
+      {t:'1 Gbps = {{10^9}} bit/s；1 MB = {{2^20}} B。'}
+    ]},
+    {name:'简答 · 体系结构', tag:'简答', type:'qa', items:[
+      {q:'OSI/RM 与 TCP/IP 体系结构的异同。',
+       a:'<p><span class="lead">相同点：</span>①都采用分层结构，把复杂通信问题分解为若干较简单的子问题；②都基于独立的协议栈；③都能实现异构网络互联。</p>' +
+         '<p><span class="lead">不同点：</span></p><ol>' +
+         '<li><b>层数不同</b>：OSI 七层；TCP/IP 四层（教学用五层）。</li>' +
+         '<li><b>设计理念不同</b>：OSI 先有模型后有协议，理论性强、实现复杂；TCP/IP 先有协议后有模型，是事实上的工业标准。</li>' +
+         '<li><b>网络层服务不同</b>：OSI 网络层同时支持无连接与面向连接；TCP/IP 网络层只提供无连接（IP）。</li>' +
+         '<li><b>传输层服务不同</b>：OSI 传输层仅面向连接；TCP/IP 同时提供 TCP（面向连接）与 UDP（无连接）。</li>' +
+         '<li><b>层次划分不同</b>：OSI 单独设会话层、表示层；TCP/IP 把它们的功能并入应用层。</li></ol>'},
+      {q:'TCP/IP 五层模型各层的主要功能。',
+       a:'<ol>' +
+         '<li><b>应用层</b>：直接为用户应用进程提供服务，如 HTTP、DNS、SMTP。</li>' +
+         '<li><b>传输层</b>：为两台主机中的<b>进程</b>提供端到端的数据传输服务，靠端口号复用/分用。</li>' +
+         '<li><b>网络层</b>：为分组交换网上的不同主机提供通信服务，负责<b>路由选择与分组转发</b>、异构网络互联、拥塞控制。</li>' +
+         '<li><b>数据链路层</b>：负责相邻结点之间的数据传输，把 IP 数据报组装成帧并进行差错检测。</li>' +
+         '<li><b>物理层</b>：在传输介质上透明地传输比特流，定义机械、电气、功能、过程特性。</li></ol>'},
+      {q:'电路交换、报文交换、分组交换各自的特点与适用场景。',
+       a:'<p><span class="lead">电路交换：</span>建立连接→传输→释放，独占物理通路；时延最小、按序到达，但<b>信道利用率低</b>、建立连接慢，适合连续大批量、实时性要求高的语音通信。</p>' +
+         '<p><span class="lead">报文交换：</span>整报文存储转发，无需建连，信道利用率高，但<b>时延最大</b>（整报文存完才转发），适合电报等非实时业务。</p>' +
+         '<p><span class="lead">分组交换：</span>把报文切成分组逐跳存储转发，可流水线传输、时延小、利用率高、支持差错控制；缺点是可能失序、有额外首部开销，是 Internet 的基础。</p>' +
+         '<p><b>结论</b>：若总数据量大、传输时间长，电路交换的时延优势明显；突发性数据用分组交换更划算。</p>'},
+      {q:'为什么要对网络进行分层？',
+       a:'<ol><li><b>各层独立</b>：上层只需知道下层提供的服务接口，不必关心其实现。</li>' +
+         '<li><b>灵活性好</b>：某层技术变化不影响其他层。</li>' +
+         '<li><b>结构可分割</b>：便于各层分别设计、实现与调试。</li>' +
+         '<li><b>易于维护</b>：问题可定位到具体层次。</li>' +
+         '<li><b>促进标准化</b>：每层功能划分清晰，便于制定统一标准。</li></ol>' +
+         '<p>一句话：<b>把复杂问题分解为若干相对独立、较易处理的子问题，降低整个系统的复杂度。</b></p>'}
+    ]}
+  ]
+},
+/* ---------------- 第 2 章 ---------------- */
+{
+  id:'s2', num:'02', short:'物理层',
+  title:'物理层',
+  desc:'四大特性、奈氏与香农、编码调制、复用与传输介质',
+  groups:[
+    {name:'基本概念与定理', tag:'填空', type:'fill', items:[
+      {t:'物理层四大特性：{{机械特性}}、{{电气特性}}、{{功能特性}}、{{过程特性}}。'},
+      {t:'码元是{{一个固定时长的信号波形}}；码元速率（波特率）单位是{{波特 Baud}}。'},
+      {t:'比特率 = {{码元速率 × log₂N}}（N 为一个码元可能的状态数）。'},
+      {t:'奈氏准则：理想低通信道最高码元速率 = {{2W Baud}}，极限数据率 = {{2W·log₂N}}。'},
+      {t:'香农定理：C = {{W·log₂(1 + S/N)}}，适用于{{有噪声}}信道。'},
+      {t:'信噪比 = {{10·log₁₀(S/N)}} dB。'},
+      {t:'三种传输损伤：{{衰减}}、{{失真}}、{{噪声}}。'},
+      {t:'信道极限容量受{{带宽}}、{{信噪比}}、{{编码方式}}限制。'}
+    ]},
+    {name:'编码与调制', tag:'填空', type:'fill', items:[
+      {t:'数字数据→数字信号：{{线路编码}}、{{块编码}}、{{扰码}}。'},
+      {t:'曼彻斯特编码每个比特中间{{必有一次跳变}}，可实现{{自同步}}，编码效率{{50%}}。'},
+      {t:'差分曼彻斯特编码用{{每个比特开始处有无跳变}}来表示 0 和 1，抗干扰能力更{{强}}。'},
+      {t:'4B/5B 编码把 4 位映射为 5 位，效率{{80%}}，目的是{{保证足够的跳变以便同步}}。'},
+      {t:'模拟数据→数字信号采用{{PCM 脉冲编码调制}}，步骤为{{采样}}、{{量化}}、{{编码}}。'},
+      {t:'采样定理：采样频率 ≥ {{2 倍信号最高频率}}。'},
+      {t:'数字数据→模拟信号：{{ASK}}、{{FSK}}、{{PSK}}；QAM = {{ASK + PSK}}。'},
+      {t:'模拟数据→模拟信号：{{AM}}、{{FM}}、{{PM}}。'},
+      {t:'扩频技术包括{{跳频扩频 FHSS}}和{{直接序列扩频 DSSS}}。'}
+    ]},
+    {name:'复用、介质与设备', tag:'填空', type:'fill', items:[
+      {t:'多路复用：{{FDM}}、{{TDM}}、{{STDM}}、{{WDM}}、{{CDMA}}。'},
+      {t:'CDMA 依靠{{相互正交的码片序列}}区分用户，可{{同时同频}}通信。'},
+      {t:'FDM 需留{{保护频带}}；同步 TDM 的缺点是{{时隙浪费}}，统计 TDM 是{{动态分配时隙}}。'},
+      {t:'导向传输介质：{{双绞线}}、{{同轴电缆}}、{{光纤}}；非导向：{{无线电波}}、{{微波}}、{{红外线}}。'},
+      {t:'光纤的优点：{{抗干扰能力强}}、{{衰减小}}、{{带宽大}}；单模光纤用{{激光器}}作光源。'},
+      {t:'10Base-T 表示{{10Mbps}}、{{基带传输}}、{{双绞线}}，最大段长{{100m}}。'},
+      {t:'中继器与集线器工作在{{物理层}}，作用是{{信号放大整形、扩展传输距离}}。'},
+      {t:'集线器本质是{{多端口中继器}}，只能{{半双工}}工作，{{不能}}隔离冲突域，也{{不能}}隔离广播域。'}
+    ]},
+    {name:'简答 · 物理层', tag:'简答', type:'qa', items:[
+      {q:'奈氏准则与香农定理的区别与适用条件。',
+       a:'<p><span class="lead">奈氏准则</span>（理想无噪声信道）：<b>C = 2W·log₂N</b>，N 为一个码元的状态数。它说明带宽一定时，靠增大码元状态数可以提高速率，但没有考虑噪声，实际中不能无限增大 N。</p>' +
+         '<p><span class="lead">香农定理</span>（有噪声信道）：<b>C = W·log₂(1 + S/N)</b>。它说明带宽和信噪比共同决定极限速率，噪声越大极限速率越低。</p>' +
+         '<p><span class="lead">区别：</span>奈氏只考虑带宽与编码状态数，适用于无噪声理想信道；香农考虑带宽与信噪比，适用于实际有噪声信道。</p>' +
+         '<p><span class="lead">共同点：</span>都说明<b>带宽越大极限速率越高</b>，且都是理论上限，实际速率低于二者中的较小值。</p>'},
+      {q:'编码与调制有什么区别？',
+       a:'<p><span class="lead">编码：</span>把数据变换为<b>数字信号（基带信号）</b>，输出适合在基带信道（双绞线、电缆）中传输的高低电平，如曼彻斯特编码、NRZ、4B/5B，以及 PCM。</p>' +
+         '<p><span class="lead">调制：</span>把数据加载到<b>高频正弦载波</b>上，输出带通模拟信号，适合无线、光纤、电话线等不能直接传输基带的信道，方式是改变载波的幅度/频率/相位（ASK、FSK、PSK、QAM）。</p>' +
+         '<p><b>一句话</b>：编码输出数字基带信号，调制输出模拟带通信号。</p>'},
+      {q:'曼彻斯特编码为什么能实现自同步？',
+       a:'<p>曼彻斯特编码规定<b>每个比特的中间必须发生一次电平跳变</b>：由高到低表示一种码，由低到高表示另一种码。</p>' +
+         '<p>因为跳变与每个比特一一对应，接收端可以直接<b>从跳变中提取位同步时钟</b>，不需要额外的同步信号，所以称为自同步编码。</p>' +
+         '<p><span class="lead">代价：</span>每个比特需要两个码元，编码效率仅 50%，10Base-T 以太网使用它。</p>'}
+    ]}
+  ]
+},
+/* ---------------- 第 3 章 ---------------- */
+{
+  id:'s3', num:'03', short:'数据链路层',
+  title:'数据链路层',
+  desc:'成帧、差错控制、滑动窗口、CSMA/CD 与交换机',
+  groups:[
+    {name:'功能与组帧', tag:'填空', type:'fill', items:[
+      {t:'链路是{{从一个结点到相邻结点的一段物理线路}}；数据链路是{{链路 + 实现通信协议的硬件和软件}}。'},
+      {t:'数据链路层三大功能：{{封装成帧}}、{{透明传输}}、{{差错检测}}。'},
+      {t:'组帧方法：{{字符计数法}}、{{字节填充法}}、{{零比特填充法}}、{{违规编码法}}。'},
+      {t:'PPP 采用{{字节填充}}，HDLC 采用{{零比特填充}}（每 5 个 1 后插 0）。'},
+      {t:'透明传输指{{无论数据是什么样的比特组合都能正确传送，不会与帧定界符混淆}}。'},
+      {t:'数据链路层还提供{{流量控制}}与{{介质访问控制}}功能。'}
+    ]},
+    {name:'差错控制', tag:'填空', type:'fill', items:[
+      {t:'差错控制包括{{检错}}（CRC）与{{纠错}}（海明码）；其核心是{{冗余}}。'},
+      {t:'CRC 只能{{检错}}不能{{纠错}}；检错能力取决于{{生成多项式}}。'},
+      {t:'CRC 中发送方用{{模 2 除法}}求余数，将余数作为{{FCS 帧检验序列}}附在帧尾。'},
+      {t:'海明码校验位位数满足：2^{r} ≥ {{k + r + 1}}（k 为数据位）。'},
+      {t:'最小汉明距离 d：检错 s 位需 d ≥ {{s + 1}}；纠错 t 位需 d ≥ {{2t + 1}}。'},
+      {t:'海明码只能纠正{{一位}}错，要纠正多位错需{{多重海明码}}或{{降低编码效率}}。'}
+    ]},
+    {name:'流量控制与可靠传输', tag:'填空', type:'fill', items:[
+      {t:'流量控制协议：{{停止等待}}、{{后退 N 帧 GBN}}、{{选择重传 SR}}。'},
+      {t:'停止等待协议的信道利用率 U = {{T_d / (T_d + RTT + T_a)}}。'},
+      {t:'GBN 发送窗口最大为{{2^{m} − 1}}，接收窗口为{{1}}。'},
+      {t:'SR 发送窗口最大为{{2^{m−1}}}，接收窗口{{与发送窗口相同}}。'},
+      {t:'GBN 出错后{{丢弃该帧及其后所有帧}}，回退重传；SR {{只重传出错的帧}}。'},
+      {t:'滑动窗口的实质是{{接收方通过反馈信息控制发送方的发送速度}}。'},
+      {t:'连续 ARQ 包括{{后退 N 帧}}和{{选择重传}}。'},
+      {t:'序号位数为 m 时，GBN 窗口上限 {{2^{m} − 1}}，SR 窗口上限 {{2^{m−1}}}。'},
+      {t:'可靠传输机制由{{确认}}、{{超时重传}}、{{序号}}、{{校验}}共同完成。'}
+    ]},
+    {name:'介质访问控制与局域网', tag:'填空', type:'fill', items:[
+      {t:'介质访问控制分为{{静态划分}}（FDM、TDM、CDMA）与{{动态划分}}（随机访问、受控访问）。'},
+      {t:'CSMA 三种坚持策略：{{1-坚持}}、{{非坚持}}、{{p-坚持}}。'},
+      {t:'CSMA/CD 十六字要点：{{先听后发}}、{{边发边听}}、{{冲突停发}}、{{随机重发}}。'},
+      {t:'争用期 = {{2τ}}（两倍最大单向传播时延），10Mbps 以太网为{{51.2μs}}。'},
+      {t:'最小帧长 = {{争用期 × 数据率}}，以太网为{{64B（512bit）}}。'},
+      {t:'以太网最大帧长{{1518B}}，数据部分{{46~1500B}}，帧头开销{{18B}}。'},
+      {t:'截断二进制指数退避：第 i 次重传从 {{[0, 2^{k} − 1]}} 取随机数，k = {{min(i, 10)}}，重传 {{16}} 次后放弃。'},
+      {t:'以太网 V2 帧：目的 MAC {{6B}}、源 MAC {{6B}}、类型 {{2B}}、数据 {{46~1500B}}、FCS {{4B}}，前导码 {{8B}}。'},
+      {t:'MAC 地址共 {{48}} 位，前 {{24}} 位为{{OUI 厂商代码}}。'},
+      {t:'交换机依据{{MAC 地址表}}转发，通过{{自学习}}建立表项。'},
+      {t:'交换机的每个端口是{{一个冲突域}}，默认所有端口属于{{同一广播域}}。'},
+      {t:'交换机交换方式：{{直通式}}、{{存储转发式}}、{{无碎片直通式}}；直通式只读{{前 6B 目的 MAC}}。'},
+      {t:'VLAN 划分方式：{{基于端口}}、{{基于 MAC 地址}}、{{基于协议}}、{{基于 IP 子网}}。'},
+      {t:'802.1Q 标签共 {{4B}}，VID 占 {{12}} 位，最多 {{4094}} 个可用 VLAN。'},
+      {t:'IEEE 802.3 是以太网，IEEE 802.11 是{{无线局域网}}；局域网分 {{LLC}} 与 {{MAC}} 两个子层。'},
+      {t:'802.11 使用 {{CSMA/CA}}，MAC 子层为 {{DCF}} 与 {{PCF}}，DCF 基于 CSMA/CA。'},
+      {t:'无线局域网三类帧：{{数据帧}}、{{控制帧}}、{{管理帧}}；RTS/CTS 属于{{控制帧}}。'},
+      {t:'帧间间隔大小：{{SIFS < PIFS < DIFS}}。'},
+      {t:'隐蔽站问题用{{RTS/CTS 握手}}解决；暴露站问题会{{降低信道利用率}}。'},
+      {t:'PPP 由{{封装方法}}、{{LCP}}、{{NCP}} 三部分组成，认证方式有{{PAP}}和{{CHAP}}。'},
+      {t:'PPP 只支持{{全双工的点对点链路}}，提供差错检测但{{不纠错、不重传}}。'},
+      {t:'HDLC 三类帧：{{信息帧}}、{{监督帧}}、{{无编号帧}}。'},
+      {t:'广域网多采用{{点对点}}通信与复杂路由，局域网多采用{{广播}}技术。'}
+    ]},
+    {name:'简答 · 数据链路层', tag:'简答', type:'qa', items:[
+      {q:'数据链路层如何保证可靠通信？为什么传输层还需要差错控制？',
+       a:'<p><span class="lead">链路层的可靠机制：</span>①<b>帧定界</b>，用特殊比特/字节标明帧的起止；②<b>CRC 差错检测</b>，出错帧丢弃或回 NAK；③<b>确认与超时重传</b>（ARQ）；④<b>序号</b>防止重复与乱序；⑤<b>滑动窗口</b>进行流量控制。</p>' +
+         '<p><span class="lead">传输层仍需控制的原因：</span>链路层只保证<b>相邻结点（一跳）</b>之间的可靠传输。中间路由器因拥塞而丢弃分组时，链路层无法感知；且不同链路可能采用不同的可靠性策略，端到端的正确性无人担保。因此必须由传输层（TCP）提供<b>端到端</b>的差错控制与重传，保证数据完整、按序到达目的主机。</p>'},
+      {q:'CSMA/CD 的工作原理是什么？为什么要限定最小帧长？',
+       a:'<p><span class="lead">工作原理：先听后发、边发边听、冲突停发、随机重发。</span></p><ol>' +
+         '<li>发送前监听信道，空闲则发送（1-坚持）。</li>' +
+         '<li>发送过程中持续检测冲突，一旦检测到冲突立即停止发送，并发送强化干扰信号。</li>' +
+         '<li>执行截断二进制指数退避，等待随机时间后重新尝试；重传 16 次仍失败则放弃并报错。</li></ol>' +
+         '<p><span class="lead">最小帧长的原因：</span>要保证发送方在<b>帧发送完毕之前</b>就能检测到冲突。若帧太短，帧已发完才发生碰撞，发送方早已停止发送和监听，就无法判断是否需要重传。故最小帧长 = 争用期 × 数据率 = 2τ×C，以太网为 64B（512bit）。</p>'},
+      {q:'CSMA/CA 与 CSMA/CD 的区别与联系。',
+       a:'<p><span class="lead">联系：</span>都属于 CSMA 协议族，核心都是"先听后发 + 随机退避"，用于共享信道的局域网中解决多站点竞争。</p>' +
+         '<p><span class="lead">区别：</span></p><ol>' +
+         '<li><b>应用场景</b>：CSMA/CD 用于有线以太网；CSMA/CA 用于无线局域网 802.11。</li>' +
+         '<li><b>冲突策略</b>：CD 是"边发边听、冲突停发"（冲突检测）；CA 是"发送前预约、发送后确认"（冲突避免），用 IFS、随机退避、RTS/CTS、ACK 降低冲突概率。</li>' +
+         '<li><b>原因</b>：无线信号衰减大、存在隐蔽站，发送时无法可靠监听信道，不能做冲突检测，只能尽量避免冲突。</li>' +
+         '<li><b>确认机制</b>：CSMA/CA 必须由接收方回 ACK，发送方超时未收到 ACK 即重传；CSMA/CD 不要求逐帧确认。</li></ol>'},
+      {q:'交换机的自学习（转发表建立）过程。',
+       a:'<ol><li>交换机收到帧后，记录<b>源 MAC 地址</b>与<b>入端口</b>的对应关系到 MAC 地址表（若已存在则刷新计时）。</li>' +
+         '<li>查表找<b>目的 MAC</b>：找到则从对应端口<b>单播转发</b>。</li>' +
+         '<li>找不到则向除入端口外的所有端口<b>泛洪</b>。</li>' +
+         '<li>若目的端口就是入端口，则<b>丢弃</b>该帧（不转发）。</li>' +
+         '<li>表项有<b>老化时间</b>，长时间不更新则删除，以适应拓扑变化。</li></ol>' +
+         '<p>这就是"<b>逆向学习 + 泛洪</b>"，交换机因此即插即用、无需配置。</p>'},
+      {q:'GBN 的发送窗口为什么最大只能是 2^m − 1 ？',
+       a:'<p>设序号共 m 位，可表示 2^{m} 个序号。若发送窗口取 2^{m}，当发送方把窗口内所有帧都发出且接收方全部正确收到，但<b>所有 ACK 都在途中丢失</b>时，发送方超时后会把窗口内的帧<b>全部重传</b>。此时接收方已把窗口移到下一轮，会把重传的旧帧误认为<b>新一轮的新帧</b>接收，造成数据重复、确认错乱。</p>' +
+         '<p>因此必须<b>至少留出一个序号</b>来区分新旧两轮，即发送窗口 ≤ 2^{m} − 1。SR 因为接收方有缓冲并按序号逐帧确认，窗口可放宽到 2^{m−1}。</p>'},
+      {q:'海明码的校验位数如何确定？',
+       a:'<p>设数据位 k 位、校验位 r 位，总位数 n = k + r。校验位要能指出"无错"以及 n 个位置中任意一位出错，共需 n + 1 种状态，故必须满足：</p>' +
+         '<p style="text-align:center"><b>2^{r} ≥ k + r + 1</b></p>' +
+         '<p>取满足该不等式的最小整数 r。例如 k = 4：r = 3 时 2^{3} = 8 ≥ 4 + 3 + 1 = 8，成立，故海明码 (7,4) 共 7 位。</p>'},
+      {q:'哪些层有流量控制？简要说明。',
+       a:'<p>主要是<b>数据链路层</b>和<b>传输层</b>；网络层的拥塞控制属于广义流量控制。</p>' +
+         '<p><span class="lead">链路层：</span>相邻结点之间，防止发送过快导致接收方缓冲区溢出，用停等、GBN、SR 等<b>滑动窗口</b>协议实现。</p>' +
+         '<p><span class="lead">传输层：</span>端到端（进程间），用 TCP 的<b>接收窗口 rwnd</b> 通告可接收字节数，动态调整发送速率；出现零窗口时用坚持定时器探测。</p>'}
+    ]}
+  ]
+},
+/* ---------------- 第 4 章 ---------------- */
+{
+  id:'s4', num:'04', short:'网络层',
+  title:'网络层',
+  desc:'IPv4/IPv6、分片、ARP、路由协议、NAT 与路由器',
+  groups:[
+    {name:'IPv4 与分片', tag:'填空', type:'fill', items:[
+      {t:'网络层功能：{{路由选择与分组转发}}、{{异构网络互联}}、{{拥塞控制}}。'},
+      {t:'IPv4 首部固定 {{20B}}，最长 {{60B}}；总长度字段 {{16}} 位，最大 {{65535B}}。'},
+      {t:'分片相关字段：{{标识}}、{{标志}}、{{片偏移}}；片偏移以 {{8B}} 为单位。'},
+      {t:'MF = 1 表示{{后面还有分片}}；DF = 1 表示{{不允许分片}}。'},
+      {t:'TTL 每经过一个路由器{{减 1}}，减为 0 时{{丢弃该数据报并发送 ICMP 时间超过报文}}。'},
+      {t:'协议字段：ICMP = {{1}}、TCP = {{6}}、UDP = {{17}}、OSPF = {{89}}。'},
+      {t:'分片后各片{{独立选路}}，在{{目的主机}}重新组装。'},
+      {t:'IP 数据报总长 4000B、MTU = 1500B，需分 {{3}} 片，片偏移分别为 {{0、185、370}}（8B 为单位）。'},
+      {t:'网络层提供{{无连接、尽最大努力交付}}的服务，不保证可靠。'}
+    ]},
+    {name:'编址与子网', tag:'填空', type:'fill', items:[
+      {t:'分类地址：A {{0~127}}、B {{128~191}}、C {{192~223}}、D {{224~239}}（多播）、E {{240~255}}（保留）。'},
+      {t:'私有地址：{{10.0.0.0/8}}、{{172.16.0.0/12}}、{{192.168.0.0/16}}。'},
+      {t:'回环地址 {{127.0.0.0/8}}；链路本地 {{169.254.0.0/16}}；受限广播 {{255.255.255.255}}。'},
+      {t:'默认路由写作 {{0.0.0.0/0}}。'},
+      {t:'子网掩码中 1 对应{{网络号}}，0 对应{{主机号}}；掩码与 IP {{按位与}}得到网络地址。'},
+      {t:'CIDR 采用{{斜线记法}}，路由聚合又称{{构成超网}}，转发时使用{{最长前缀匹配}}。'},
+      {t:'205.16.37.33 ~ 205.16.37.47 聚合为 {{205.16.37.32/28}}。'},
+      {t:'路由聚合的作用：{{减小路由表规模、加快查表速度}}。'},
+      {t:'一个 C 类地址 192.168.1.0/24 划分为 4 个子网，掩码为 {{255.255.255.192}}，每子网可用主机 {{62}} 台。'}
+    ]},
+    {name:'ARP / ICMP / 路由协议', tag:'填空', type:'fill', items:[
+      {t:'ARP 请求以{{广播}}发送，响应以{{单播}}发送；作用是{{把 IP 地址解析为 MAC 地址}}。'},
+      {t:'ARP 缓存表项有{{生存时间}}，可减少广播开销。'},
+      {t:'ICMP 分为{{差错报告报文}}与{{询问报文}}；Ping 使用{{回送请求/回答}}，Traceroute 使用{{时间超过与终点不可达}}。'},
+      {t:'ICMP 差错报文类型：{{终点不可达}}、{{源点抑制}}、{{时间超过}}、{{参数问题}}、{{改变路由}}。'},
+      {t:'不发送 ICMP 差错报文的情形：{{对 ICMP 差错报文本身}}、{{非第一个分片}}、{{多播或广播目的地址}}、{{特殊源地址}}、{{首部校验出错}}。'},
+      {t:'RIP 使用{{距离向量}}算法，封装在 {{UDP 520}}，最大跳数 {{15}}，16 表示{{不可达}}，周期 {{30s}}，失效 {{180s}}。'},
+      {t:'OSPF 使用{{链路状态}}算法，直接封装在 {{IP（协议号 89）}}，用 {{Dijkstra}} 计算最短路径，靠{{洪泛}}交换 LSA。'},
+      {t:'BGP 是{{路径向量}}协议，封装在 {{TCP 179}}，用于{{自治系统之间}}交换路由。'},
+      {t:'RIP 的防环机制：{{最大跳数限制}}、{{水平分割}}、{{毒性逆转}}、{{触发更新}}。'},
+      {t:'路由表项通常包含{{目的网络}}、{{子网掩码}}、{{下一跳}}、{{出接口}}、{{度量值}}。'}
+    ]},
+    {name:'IPv6 / NAT / 路由器', tag:'填空', type:'fill', items:[
+      {t:'IPv6 地址 {{128}} 位，基本首部 {{40B}}，地址分为{{单播}}、{{多播}}、{{任播}}。'},
+      {t:'IPv6 只有{{源主机}}可分片，中间路由器不分片。'},
+      {t:'IPv4 向 IPv6 过渡：{{双协议栈}}、{{隧道技术}}。'},
+      {t:'NAT 实现{{私有地址与公网地址的转换}}；NAPT 还转换{{端口号}}，使多台主机共用一个公网 IP。'},
+      {t:'NAT 的缺点：{{破坏了端到端透明性}}、{{部分应用需 ALG 支持}}。'},
+      {t:'路由器结构：{{输入端口}}、{{交换结构}}、{{输出端口}}、{{路由处理器}}。'},
+      {t:'交换结构三种形式：{{经内存交换}}、{{经总线交换}}、{{经交换网络交换}}。'},
+      {t:'输入端口完成{{物理层与链路层处理}}和{{查表转发}}；若速率不匹配需{{排队}}，队列满则{{丢弃}}。'},
+      {t:'IP 多播使用 {{D 类}}地址，IGMP 用于{{管理多播组成员}}。'},
+      {t:'移动 IP 中，家乡代理通过{{转交地址（care-of address）}}把分组隧道给外地代理。'},
+      {t:'路由器与交换机的区别：路由器按 {{IP 地址}} 转发、能{{隔离广播域}}。'}
+    ]},
+    {name:'简答 · 网络层', tag:'简答', type:'qa', items:[
+      {q:'ARP 与 DNS 的功能区别？同一网段内 ARP 的工作过程。',
+       a:'<p><span class="lead">区别：</span>ARP 把 <b>IP 地址解析为 MAC 地址</b>，工作在网络层与链路层之间（通常归入网络层）；DNS 把 <b>域名解析为 IP 地址</b>，工作在应用层。</p>' +
+         '<p><span class="lead">同网段 ARP 过程：</span></p><ol>' +
+         '<li>主机 A 先查本地 ARP 缓存，无目标 MAC 则构造 ARP 请求（含自身 IP、MAC 与目标 IP）。</li>' +
+         '<li>以<b>广播</b>方式发送 ARP 请求，本网段所有主机都会收到。</li>' +
+         '<li>只有目标主机发现 IP 匹配，才以<b>单播</b>方式回复 ARP 响应，附上自己的 MAC 地址。</li>' +
+         '<li>A 收到后写入 ARP 缓存（带生存时间），随后正常封装帧并发送数据。</li></ol>' +
+         '<p><b>跨网段时</b>，A 解析的是<b>默认网关</b>的 MAC，而不是目的主机的 MAC。</p>'},
+      {q:'为什么既需要 IP 地址又需要 MAC 地址？',
+       a:'<p><span class="lead">分工不同：</span></p><ul>' +
+         '<li><b>IP 地址是逻辑地址</b>，与所在网络相关，可随主机移动而改变，用于<b>跨网段的全局路由</b>，是端到端寻址的依据。</li>' +
+         '<li><b>MAC 地址是物理地址</b>，烧写在网卡中、全球唯一、与位置无关，用于<b>同一局域网内相邻结点</b>的帧交付。</li></ul>' +
+         '<p><span class="lead">历史与实现原因：</span>链路层可以使用多种异构技术（以太网、Wi-Fi、PPP），每种技术的物理寻址方式不同；网络层用统一的 IP 地址屏蔽这些差异，链路层再用各自的 MAC 完成实际传输。若只用 MAC，则路由表将无法聚合、规模爆炸；若只用 IP，则无法在具体链路上寻址。</p>' +
+         '<p><b>结论</b>：IP 负责"找对网络和主机"，MAC 负责"在本地链路上把帧送到下一跳"。</p>'},
+      {q:'RIP 与 OSPF 的比较。',
+       a:'<div class="table-wrap"><table><thead><tr><th>比较项</th><th>RIP</th><th>OSPF</th></tr></thead><tbody>' +
+         '<tr><td>算法</td><td>距离向量（Bellman-Ford）</td><td>链路状态（Dijkstra）</td></tr>' +
+         '<tr><td>交换内容</td><td>整个路由表，发给邻居</td><td>LSA，洪泛到全区域</td></tr>' +
+         '<tr><td>封装</td><td>UDP 520</td><td>直接封装于 IP，协议号 89</td></tr>' +
+         '<tr><td>度量</td><td>跳数，最大 15，16 不可达</td><td>开销（带宽等），无跳数限制</td></tr>' +
+         '<tr><td>收敛</td><td>慢，易环路</td><td>快，支持区域划分</td></tr>' +
+         '<tr><td>适用范围</td><td>小型网络</td><td>大型网络</td></tr></tbody></table></div>' +
+         '<p><b>结论</b>：OSPF 适合大规模网络且收敛快；RIP 配置简单但规模受限、收敛慢。</p>'},
+      {q:'水平分割的原理与作用？为什么说 RIP"好消息传得快、坏消息传得慢"？',
+       a:'<p><span class="lead">水平分割：</span>路由器<b>不把从某个接口学到的路由，再从该接口发回给同一个邻居</b>。作用是切断"我通过你到达网络、你又通过我到达该网络"的相互欺骗回路。</p>' +
+         '<p><span class="lead">坏消息慢的原因：</span>网络 N1 断开后，A 把到 N1 的距离置为 16；但 B 仍通告"我到 N1 是 2 跳"，A 于是改判为经 B 的 3 跳，再告诉 B，B 变为 4 跳……两者互相"报喜"，距离一步步爬升到 16 才收敛，即<b>计数到无穷大</b>。</p>' +
+         '<p><span class="lead">好消息快的原因：</span>出现更短路径时，路由器收到后立即更新并通告，无需等待，改进信息迅速扩散。</p>' +
+         '<p><span class="lead">RIP 的四种防环措施：</span>①最大跳数 16；②水平分割；③毒性逆转（把从该接口学到的路由以距离 16 回送）；④触发更新（拓扑变化立即通告，不等 30s）。</p>'},
+      {q:'NAT 的原理与作用？',
+       a:'<p><span class="lead">原理：</span>在私有网络与 Internet 的边界路由器上维护<b>NAT 转换表</b>。出方向把源 IP（及端口）由私有地址换成公网地址，入方向再依据转换表换回私有地址，实现双向翻译。NAPT 利用端口号区分不同内网主机，使多台主机共享一个公网 IP。</p>' +
+         '<p><span class="lead">作用：</span>①缓解 IPv4 地址枯竭；②隐藏内网结构，提供一定安全性；③内网地址可自由规划，便于迁移。</p>' +
+         '<p><span class="lead">局限：</span>破坏端到端透明性，外网无法主动发起连接；某些携带 IP 地址的应用层协议需要 ALG 配合。</p>'},
+      {q:'子网划分与 CIDR 的作用？什么是路由聚合？',
+       a:'<p><span class="lead">子网划分：</span>从主机号中借位作为子网号，把一个大网划分为多个子网，用<b>子网掩码</b>区分网络位与主机位。作用是提高地址利用率、便于管理与隔离广播域。</p>' +
+         '<p><span class="lead">CIDR：</span>取消分类地址，用"网络前缀/前缀长度"表示地址块，允许任意长度前缀，实现<b>路由聚合（构成超网）</b>与<b>最长前缀匹配</b>。</p>' +
+         '<p><span class="lead">路由聚合：</span>把若干具有相同前缀的连续网络合并为一条路由表项，减少路由表规模、加快查表。例如 205.16.37.32/28 覆盖 .33~.47。</p>'},
+      {q:'路由器的分组转发过程。',
+       a:'<ol><li>从输入端口接收帧，进行物理层与链路层处理，校验 FCS，去掉帧头得到 IP 数据报。</li>' +
+         '<li>校验首部，检查 TTL：减 1，若为 0 则丢弃并回送 ICMP 时间超过报文。</li>' +
+         '<li>查<b>转发表</b>（按目的 IP 做最长前缀匹配），得到下一跳与出接口；无匹配则用默认路由或丢弃（回送终点不可达）。</li>' +
+         '<li>必要时分片（IPv4），重新封装成帧，用 ARP 得到下一跳 MAC。</li>' +
+         '<li>从输出端口排队并发送；若队列已满则丢弃（尾部丢弃）。</li></ol>'}
+    ]}
+  ]
+},
+/* ---------------- 第 5 章 ---------------- */
+{
+  id:'s5', num:'05', short:'传输层',
+  title:'传输层',
+  desc:'TCP/UDP、三次握手与四次挥手、流量控制与拥塞控制',
+  groups:[
+    {name:'基本概念', tag:'填空', type:'fill', items:[
+      {t:'传输层提供{{进程到进程}}（端到端）通信，靠{{端口号}}实现复用与分用。'},
+      {t:'UDP 首部 {{8B}}，字段为{{源端口}}、{{目的端口}}、{{长度}}、{{校验和}}。'},
+      {t:'TCP 首部最小 {{20B}}、最大 {{60B}}。'},
+      {t:'TCP 序号是对{{字节流}}的编号；确认号表示{{期望收到的下一个字节的序号}}。'},
+      {t:'端口分类：0~1023 {{熟知端口}}、1024~49151 {{登记端口}}、49152~65535 {{动态端口}}。'},
+      {t:'TCP 面向{{字节流}}，UDP 面向{{报文}}。'},
+      {t:'MSS 指{{最大报文段长度}}，只计算{{数据部分}}。'},
+      {t:'UDP 适用于{{实时音视频、DNS、DHCP、TFTP 等}}场景。'}
+    ]},
+    {name:'连接管理', tag:'填空', type:'fill', items:[
+      {t:'三次握手：第一次 SYN = {{1}}、seq = x；第二次 {{SYN=1, ACK=1}}、seq = y、ack = {{x+1}}；第三次 ack = {{y+1}}。'},
+      {t:'第三次握手的 ACK 报文{{可以携带数据}}。'},
+      {t:'四次挥手：FIN 占 {{1 个序号}}；主动关闭方最后进入 {{TIME_WAIT}}，等待 {{2MSL}}。'},
+      {t:'TIME_WAIT 的两个作用：{{保证最后一个 ACK 能够到达}}、{{让旧报文段在网络中消失}}。'},
+      {t:'服务器在连接建立前处于 {{LISTEN}} 状态；被动关闭方收到 FIN 后进入 {{CLOSE_WAIT}}。'},
+      {t:'SYN 洪泛攻击利用{{半连接队列}}耗尽服务器资源，可用 {{SYN Cookie}} 防御。'}
+    ]},
+    {name:'流量控制与拥塞控制', tag:'填空', type:'fill', items:[
+      {t:'发送窗口 = {{min(rwnd, cwnd)}}。'},
+      {t:'流量控制由{{接收窗口 rwnd}}实现；出现零窗口时发送方启动{{坚持定时器}}探测。'},
+      {t:'拥塞控制四算法：{{慢开始}}、{{拥塞避免}}、{{快重传}}、{{快恢复}}。'},
+      {t:'慢开始中 cwnd 从 {{1 个 MSS}} 开始，每经过一个 RTT {{翻倍}}。'},
+      {t:'拥塞避免中 cwnd 每经过一个 RTT {{加 1 个 MSS}}（线性增长）。'},
+      {t:'超时重传时 ssthresh = {{max(cwnd/2, 2)}}，cwnd = {{1}}，重新慢开始。'},
+      {t:'收到 {{3 个重复 ACK}} 时执行快重传；快恢复时 ssthresh = {{cwnd/2}}，cwnd = {{ssthresh}}。'},
+      {t:'慢开始门限 ssthresh 初值通常为 {{16 个 MSS}}；cwnd 达到 ssthresh 时改用{{拥塞避免}}。'},
+      {t:'拥塞控制是{{全局性}}问题，流量控制是{{端到端}}问题。'},
+      {t:'TCP 首部窗口字段 {{16}} 位，无窗口扩大选项时最大 {{65535B}}。'}
+    ]},
+    {name:'可靠传输机制', tag:'填空', type:'fill', items:[
+      {t:'TCP 可靠传输四机制：{{校验和}}、{{序号}}、{{确认}}、{{重传}}。'},
+      {t:'TCP 使用{{累积确认}}；SACK 选项实现{{选择确认}}。'},
+      {t:'TCP 的超时重传时间采用{{自适应算法}}，基于往返时间 RTT 的加权平均值。'},
+      {t:'UDP 校验和{{可选}}（IPv4 中可置 0 表示不校验）。'}
+    ]},
+    {name:'简答 · 传输层', tag:'简答', type:'qa', items:[
+      {q:'TCP 建立连接为什么采用三次握手而不是两次？',
+       a:'<p><span class="lead">核心目的：</span>让双方都确认"<b>自己能发、对方能收</b>"，即两个方向均可通信，同时交换初始序号并防止旧连接的失效请求造成误连接。</p>' +
+         '<p><span class="lead">两次不行：</span>客户端的一个<b>已失效的旧 SYN</b> 若延迟到达服务器，服务器回 SYN+ACK 后即认为连接建立，而客户端并不理会，服务器就白白建立了一条<b>半连接</b>，浪费资源。第三次握手让服务器确认"客户端确实收到了我的 SYN+ACK，并且这次请求是有效的"。</p>' +
+         '<p><span class="lead">四次多余：</span>第三次已能完成双向确认，再握手只是冗余。</p>'},
+      {q:'TCP 释放连接为什么需要四次挥手？',
+       a:'<p>因为 TCP 是<b>全双工</b>的，两个方向的数据传输相互独立。当 A 发送 FIN 只表示"<b>A 没有数据要发了</b>"，并不表示 B 也没有数据要发，B 可能还有剩余数据。</p>' +
+         '<p>因此 B 先回 ACK 表示"知道你要关了"，等自己数据发完后再发 FIN；A 再回 ACK。两个方向各需一次 FIN 与一次 ACK，共<b>四次</b>。</p>' +
+         '<p>若 B 刚好也没有数据，ACK 与 FIN 可合并发送，此时只有三次。另外主动关闭方要等待 <b>2MSL</b> 才真正关闭。</p>'},
+      {q:'为什么 TIME_WAIT 要等待 2MSL？',
+       a:'<ol><li><b>保证最后一个 ACK 到达</b>：若 A 发出的最后一个 ACK 丢失，B 会超时重传 FIN；A 在 2MSL 内仍能收到并重发 ACK。若 A 立即关闭，B 将收到 RST 而无法正常释放。</li>' +
+         '<li><b>让本连接的旧报文段在网络中消失</b>：2MSL（最长报文段寿命的两倍）足以让本次连接的所有报文段消亡，避免它们干扰随后使用相同四元组建立的新连接。</li></ol>' +
+         '<p>MSL 是报文最大生存时间，2MSL 即"一去一回"的最坏时延。</p>'},
+      {q:'流量控制与拥塞控制的区别与联系。',
+       a:'<div class="table-wrap"><table><thead><tr><th>比较项</th><th>流量控制</th><th>拥塞控制</th></tr></thead><tbody>' +
+         '<tr><td>目的</td><td>防止发送方过快导致<b>接收方</b>缓冲区溢出</td><td>防止过多数据注入网络导致<b>路由器/链路</b>过载</td></tr>' +
+         '<tr><td>范围</td><td>端到端（点对点）</td><td>全局性</td></tr>' +
+         '<tr><td>依据</td><td>接收窗口 rwnd</td><td>拥塞窗口 cwnd</td></tr>' +
+         '<tr><td>手段</td><td>滑动窗口、零窗口探测</td><td>慢开始、拥塞避免、快重传、快恢复</td></tr></tbody></table></div>' +
+         '<p><span class="lead">联系：</span>两者共同决定实际发送窗口 <b>swnd = min(rwnd, cwnd)</b>；都是通过限制发送速率来避免数据丢失。</p>'},
+      {q:'简述慢开始、拥塞避免、快重传、快恢复的过程。',
+       a:'<p><span class="lead">慢开始：</span>cwnd 从 1 个 MSS 开始，每收到一个 ACK 窗口加 1，即每经过一个 RTT <b>cwnd 翻倍</b>（指数增长），直到 cwnd 达到 ssthresh。</p>' +
+         '<p><span class="lead">拥塞避免：</span>cwnd ≥ ssthresh 后，每经过一个 RTT 只<b>加 1 个 MSS</b>（线性增长），使网络缓慢逼近极限。</p>' +
+         '<p><span class="lead">超时处理：</span>ssthresh = max(cwnd/2, 2)，cwnd = 1，重新慢开始（认为网络严重拥塞）。</p>' +
+         '<p><span class="lead">快重传：</span>发送方每收到一个<b>失序报文段</b>就立即回重复 ACK；当收到 <b>3 个重复 ACK</b> 时，不等超时立即重传丢失的报文段。</p>' +
+         '<p><span class="lead">快恢复：</span>执行快重传后，ssthresh = cwnd/2，cwnd = ssthresh（有的实现为 ssthresh+3），直接进入拥塞避免，而不回到 cwnd = 1。</p>'},
+      {q:'TCP 与 UDP 的比较。',
+       a:'<div class="table-wrap"><table><thead><tr><th>比较项</th><th>TCP</th><th>UDP</th></tr></thead><tbody>' +
+         '<tr><td>连接</td><td>面向连接，需三次握手</td><td>无连接，直接发送</td></tr>' +
+         '<tr><td>可靠性</td><td>可靠：确认、重传、排序、去重</td><td>尽最大努力交付，不保证可靠</td></tr>' +
+         '<tr><td>数据形式</td><td>字节流，无边界</td><td>保留报文边界</td></tr>' +
+         '<tr><td>首部开销</td><td>20~60 B</td><td>固定 8 B</td></tr>' +
+         '<tr><td>流量/拥塞控制</td><td>都有</td><td>都没有</td></tr>' +
+         '<tr><td>传输效率</td><td>较低</td><td>高、时延小</td></tr>' +
+         '<tr><td>适用</td><td>文件、网页、邮件等要求可靠</td><td>音视频、DNS、DHCP、游戏等要求实时</td></tr></tbody></table></div>' +
+         '<p><b>记忆</b>：TCP = 可靠 + 有序 + 有连接；UDP = 快 + 简单 + 无连接。</p>'},
+      {q:'TCP 是如何保证可靠传输的？',
+       a:'<ol><li><b>校验和</b>：首部与数据一起计算，出错则丢弃（接收方不回确认，触发重传）。</li>' +
+         '<li><b>序号</b>：为每个字节编号，接收方可按序重组、识别重复。</li>' +
+         '<li><b>确认</b>：累积确认 + 重复 ACK，告知发送方已正确收到的位置。</li>' +
+         '<li><b>超时重传</b>：自适应 RTT 计算超时时间；配合快重传减少等待。</li>' +
+         '<li><b>流量控制</b>：接收窗口 rwnd 防止缓冲区溢出。</li>' +
+         '<li><b>拥塞控制</b>：cwnd 防止网络过载造成大量丢包。</li>' +
+         '<li><b>连接管理</b>：三次握手/四次挥手，保证连接状态一致，避免旧连接报文干扰。</li></ol>'}
+    ]}
+  ]
+},
+/* ---------------- 第 6 章 ---------------- */
+{
+  id:'s6', num:'06', short:'应用层',
+  title:'应用层',
+  desc:'DNS、FTP、邮件、HTTP、DHCP 与网络管理',
+  groups:[
+    {name:'应用层模型与 DNS', tag:'填空', type:'fill', items:[
+      {t:'应用层模型有{{C/S 模型}}和{{P2P 模型}}；C/S 中客户端{{主动请求}}、服务器{{被动等待}}。'},
+      {t:'DNS 端口 {{53}}，普通查询用 {{UDP}}，区域传送用 {{TCP}}。'},
+      {t:'域名空间分{{根域}}、{{顶级域}}、{{二级域}}；顶级域分{{国家域}}、{{通用域}}、{{反向域}}。'},
+      {t:'域名解析方式：{{递归查询}}与{{迭代查询}}。'},
+      {t:'记录类型：A 对应 {{IPv4 地址}}、AAAA 对应 {{IPv6 地址}}、CNAME 是 {{别名}}、MX 是 {{邮件交换记录}}、NS 是 {{域名服务器记录}}、PTR 是 {{反向解析记录}}。'},
+      {t:'本机解析域名时先查{{本地 DNS 缓存与 hosts 文件}}。'}
+    ]},
+    {name:'FTP 与电子邮件', tag:'填空', type:'fill', items:[
+      {t:'FTP 控制连接端口 {{21}}，数据连接端口 {{20}}；控制连接{{在整个会话期间保持}}。'},
+      {t:'FTP 主动模式由{{服务器}}发起数据连接，被动模式由{{客户端}}发起。'},
+      {t:'发送邮件用 {{SMTP 25}}，接收邮件用 {{POP3 110}} 或 {{IMAP 143}}。'},
+      {t:'MIME 用于在邮件中传输{{多媒体与附件}}。'},
+      {t:'IMAP 为{{在线}}模式，支持多端同步；POP3 为{{离线}}模式，默认下载后{{删除服务器副本}}。'},
+      {t:'电子邮件地址格式为{{用户名@邮件服务器域名}}。'}
+    ]},
+    {name:'WWW 与 DHCP', tag:'填空', type:'fill', items:[
+      {t:'HTTP 端口 {{80}}，HTTPS 端口 {{443}}；HTTP 基于 {{TCP}}，是{{无状态}}协议。'},
+      {t:'HTTP/1.1 默认{{持久连接}}，并支持{{流水线}}方式。'},
+      {t:'非持久连接请求一个对象需 {{2}} 个 RTT（TCP 握手 1 个 + 请求响应 1 个）。'},
+      {t:'Cookie 用于{{识别用户、保持会话状态}}，由{{服务器}}生成。'},
+      {t:'URL 一般格式：{{协议://主机:端口/路径}}。'},
+      {t:'HTTP 方法：{{GET}}、{{POST}}、{{HEAD}}、{{PUT}}、{{DELETE}}。'},
+      {t:'状态码 200 {{成功}}、301 {{永久重定向}}、404 {{未找到}}、500 {{服务器内部错误}}。'},
+      {t:'DHCP 使用 {{UDP}}，服务器端口 {{67}}、客户机端口 {{68}}。'},
+      {t:'DHCP 四步：{{DISCOVER}}、{{OFFER}}、{{REQUEST}}、{{ACK}}。'},
+      {t:'DHCP 分配方式：{{自动分配}}、{{动态分配}}、{{手工配置}}。'},
+      {t:'SNMP 用 {{UDP 161}} 轮询、{{UDP 162}} 接收 Trap；框架含 {{SMI}}、{{MIB}}、{{SNMP}}。'},
+      {t:'Telnet {{23}}、SSH {{22}}、TFTP {{69/UDP}}。'},
+      {t:'网络管理五大功能：{{配置管理}}、{{故障管理}}、{{性能管理}}、{{计费管理}}、{{安全管理}}。'},
+      {t:'Web 文档分为{{静态文档}}、{{动态文档}}、{{活动文档}}。'},
+      {t:'流媒体分为{{流式存储}}、{{流式实时}}、{{交互式}}三类。'}
+    ]},
+    {name:'简答 · 应用层', tag:'简答', type:'qa', items:[
+      {q:'简述 DNS 的域名解析过程。',
+       a:'<p><span class="lead">递归查询：</span>主机向本地域名服务器发出请求后，由本地域名服务器<b>代替主机</b>一路查询到底，最终把结果返回主机。</p>' +
+         '<p><span class="lead">迭代查询：</span>本地域名服务器依次向根、顶级、权威域名服务器查询，每次由被查询者返回<b>下一步该问谁</b>，最后由本地服务器得到答案。实际 Internet 中通常"<b>主机→本地 DNS 用递归，本地 DNS→其他 DNS 用迭代</b>"。</p>' +
+         '<p><span class="lead">缓存：</span>各级 DNS 都缓存解析结果并设置 TTL，以减少查询次数与时延。</p>'},
+      {q:'HTTP/1.0 与 HTTP/1.1 的主要区别。',
+       a:'<ul><li>HTTP/1.0 默认<b>非持久连接</b>：每个对象都要新建一次 TCP 连接，请求一个对象约需 2 个 RTT。</li>' +
+         '<li>HTTP/1.1 默认<b>持久连接（keep-alive）</b>：一个 TCP 连接可传输多个对象，并支持<b>流水线</b>方式连续发送请求，显著减少时延与连接开销。</li>' +
+         '<li>HTTP/1.1 还增加了 Host 首部（支持虚拟主机）、分块传输编码、更多缓存控制字段。</li></ul>'},
+      {q:'FTP 为什么使用两个连接？工作过程如何？',
+       a:'<p><span class="lead">原因：</span>把<b>控制信息</b>与<b>数据</b>分开传输，控制连接可始终保持，命令响应及时；数据连接在传输完毕后即可关闭，灵活高效。</p>' +
+         '<p><span class="lead">过程：</span>①客户端用 21 端口与服务器建立<b>控制连接</b>并完成登录认证；②通过控制连接发送命令、协商数据连接参数；③传输文件时建立<b>数据连接</b>（默认 20 端口，主动模式由服务器发起）；④传输完毕后关闭数据连接，控制连接继续保留。</p>' +
+         '<p><b>注意</b>：FTP 控制连接使用 <b>Telnet 风格的 ASCII 命令</b>，数据连接可传二进制文件。</p>'},
+      {q:'电子邮件系统的组成与收发流程。',
+       a:'<p><span class="lead">组成：</span>用户代理（UA）、邮件服务器、邮件协议（SMTP、POP3、IMAP）。</p>' +
+         '<p><span class="lead">流程：</span>①发送方 UA 用 <b>SMTP</b> 把邮件推送到自己的邮件服务器；②发送方服务器用 <b>SMTP</b> 把邮件推送到接收方服务器；③接收方 UA 用 <b>POP3/IMAP</b> 从服务器<b>拉取</b>邮件。</p>' +
+         '<p><span class="lead">要点：</span>SMTP 只能传 7 位 ASCII，故用 <b>MIME</b> 编码多媒体；IMAP 支持在线操作与多端同步，POP3 为离线模式。</p>'},
+      {q:'DHCP 的工作过程。',
+       a:'<ol><li><b>DHCP DISCOVER</b>：客户机以广播（目的 255.255.255.255，源 0.0.0.0）寻找服务器。</li>' +
+         '<li><b>DHCP OFFER</b>：服务器从地址池挑一个 IP，广播/单播回应，附租期等参数。</li>' +
+         '<li><b>DHCP REQUEST</b>：客户机广播确认选择该服务器的地址。</li>' +
+         '<li><b>DHCP ACK</b>：服务器确认分配，客户机绑定地址并配置网关、DNS。</li></ol>' +
+         '<p><span class="lead">续租：</span>租期过半（T1 = 50%）时单播请求续租，87.5% 时广播再请求，失败则放弃地址。</p>'}
+    ]}
+  ]
+},
+/* ---------------- 第 7 章 ---------------- */
+{
+  id:'s7', num:'07', short:'网络安全',
+  title:'网络安全',
+  desc:'密码学、数字签名、IPsec/TLS、防火墙与常见攻击',
+  groups:[
+    {name:'密码学基础', tag:'填空', type:'fill', items:[
+      {t:'密码学提供四大特性：{{保密性}}、{{完整性}}、{{鉴别性}}、{{不可否认性}}。'},
+      {t:'对称加密算法：{{DES（56 位密钥）}}、{{3DES}}、{{AES}}；主要缺点{{密钥分发与管理困难}}。'},
+      {t:'非对称加密算法：{{RSA}}、{{ECC}}；发送方用{{接收方公钥}}加密，接收方用{{自己的私钥}}解密。'},
+      {t:'非对称加密的缺点是{{运算速度慢}}，故常与对称加密结合使用。'},
+      {t:'报文摘要算法：{{MD5（128 位）}}、{{SHA-1（160 位）}}、{{SHA-256}}。'},
+      {t:'报文摘要具有{{单向性}}与{{抗碰撞性}}，用于完整性校验。'}
+    ]},
+    {name:'数字签名与安全协议', tag:'填空', type:'fill', items:[
+      {t:'数字签名：发送方用{{自己的私钥}}对报文摘要签名，接收方用{{发送方公钥}}验证。'},
+      {t:'数字签名保证{{完整性、身份鉴别、不可否认性}}，但不提供{{保密性}}。'},
+      {t:'数字证书由 {{CA}} 签发，用于解决{{公钥真实性}}问题。'},
+      {t:'混合加密：用{{对称密钥加密数据}}，用{{非对称密钥加密会话密钥}}。'},
+      {t:'IPsec 的两个协议：{{AH（协议号 51）}}与{{ESP（协议号 50）}}；两种模式：{{传输模式}}、{{隧道模式}}。'},
+      {t:'AH 提供{{认证与完整性}}但不加密；ESP 提供{{加密与认证}}。'},
+      {t:'SSL/TLS 位于{{应用层与传输层之间}}；HTTPS = {{HTTP + TLS}}。'},
+      {t:'防火墙分{{包过滤防火墙}}（网络层/传输层）与{{应用代理防火墙}}（应用层）。'},
+      {t:'入侵检测系统 IDS 侧重{{被动检测与告警}}，入侵防御系统 IPS 侧重{{主动阻断}}。'}
+    ]},
+    {name:'攻击与防护', tag:'填空', type:'fill', items:[
+      {t:'安全威胁四类：{{截获}}、{{篡改}}、{{伪造}}、{{中断}}；其中截获属于{{被动攻击}}。'},
+      {t:'常见攻击：{{DoS/DDoS}}、{{ARP 欺骗}}、{{中间人攻击}}、{{重放攻击}}、{{IP 欺骗}}、{{SQL 注入}}。'},
+      {t:'ARP 欺骗的原理是{{伪造 ARP 响应，把网关 MAC 指向攻击者}}。'},
+      {t:'蠕虫的特点：{{可自我复制并主动传播，不需要宿主程序}}。'},
+      {t:'访问控制三要素：{{主体}}、{{客体}}、{{控制策略}}。'},
+      {t:'抵御重放攻击常用{{时间戳}}与{{随机数（nonce）}}。'}
+    ]},
+    {name:'简答 · 网络安全', tag:'简答', type:'qa', items:[
+      {q:'数字签名的原理与作用。',
+       a:'<p><span class="lead">原理：</span>①发送方对报文计算<b>报文摘要</b>；②用<b>自己的私钥</b>对摘要加密，得到签名，附在报文后发送；③接收方用<b>发送方的公钥</b>解密签名得到摘要，再对收到的报文重新计算摘要并<b>比对</b>，一致则认为报文完整且确由该发送方发出。</p>' +
+         '<p><span class="lead">作用：</span>保证<b>完整性</b>（报文未改）、<b>身份鉴别</b>（确认发送者）、<b>不可否认性</b>（发送方无法抵赖）。</p>' +
+         '<p><b>注意</b>：签名不提供保密性，若需保密应先用接收方公钥加密报文。签名用私钥、验签用公钥，与加密的方向正好相反。</p>'},
+      {q:'对称加密与非对称加密的比较，为什么实际采用混合加密？',
+       a:'<div class="table-wrap"><table><thead><tr><th>比较项</th><th>对称加密</th><th>非对称加密</th></tr></thead><tbody>' +
+         '<tr><td>密钥</td><td>加解密用同一密钥</td><td>公钥加密、私钥解密（或反之）</td></tr>' +
+         '<tr><td>速度</td><td>快，适合大数据量</td><td>慢，运算开销大</td></tr>' +
+         '<tr><td>密钥管理</td><td>n 个用户需 n(n−1)/2 个密钥，分发难</td><td>每人一对密钥，分发容易</td></tr>' +
+         '<tr><td>典型算法</td><td>DES、3DES、AES</td><td>RSA、ECC</td></tr></tbody></table></div>' +
+         '<p><span class="lead">混合加密：</span>用对称密钥（会话密钥）加密正文，保证速度；再用接收方的公钥加密该会话密钥，保证密钥分发安全。二者结合兼得"快"与"安全"，HTTPS、IPsec 均采用此思路。</p>'},
+      {q:'HTTPS 的建立与工作过程。',
+       a:'<ol><li><b>TCP 三次握手</b>建立连接（默认 443 端口）。</li>' +
+         '<li><b>TLS 握手</b>：客户端发送支持的协议版本与密码套件；服务器返回选定套件与<b>数字证书</b>。</li>' +
+         '<li>客户端用 CA 公钥验证证书链，确认服务器身份并取出其公钥。</li>' +
+         '<li>双方协商出<b>会话密钥</b>（如 ECDHE 密钥交换），此后用对称加密通信。</li>' +
+         '<li>之后的 HTTP 报文都以会话密钥加密传输，并带 MAC 保证完整性。</li></ol>' +
+         '<p><b>一句话</b>：证书解决"你是不是你"，非对称解决"密钥怎么安全给"，对称解决"数据怎么快速加密"。</p>'},
+      {q:'防火墙的分类与作用。',
+       a:'<p><span class="lead">包过滤防火墙：</span>工作在网络层/传输层，依据源目 IP、端口、协议类型等五元组决定放行或丢弃，速度快、对应用透明，但无法检查应用层内容，难以防范应用层攻击。</p>' +
+         '<p><span class="lead">应用代理防火墙：</span>工作在应用层，为每种应用设置代理，能深度检查内容、隐藏内部主机，安全性高，但速度慢、可扩展性差。</p>' +
+         '<p><span class="lead">作用：</span>在内外网之间实施访问控制策略，阻止未授权访问，并可记录日志、实现 NAT 与 VPN 等功能。</p>'}
+    ]}
+  ]
+},
+/* ---------------- 第 8 章 ---------------- */
+{
+  id:'s8', num:'08', short:'对比速查与数字',
+  title:'跨章对比速查 & 数字速记',
+  desc:'考前 20 分钟扫一遍的表格与数字卡片',
+  groups:[
+    {name:'三种交换方式', tag:'对比', type:'table',
+     html:'<div class="table-wrap"><table><thead><tr><th>维度</th><th>电路交换</th><th>报文交换</th><th>分组交换</th></tr></thead><tbody>' +
+       '<tr><td>是否建连</td><td>必须，独占通路</td><td>不需要</td><td>数据报不需要；虚电路需要</td></tr>' +
+       '<tr><td>传输单位</td><td>整个报文</td><td>整个报文</td><td>分组</td></tr>' +
+       '<tr><td>时延</td><td>最小（接通后直通）</td><td>最大（整报文存完）</td><td>较小（可流水线）</td></tr>' +
+       '<tr><td>信道利用率</td><td>低</td><td>高</td><td>高</td></tr>' +
+       '<tr><td>差错控制</td><td>无</td><td>有（逐跳校验）</td><td>有（逐跳校验）</td></tr>' +
+       '<tr><td>到达顺序</td><td>按序</td><td>按序</td><td>数据报可能失序；虚电路按序</td></tr>' +
+       '<tr><td>典型应用</td><td>电话网</td><td>电报网</td><td>Internet</td></tr></tbody></table></div>'},
+    {name:'虚电路 vs 数据报', tag:'对比', type:'table',
+     html:'<div class="table-wrap"><table><thead><tr><th>维度</th><th>数据报</th><th>虚电路</th></tr></thead><tbody>' +
+       '<tr><td>连接</td><td>无连接</td><td>面向连接，需建立与释放</td></tr>' +
+       '<tr><td>路由</td><td>每个分组独立选路</td><td>建立时一次确定整条路径</td></tr>' +
+       '<tr><td>顺序</td><td>可能失序</td><td>严格按序</td></tr>' +
+       '<tr><td>首部</td><td>完整源目地址，开销大</td><td>只带虚电路号，开销小</td></tr>' +
+       '<tr><td>故障影响</td><td>可绕行，可靠性高</td><td>整条虚电路中断</td></tr>' +
+       '<tr><td>差错/流量控制</td><td>由主机负责</td><td>可由通信子网负责</td></tr>' +
+       '<tr><td>适用</td><td>短报文、突发数据（IP）</td><td>长数据流、实时业务（ATM、帧中继）</td></tr></tbody></table></div>'},
+    {name:'集线器 / 交换机 / 路由器', tag:'对比', type:'table',
+     html:'<div class="table-wrap"><table><thead><tr><th>设备</th><th>工作层次</th><th>冲突域</th><th>广播域</th><th>转发依据</th></tr></thead><tbody>' +
+       '<tr><td>集线器 Hub</td><td>物理层</td><td>不隔离（全部一个）</td><td>不隔离</td><td>广播（半双工）</td></tr>' +
+       '<tr><td>交换机 Switch</td><td>数据链路层</td><td>每端口一个</td><td>默认不隔离（VLAN 可）</td><td>MAC 地址表</td></tr>' +
+       '<tr><td>路由器 Router</td><td>网络层</td><td>每接口一个</td><td>每接口一个</td><td>路由表（IP）</td></tr></tbody></table></div>'},
+    {name:'CSMA/CD vs CSMA/CA', tag:'对比', type:'table',
+     html:'<div class="table-wrap"><table><thead><tr><th>维度</th><th>CSMA/CD</th><th>CSMA/CA</th></tr></thead><tbody>' +
+       '<tr><td>场景</td><td>有线以太网</td><td>无线局域网 802.11</td></tr>' +
+       '<tr><td>冲突策略</td><td>冲突检测（边发边听）</td><td>冲突避免（先预约后发送）</td></tr>' +
+       '<tr><td>冲突后</td><td>停止发送 + 退避重传</td><td>收不到 ACK，超时后退避重传</td></tr>' +
+       '<tr><td>确认</td><td>不要求逐帧确认</td><td>必须逐帧（或块）确认</td></tr>' +
+       '<tr><td>关键机制</td><td>最小帧长 64B、争用期 51.2μs</td><td>IFS、随机退避、RTS/CTS、ACK</td></tr></tbody></table></div>'},
+    {name:'RIP vs OSPF vs BGP', tag:'对比', type:'table',
+     html:'<div class="table-wrap"><table><thead><tr><th>维度</th><th>RIP</th><th>OSPF</th><th>BGP</th></tr></thead><tbody>' +
+       '<tr><td>类型</td><td>内部网关</td><td>内部网关</td><td>外部网关</td></tr>' +
+       '<tr><td>算法</td><td>距离向量</td><td>链路状态</td><td>路径向量</td></tr>' +
+       '<tr><td>封装</td><td>UDP 520</td><td>IP（协议号 89）</td><td>TCP 179</td></tr>' +
+       '<tr><td>度量</td><td>跳数（≤15）</td><td>开销</td><td>路径属性/策略</td></tr>' +
+       '<tr><td>收敛</td><td>慢</td><td>快</td><td>慢但可控</td></tr>' +
+       '<tr><td>规模</td><td>小型</td><td>大型</td><td>AS 之间</td></tr></tbody></table></div>'},
+    {name:'对称 vs 非对称加密', tag:'对比', type:'table',
+     html:'<div class="table-wrap"><table><thead><tr><th>维度</th><th>对称加密</th><th>非对称加密</th></tr></thead><tbody>' +
+       '<tr><td>密钥</td><td>单一密钥，加解密相同</td><td>公钥 / 私钥成对</td></tr>' +
+       '<tr><td>速度</td><td>快</td><td>慢（约慢千倍）</td></tr>' +
+       '<tr><td>密钥分发</td><td>困难</td><td>公钥可公开</td></tr>' +
+       '<tr><td>算法</td><td>DES、3DES、AES</td><td>RSA、ECC</td></tr>' +
+       '<tr><td>用途</td><td>数据加密</td><td>密钥交换、数字签名</td></tr></tbody></table></div>'},
+    {name:'应用层协议与端口速查', tag:'速查', type:'table',
+     html:'<div class="table-wrap"><table><thead><tr><th>协议</th><th>端口/传输层</th><th>功能</th></tr></thead><tbody>' +
+       '<tr><td>HTTP</td><td>80 / TCP</td><td>万维网传输</td></tr>' +
+       '<tr><td>HTTPS</td><td>443 / TCP</td><td>加密的 HTTP</td></tr>' +
+       '<tr><td>DNS</td><td>53 / UDP（区域传送 TCP）</td><td>域名解析</td></tr>' +
+       '<tr><td>FTP</td><td>21 控制 / 20 数据，TCP</td><td>文件传输</td></tr>' +
+       '<tr><td>SMTP</td><td>25 / TCP</td><td>发送邮件</td></tr>' +
+       '<tr><td>POP3</td><td>110 / TCP</td><td>接收邮件（离线）</td></tr>' +
+       '<tr><td>IMAP</td><td>143 / TCP</td><td>接收邮件（在线）</td></tr>' +
+       '<tr><td>DHCP</td><td>67 服务器 / 68 客户机，UDP</td><td>动态分配 IP</td></tr>' +
+       '<tr><td>SNMP</td><td>161 轮询 / 162 Trap，UDP</td><td>网络管理</td></tr>' +
+       '<tr><td>TFTP</td><td>69 / UDP</td><td>简单文件传输</td></tr>' +
+       '<tr><td>Telnet / SSH</td><td>23 / 22，TCP</td><td>远程登录</td></tr>' +
+       '<tr><td>BGP</td><td>179 / TCP</td><td>AS 间路由</td></tr>' +
+       '<tr><td>RIP</td><td>520 / UDP</td><td>内部路由</td></tr></tbody></table></div>'},
+    {name:'必背数字', tag:'数字', type:'numgrid', cards:[
+      ['64 B','以太网最小帧长（512 bit）'],
+      ['1518 B','以太网最大帧长'],
+      ['1500 B','以太网 MTU / 数据部分上限'],
+      ['46 B','以太网帧数据部分下限'],
+      ['18 B','以太网帧头 + FCS 开销'],
+      ['51.2 μs','10Mbps 以太网争用期 2τ'],
+      ['20 / 60 B','IPv4 首部固定长 / 最大长'],
+      ['65535 B','IPv4 总长度上限'],
+      ['8 B','片偏移单位'],
+      ['40 B','IPv6 基本首部长度'],
+      ['128 位','IPv6 地址长度'],
+      ['48 位','MAC 地址长度'],
+      ['15 跳','RIP 最大跳数（16 不可达）'],
+      ['2 MSL','TIME_WAIT 等待时长'],
+      ['8 B','UDP 首部长度'],
+      ['4094','802.1Q 可用 VLAN 数'],
+      ['16 个 MSS','ssthresh 常用初值'],
+      ['128 / 160 位','MD5 / SHA-1 摘要长度']
+    ]},
+    {name:'一句话结论 · 考前速览', tag:'速览', type:'table',
+     html:'<div class="table-wrap"><table><thead><tr><th>考点</th><th>一句话答案</th></tr></thead><tbody>' +
+       '<tr><td>为什么分层</td><td>分解复杂问题，各层独立、易实现、易标准化</td></tr>' +
+       '<tr><td>为什么最小帧长</td><td>保证发送完之前能检测到冲突</td></tr>' +
+       '<tr><td>为什么三次握手</td><td>双向确认收发能力，防止失效请求浪费资源</td></tr>' +
+       '<tr><td>为什么四次挥手</td><td>全双工，两个方向各自关闭</td></tr>' +
+       '<tr><td>为什么 2MSL</td><td>保证最后 ACK 到达 + 旧报文消亡</td></tr>' +
+       '<tr><td>为什么需要传输层差错控制</td><td>链路层只管一跳，端到端无人担保</td></tr>' +
+       '<tr><td>为什么 IP 之外还要 MAC</td><td>IP 找网络主机，MAC 在本地链路交付帧</td></tr>' +
+       '<tr><td>为什么需要 NAT</td><td>缓解 IPv4 地址枯竭，隐藏内网</td></tr>' +
+       '<tr><td>为什么需要 IPv6</td><td>地址空间、首部简化、不再分片、内置安全</td></tr>' +
+       '<tr><td>为什么 CSMA/CA 不做冲突检测</td><td>无线无法边发边听，只能尽量避免</td></tr>' +
+       '<tr><td>为什么 GBN 窗口 2^m−1</td><td>留一个序号区分新旧两轮</td></tr>' +
+       '<tr><td>为什么水平分割</td><td>切断"你告诉我、我再告诉你"的环路</td></tr></tbody></table></div>'}
+  ]
+}
+];
+
+/* ================= 渲染 ================= */
+const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const inline = s => esc(s)
+  .replace(/\u0001(.*?)\u0002/g,'<sup>$1</sup>')
+  .replace(/\u0003(.*?)\u0004/g,'<sub>$1</sub>')
+  .replace(/\^\{([^{}]*)\}/g,'<sup>$1</sup>')
+  .replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+function fillHTML(t){
+  /* 先把 ^{x} / _{x} 换成不含花括号的占位符，避免与 {{挖空}} 的定界符冲突 */
+  const src = t
+    .replace(/\^\{([^{}]*)\}/g, '\u0001$1\u0002')
+    .replace(/_\{([^{}]*)\}/g, '\u0003$1\u0004');
+  let out = '', last = 0, m;
+  const re = /\{\{(.+?)\}\}/g;
+  while((m = re.exec(src)) !== null){
+    out += inline(src.slice(last, m.index));
+    out += '<span class="blank" tabindex="0" role="button" title="点击揭晓">' + inline(m[1]) + '</span>';
+    last = m.index + m[0].length;
+  }
+  out += inline(src.slice(last));
+  return out;
+}
+const main = document.getElementById('main');
+const toc = document.getElementById('toc');
+const KEY = 'cn-bible-mastered-v1';
+let mastered = new Set();
+try { mastered = new Set(JSON.parse(localStorage.getItem(KEY) || '[]')); } catch(e){}
+
+SECTIONS.forEach((sec, si) => {
+  const secEl = document.createElement('section');
+  secEl.className = 'chapter';
+  secEl.id = sec.id;
+  let count = 0;
+  sec.groups.forEach(g => { if (g.items) count += g.items.length; });
+
+  const head = document.createElement('div');
+  head.className = 'chap-head';
+  head.innerHTML =
+    '<span class="chap-num">' + sec.num + '</span>' +
+    '<div><h2>' + sec.title + '</h2><p class="chap-desc">' + (sec.desc || '') + '</p></div>' +
+    '<span class="chap-count" data-total="' + count + '">' + (count ? count + ' 条' : '速查') + '</span>';
+  secEl.appendChild(head);
+
+  sec.groups.forEach((g, gi) => {
+    const gEl = document.createElement('div');
+    gEl.className = 'group';
+    const tag = g.tag ? '<span class="tag ' + (g.type === 'qa' ? 'qa' : '') + '">' + g.tag + '</span>' : '';
+    gEl.innerHTML = '<h3>' + g.name + tag + '</h3>';
+    if (g.type === 'table' || g.type === 'numgrid') gEl.dataset.static = '1';
+
+    if (g.type === 'table') {
+      gEl.insertAdjacentHTML('beforeend', g.html);
+    } else if (g.type === 'numgrid') {
+      gEl.insertAdjacentHTML('beforeend', '<div class="numgrid">' + g.cards.map(c =>
+        '<div class="numcard"><div class="k">' + c[0] + '</div><div class="v">' + c[1] + '</div></div>'
+      ).join('') + '</div>');
+    } else {
+      g.items.forEach((it, ii) => {
+        const id = sec.id + '-' + gi + '-' + ii;
+        const item = document.createElement('article');
+        item.className = 'item';
+        item.dataset.id = id;
+        item.dataset.type = g.type;
+        if (mastered.has(id)) item.classList.add('done');
+
+        if (g.type === 'qa') {
+          item.innerHTML =
+            '<div class="q"><span class="qi">Q' + (ii + 1) + '</span>' + inline(it.q) + '</div>' +
+            '<div class="ans">' + it.a + '</div>' +
+            '<button class="mark" type="button" title="标记已掌握" aria-label="标记已掌握">✓</button>';
+        } else {
+          item.innerHTML =
+            '<div class="q"><span class="qi">' + (ii + 1) + '.</span>' + fillHTML(it.t) + '</div>' +
+            '<button class="mark" type="button" title="标记已掌握" aria-label="标记已掌握">✓</button>';
+        }
+        gEl.appendChild(item);
+      });
+    }
+    secEl.appendChild(gEl);
+  });
+
+  main.appendChild(secEl);
+
+  const a = document.createElement('a');
+  a.href = '#' + sec.id;
+  a.textContent = sec.num + '　' + sec.short;
+  a.dataset.target = sec.id;
+  toc.appendChild(a);
+});
+
+/* 深链接：内容由 JS 生成，需在渲染后手动滚动 */
+if (location.hash) {
+  try {
+    const target = document.querySelector(location.hash);
+    if (target) setTimeout(() => target.scrollIntoView(), 80);
+  } catch(e){}
+}
+
+/* ================= 交互 ================= */
+const root = document.documentElement;
+const btnMode = document.getElementById('btnMode');
+const btnTheme = document.getElementById('btnTheme');
+const pbar = document.getElementById('pbar');
+const pnum = document.getElementById('pnum');
+const searchInput = document.getElementById('search');
+
+const allItems = () => Array.from(main.querySelectorAll('.item'));
+const total = allItems().length;
+
+function updateProgress(){
+  const done = allItems().filter(el => el.classList.contains('done')).length;
+  pbar.style.width = total ? (done / total * 100) + '%' : '0%';
+  pnum.textContent = done + ' / ' + total;
+  try { localStorage.setItem(KEY, JSON.stringify(Array.from(mastered))); } catch(e){}
+}
+updateProgress();
+
+function setMode(hide){
+  root.classList.toggle('show', !hide);
+  btnMode.textContent = hide ? '显示答案' : '遮住答案';
+  if (hide) {
+    main.querySelectorAll('.blank.revealed').forEach(b => b.classList.remove('revealed'));
+    main.querySelectorAll('.ans.shown').forEach(a => a.classList.remove('shown'));
+  }
+  try { localStorage.setItem('cn-bible-hide', hide ? '1' : '0'); } catch(e){}
+}
+let hideState = false;
+try { hideState = localStorage.getItem('cn-bible-hide') === '1'; } catch(e){}
+setMode(hideState);
+
+btnMode.addEventListener('click', () => setMode(root.classList.contains('show')));
+
+function applyTheme(t){
+  root.setAttribute('data-theme', t);
+  btnTheme.textContent = t === 'dark' ? '☀' : '☾';
+  try { localStorage.setItem('cn-bible-theme', t); } catch(e){}
+}
+let theme = 'light';
+try {
+  theme = localStorage.getItem('cn-bible-theme') ||
+    (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+} catch(e){}
+applyTheme(theme);
+btnTheme.addEventListener('click', () => applyTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'));
+
+/* 事件委托 */
+main.addEventListener('click', e => {
+  const mark = e.target.closest('.mark');
+  if (mark) {
+    const item = mark.closest('.item');
+    item.classList.toggle('done');
+    if (item.classList.contains('done')) mastered.add(item.dataset.id);
+    else mastered.delete(item.dataset.id);
+    updateProgress();
+    if (onlyUndone) applyFilter();
+    return;
+  }
+  const blank = e.target.closest('.blank');
+  if (blank && !root.classList.contains('show')) {
+    e.preventDefault();
+    blank.classList.toggle('revealed');
+    return;
+  }
+  const ans = e.target.closest('.ans');
+  if (ans && !root.classList.contains('show') && !ans.classList.contains('shown')) {
+    ans.classList.add('shown');
+  }
+});
+main.addEventListener('keydown', e => {
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('blank')) {
+    e.preventDefault();
+    e.target.classList.toggle('revealed');
+  }
+});
+
+/* 重置 */
+document.getElementById('btnReset').addEventListener('click', () => {
+  if (!confirm('确定清空所有「已掌握」标记？')) return;
+  mastered.clear();
+  allItems().forEach(el => el.classList.remove('done'));
+  updateProgress();
+  applyFilter();
+});
+
+/* ================= 筛选：类型 / 未掌握 / 搜索 ================= */
+let curType = '全部', onlyUndone = false, query = '';
+
+function applyFilter(){
+  let shown = 0, staticHit = 0;
+  SECTIONS.forEach(sec => {
+    const chap = document.getElementById(sec.id);
+    let vis = 0, any = false;
+    chap.querySelectorAll('.group').forEach(group => {
+      const isStatic = group.dataset.static === '1';
+      let gvis = 0;
+      group.querySelectorAll('.item').forEach(item => {
+        const hitType = curType === '全部' || item.dataset.type === curType;
+        const hitQ = !query || item.textContent.toLowerCase().includes(query);
+        const hitDone = !onlyUndone || !item.classList.contains('done');
+        const show = hitType && hitQ && hitDone;
+        item.style.display = show ? '' : 'none';
+        if (show) gvis++;
+      });
+      const staticMatch = isStatic && !onlyUndone && curType === '全部' &&
+        (!query || group.textContent.toLowerCase().includes(query));
+      if (staticMatch) staticHit++;
+      const showGroup = isStatic ? staticMatch : gvis > 0;
+      group.style.display = showGroup ? '' : 'none';
+      if (showGroup) any = true;
+      vis += gvis;
+    });
+    chap.style.display = any ? '' : 'none';
+    const cnt = chap.querySelector('.chap-count');
+    if (cnt) {
+      const n = +cnt.dataset.total || 0;
+      cnt.textContent = !n ? '速查' : (vis === n ? n + ' 条' : vis + ' / ' + n + ' 条');
+    }
+    shown += vis;
+  });
+  let empty = document.getElementById('emptyTip');
+  if (!empty) {
+    empty = document.createElement('p');
+    empty.id = 'emptyTip';
+    empty.className = 'empty';
+    empty.textContent = '没有匹配的条目，试试更短的关键词或取消筛选。';
+    main.appendChild(empty);
+  }
+  empty.style.display = (shown || staticHit) ? 'none' : '';
+  return shown;
+}
+
+searchInput.addEventListener('input', () => {
+  query = searchInput.value.trim().toLowerCase();
+  applyFilter();
+});
+
+document.getElementById('typeFilter').addEventListener('click', e => {
+  const chip = e.target.closest('.chip');
+  if (!chip || chip.id === 'btnUndone') return;
+  curType = chip.dataset.type;
+  [...document.getElementById('typeFilter').querySelectorAll('.chip')].forEach(c => {
+    if (c.id !== 'btnUndone') c.classList.toggle('on', c === chip);
+  });
+  applyFilter();
+});
+
+document.getElementById('btnUndone').addEventListener('click', () => {
+  onlyUndone = !onlyUndone;
+  document.getElementById('btnUndone').classList.toggle('on', onlyUndone);
+  applyFilter();
+});
+
+/* 键盘 / 聚焦搜索 */
+document.addEventListener('keydown', e => {
+  const tag = (e.target.tagName || '').toLowerCase();
+  if (e.key === '/' && tag !== 'input' && tag !== 'textarea') {
+    e.preventDefault();
+    searchInput.focus();
+  }
+  if (e.key === 'Escape' && document.activeElement === searchInput) {
+    searchInput.value = '';
+    searchInput.dispatchEvent(new Event('input'));
+    searchInput.blur();
+  }
+  if ((e.key === 'm' || e.key === 'M') && tag !== 'input' && tag !== 'textarea') {
+    setMode(root.classList.contains('show'));
+  }
+});
+
+/* 目录高亮 */
+const links = Array.from(toc.querySelectorAll('a'));
+const secs = Array.from(main.querySelectorAll('.chapter'));
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(en => {
+    if (en.isIntersecting) {
+      links.forEach(l => l.classList.toggle('active', l.dataset.target === en.target.id));
+    }
+  });
+}, { rootMargin: '-140px 0px -70% 0px', threshold: 0 });
+secs.forEach(s => obs.observe(s));
+
+/* 回顶 */
+const toTop = document.getElementById('toTop');
+window.addEventListener('scroll', () => {
+  toTop.classList.toggle('on', window.scrollY > 600);
+});
+toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+</script>
+</body>
+</html>
