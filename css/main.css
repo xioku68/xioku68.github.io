@@ -1196,7 +1196,7 @@ pre .javascript .function {
 }
 .links-of-author a::before,
 .links-of-author span.exturl::before {
-  background: #605c5e;
+  background: #4a0d5b;
   border-radius: 50%;
   content: ' ';
   display: inline-block;
@@ -3256,20 +3256,24 @@ a[data-cat="工具"] {
   color: #2f6b4f;
   border-color: #2f6b4f;
 }
+.post-body .res-btn,
 .res-btn {
   margin-top: auto;
   align-self: flex-start;
   display: inline-block;
   padding: 6px 14px;
   border-radius: 3px;
-  background: var(--red);
+  background: var(--red) !important;
   color: #fff !important;
   font-size: 12.5px;
   text-decoration: none !important;
+  border: 0 !important;
   border-bottom: 0 !important;
 }
+.post-body .res-btn:hover,
 .res-btn:hover {
   opacity: 0.9;
+  color: #fff !important;
 }
 @media (max-width: 767px) {
   .res-grid {
