@@ -91,6 +91,10 @@
   try { saved = localStorage.getItem(KEY); } catch (e) {}
   var dark = saved ? saved === 'dark' : !!(window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
   apply(dark ? 'dark' : 'light');
+  window.__xiokuApplyTheme = function (t) {
+    apply(t);
+    try { localStorage.setItem(KEY, t); } catch (e) {}
+  };
   function bind() {
     var btn = document.getElementById('theme-toggle');
     if (!btn || btn.dataset.bound) return;
@@ -104,8 +108,7 @@
     btn.addEventListener('click', function (e) {
       e.preventDefault();
       var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      apply(next);
-      try { localStorage.setItem(KEY, next); } catch (err) {}
+      window.__xiokuApplyTheme(next);
       label();
     });
   }
@@ -189,7 +192,7 @@
       <li class="menu-item menu-item-search">
         <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
         </a>
-      </li><li class="menu-item theme-switch"><a role="button" id="theme-toggle" href="javascript:;" title="切换深色/浅色"><i class="fa fa-adjust fa-fw"></i>夜间</a></li>
+      </li>
   </ul>
 </nav>
 
@@ -590,7 +593,174 @@ window.addEventListener('pjax:success', () => {
   } catch (e) {}
 })();
 </script>
-<!-- hexo injector body_end end --></body>
+<nav class="mobile-tabbar" aria-label="页面导航">
+<a href="/" data-tab="home"><i class="fa fa-home"></i><span>首页</span></a>
+<a href="/papers/" data-tab="papers"><i class="fa fa-book"></i><span>真题</span></a>
+<a href="/notes/" data-tab="notes"><i class="fa fa-pencil-alt"></i><span>笔记</span></a>
+<button type="button" data-tab="search"><i class="fa fa-search"></i><span>搜索</span></button>
+<button type="button" data-tab="theme"><i class="fa fa-adjust"></i><span>夜间</span></button>
+</nav>
+<script>
+(function () {
+  function each(sel, fn) {
+    Array.prototype.forEach.call(document.querySelectorAll(sel), fn);
+  }
+
+  /* 阅读时长 */
+  function initReadtime() {
+    var body = document.querySelector('.post-body');
+    var target = document.querySelector('[data-readtime]');
+    if (!body || !target) return;
+    var text = (body.innerText || '').replace(/\s/g, '');
+    var mins = Math.max(1, Math.round(text.length / 400));
+    target.innerHTML = '<i class="far fa-clock"></i> 约 ' + mins + ' 分钟';
+  }
+
+  /* 目录滚动高亮 */
+  var tocIO = null;
+  function initTOC() {
+    var links = document.querySelectorAll('.post-toc .nav-link');
+    if (!links.length) return;
+    var map = {};
+    Array.prototype.forEach.call(links, function (a) {
+      var href = a.getAttribute('href') || '';
+      if (href.charAt(0) === '#') {
+        try { map[decodeURIComponent(href.slice(1))] = a; } catch (e) {}
+      }
+    });
+    var heads = Array.prototype.slice.call(
+      document.querySelectorAll('.post-body h2[id], .post-body h3[id], .post-body h4[id]')
+    );
+    if (!heads.length) return;
+
+    function activate(id) {
+      Array.prototype.forEach.call(document.querySelectorAll('.post-toc .nav-link.active'), function (a) {
+        a.classList.remove('active');
+      });
+      if (map[id]) map[id].classList.add('active');
+    }
+    function pick() {
+      var idx = -1;
+      for (var i = 0; i < heads.length; i++) {
+        if (heads[i].getBoundingClientRect().top <= 100) idx = i;
+        else break;
+      }
+      // 往回找最近的、在目录里存在的标题
+      while (idx >= 0 && !map[heads[idx].id]) idx--;
+      if (idx >= 0) activate(heads[idx].id);
+    }
+
+    if (tocIO) tocIO.disconnect();
+    if ('IntersectionObserver' in window) {
+      tocIO = new IntersectionObserver(pick, { rootMargin: '-80px 0px -70% 0px', threshold: [0, 1] });
+      heads.forEach(function (h) { tocIO.observe(h); });
+    }
+    if (window.__tocScroll) {
+      window.removeEventListener('scroll', window.__tocScroll);
+      document.removeEventListener('scroll', window.__tocScroll, true);
+    }
+    window.__tocScroll = function () {
+      if (!window.__tocRaf) {
+        window.__tocRaf = requestAnimationFrame(function () { window.__tocRaf = null; pick(); });
+      }
+      clearTimeout(window.__tocTimer);
+      window.__tocTimer = setTimeout(pick, 220);
+    };
+    window.addEventListener('scroll', window.__tocScroll, { passive: true });
+    document.addEventListener('scroll', window.__tocScroll, { passive: true, capture: true });
+    window.addEventListener('load', function () { setTimeout(pick, 400); });
+    pick();
+  }
+
+  /* 代码复制 */
+  function initCopy() {
+    each('.highlight', function (block) {
+      if (block.dataset.copyReady) return;
+      block.dataset.copyReady = '1';
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'code-copy';
+      btn.textContent = '复制';
+      btn.setAttribute('aria-label', '复制代码');
+      btn.addEventListener('click', function () {
+        var codeEl = block.querySelector('td.code pre') || block.querySelector('pre');
+        var text = codeEl ? codeEl.innerText : '';
+        var done = function () {
+          btn.textContent = '已复制';
+          btn.classList.add('done');
+          setTimeout(function () { btn.textContent = '复制'; btn.classList.remove('done'); }, 1600);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, function () {});
+        } else {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); } catch (e) {}
+          document.body.removeChild(ta);
+          done();
+        }
+      });
+      block.appendChild(btn);
+    });
+  }
+
+  /* 分类配色 */
+  function initCats() {
+    each('a[href*="/categories/"], .category-list-link', function (a) {
+      if (a.dataset.cat) return;
+      var name = (a.textContent || '').replace(/\s+/g, ' ').trim();
+      if (name) a.dataset.cat = name;
+    });
+  }
+
+  /* 移动端底栏 */
+  function initTabbar() {
+    var bar = document.querySelector('.mobile-tabbar');
+    if (!bar) return;
+    var path = location.pathname;
+    var active = 'home';
+    if (path.indexOf('/papers') === 0) active = 'papers';
+    else if (path.indexOf('/notes') === 0) active = 'notes';
+    each('.mobile-tabbar [data-tab]', function (el) {
+      el.classList.toggle('on', el.getAttribute('data-tab') === active);
+    });
+    if (bar.dataset.bound) return;
+    bar.dataset.bound = '1';
+    bar.addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-tab]');
+      if (!btn) return;
+      var tab = btn.getAttribute('data-tab');
+      if (tab === 'search') {
+        e.preventDefault();
+        var trigger = document.querySelector('.popup-trigger');
+        if (trigger) trigger.click();
+      } else if (tab === 'theme') {
+        e.preventDefault();
+        var t = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        if (window.__xiokuApplyTheme) window.__xiokuApplyTheme(t);
+        else document.documentElement.setAttribute('data-theme', t);
+        var menuBtn = document.getElementById('theme-toggle');
+        if (menuBtn) menuBtn.click();
+      }
+    });
+  }
+
+  function initAll() {
+    initReadtime();
+    initTOC();
+    initCopy();
+    initCats();
+    initTabbar();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initAll);
+  } else { initAll(); }
+  document.addEventListener('pjax:success', initAll);
+})();
+</script><!-- hexo injector body_end end --></body>
 </html>
 <script type="text/javascript" >
 !function(e,t,a){function n(){c(".heart{width: 10px;height: 10px;position: fixed;background: #f00;transform: rotate(45deg);-webkit-transform: rotate(45deg);-moz-transform: rotate(45deg);}.heart:after,.heart:before{content: '';width: inherit;height: inherit;background: inherit;border-radius: 50%;-webkit-border-radius: 50%;-moz-border-radius: 50%;position: fixed;}.heart:after{top: -5px;}.heart:before{left: -5px;}"),o(),r()}function r(){for(var e=0;e<d.length;e++)d[e].alpha<=0?(t.body.removeChild(d[e].el),d.splice(e,1)):(d[e].y--,d[e].scale+=.004,d[e].alpha-=.013,d[e].el.style.cssText="left:"+d[e].x+"px;top:"+d[e].y+"px;opacity:"+d[e].alpha+";transform:scale("+d[e].scale+","+d[e].scale+") rotate(45deg);background:"+d[e].color+";z-index:99999");requestAnimationFrame(r)}function o(){var t="function"==typeof e.onclick&&e.onclick;e.onclick=function(e){t&&t(),i(e)}}function i(e){var a=t.createElement("div");a.className="heart",d.push({el:a,x:e.clientX-5,y:e.clientY-5,scale:1,alpha:1,color:s()}),t.body.appendChild(a)}function c(e){var a=t.createElement("style");a.type="text/css";try{a.appendChild(t.createTextNode(e))}catch(t){a.styleSheet.cssText=e}t.getElementsByTagName("head")[0].appendChild(a)}function s(){return"rgb("+~~(255*Math.random())+","+~~(255*Math.random())+","+~~(255*Math.random())+")"}var d=[];e.requestAnimationFrame=function(){return e.requestAnimationFrame||e.webkitRequestAnimationFrame||e.mozRequestAnimationFrame||e.oRequestAnimationFrame||e.msRequestAnimationFrame||function(e){setTimeout(e,1e3/60)}}(),n()}(window,document);

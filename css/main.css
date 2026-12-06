@@ -1196,7 +1196,7 @@ pre .javascript .function {
 }
 .links-of-author a::before,
 .links-of-author span.exturl::before {
-  background: #0f0f37;
+  background: #2485f7;
   border-radius: 50%;
   content: ' ';
   display: inline-block;
@@ -2955,4 +2955,217 @@ body,
 aside.sidebar,
 .footer {
   transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+/* ============================================================
+   第三批：组件细化（分页/表格/代码/上下篇/分类色/底部导航/评论）
+   ============================================================ */
+/* ---------- 分页 ---------- */
+.pagination {
+  margin: 26px 0 8px !important;
+  text-align: center;
+}
+.pagination .page-number,
+.pagination .extend,
+.pagination .prev,
+.pagination .next {
+  display: inline-block;
+  min-width: 32px;
+  padding: 5px 10px;
+  margin: 0 3px;
+  border: 1px solid var(--rule-2) !important;
+  border-radius: 3px;
+  color: var(--ink-2) !important;
+  font-size: 13px;
+  background: transparent;
+}
+.pagination .page-number:hover,
+.pagination .extend:hover,
+.pagination .prev:hover,
+.pagination .next:hover {
+  border-color: var(--red) !important;
+  color: var(--red) !important;
+}
+.pagination .page-number.current {
+  background: var(--red) !important;
+  border-color: var(--red) !important;
+  color: #fff !important;
+}
+.pagination .space {
+  color: var(--muted);
+}
+/* ---------- 三线表 ---------- */
+.post-body table {
+  width: 100%;
+  border-collapse: collapse !important;
+  margin: 16px 0;
+  font-size: 13.5px;
+}
+.post-body table th {
+  border-top: 1.5px solid var(--ink) !important;
+  border-bottom: 1px solid var(--ink) !important;
+  border-left: 0 !important;
+  border-right: 0 !important;
+  padding: 7px 10px;
+  text-align: left;
+  color: var(--ink) !important;
+  font-weight: 600;
+  background: transparent !important;
+}
+.post-body table td {
+  border: 0 !important;
+  border-bottom: 1px solid var(--rule) !important;
+  padding: 7px 10px;
+  color: var(--ink-2) !important;
+}
+.post-body table tr:last-child td {
+  border-bottom: 1.5px solid var(--ink) !important;
+}
+/* ---------- 键盘焦点 ---------- */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+/* ---------- 代码块复制按钮 ---------- */
+.highlight {
+  position: relative;
+}
+.code-copy {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  z-index: 2;
+  font: inherit;
+  font-size: 11.5px;
+  padding: 3px 9px;
+  border-radius: 3px;
+  border: 1px solid var(--rule);
+  background: var(--paper-2);
+  color: var(--muted);
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.15s, color 0.15s, border-color 0.15s;
+}
+.highlight:hover .code-copy,
+.code-copy:focus-visible {
+  opacity: 1;
+}
+.code-copy:hover {
+  color: var(--red);
+  border-color: var(--red);
+}
+.code-copy.done {
+  color: #2f6b4f;
+  border-color: #2f6b4f;
+}
+/* ---------- 上一篇 / 下一篇（主题自带结构） ---------- */
+.post-nav {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 22px 0 6px;
+  padding-top: 16px;
+  border-top: 1px solid var(--rule);
+}
+.post-nav .post-nav-item a {
+  display: block;
+  padding: 10px 12px;
+  border: 1px solid var(--rule-2) !important;
+  border-radius: 4px;
+  color: var(--ink-2) !important;
+  font-size: 13px;
+  line-height: 1.5;
+  text-decoration: none !important;
+  transition: border-color 0.15s, color 0.15s, background 0.15s;
+}
+.post-nav .post-nav-item a:hover {
+  border-color: var(--red) !important;
+  color: var(--red) !important;
+  background: rgba(161,59,43,0.04);
+}
+.post-nav .post-nav-item:nth-child(2) {
+  text-align: right;
+}
+.post-nav .post-nav-item:nth-child(2) a {
+  text-align: right;
+}
+/* ---------- 分类专属配色 ---------- */
+a[data-cat="考研"] {
+  color: var(--red) !important;
+}
+a[data-cat="Web安全"] {
+  color: var(--indigo) !important;
+}
+a[data-cat="漏洞分析"] {
+  color: #a8701a !important;
+}
+a[data-cat="漏洞情报"] {
+  color: #a8701a !important;
+}
+a[data-cat="工具"] {
+  color: #2f6b4f !important;
+}
+/* ---------- 评论 ---------- */
+.post-comments {
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid var(--rule);
+}
+.post-comments .ct-title {
+  font-family: var(--serif);
+  font-size: 15px;
+  color: var(--ink);
+  margin-bottom: 12px;
+  letter-spacing: 0.02em;
+}
+.post-comments .ct-tip {
+  font-size: 12.5px;
+  color: var(--muted);
+  line-height: 1.8;
+}
+/* ---------- 移动端底部导航 ---------- */
+.mobile-tabbar {
+  display: none;
+}
+@media (max-width: 767px) {
+  .mobile-tabbar {
+    display: flex;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 60;
+    background: var(--paper-2);
+    border-top: 1px solid var(--rule);
+    padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+  }
+  .mobile-tabbar a,
+  .mobile-tabbar button {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: 10.5px;
+    color: var(--muted);
+    text-decoration: none !important;
+    padding: 4px 0;
+    cursor: pointer;
+  }
+  .mobile-tabbar .on {
+    color: var(--red);
+  }
+  .mobile-tabbar i {
+    font-size: 16px;
+    line-height: 1;
+  }
+  body {
+    padding-bottom: 60px;
+  }
 }
