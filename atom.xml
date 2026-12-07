@@ -4,9 +4,17 @@
   <subtitle>专注于网络安全、考研专业课与技术学习笔记。</subtitle>
   <link href="https://xioku.top/atom.xml" rel="self"/>
   <link href="https://xioku.top/"/>
-  <updated>2026-12-07T05:47:28.966Z</updated>
+  <updated>2026-12-07T06:11:47.028Z</updated>
   <id>https://xioku.top/</id>
   <author><name>Xioku</name></author>
+  <entry>
+    <title>408 数据结构实验室：29 个可视化实验 + 641 题，把 C 代码跑给你看</title>
+    <link href="https://xioku.top/2026/12/07/数据结构实验室/"/>
+    <id>https://xioku.top/2026/12/07/数据结构实验室/</id>
+    <published>2026-12-07T06:10:00.000Z</published>
+    <updated>2026-12-07T06:11:47.028Z</updated>
+    <summary>指针、递归、平衡旋转这些东西，看书能看懂，合上书就想象不出来。所以做了这个实验室：每一步同步给出 C 代码、数据结构、变量和调用栈，把「这一行代码到底改了什么」摊开来看。</summary>
+  </entry>
   <entry>
     <title>西电 893 计算机网络背诵笔记：123 道简答 + 251 条填空速记</title>
     <link href="https://xioku.top/2026/12/06/计算机网络背诵笔记/"/>
@@ -52,8 +60,8 @@
     <link href="https://xioku.top/2026/07/12/数据结构/"/>
     <id>https://xioku.top/2026/07/12/数据结构/</id>
     <published>2026-07-12T04:00:00.000Z</published>
-    <updated>2026-12-07T05:48:01.395Z</updated>
-    <summary>本文整理考研数据结构的核心知识：绪论、线性表、栈与队列、串、树与二叉树、图、索引结构与散列技术，并给出常用操作的 C 代码实现。 配套工具： 408 数据结构实验室 —— 29 个交互实验，逐行看 C 代码如何改变数据结构，另有 641 题题库，完全离线运行。</summary>
+    <updated>2026-12-07T06:11:51.497Z</updated>
+    <summary>本文整理考研数据结构的核心知识：绪论、线性表、栈与队列、串、树与二叉树、图、索引结构与散列技术，并给出常用操作的 C 代码实现。配套的 408 数据结构实验室 （29 个可视化实验 + 641 题题库）可以直接在线操作。</summary>
   </entry>
   <entry>
     <title>验证码绕过攻防指南：前端校验、逻辑缺陷、OCR 与高级对抗</title>

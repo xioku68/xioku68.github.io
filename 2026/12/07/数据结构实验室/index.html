@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=2">
+<meta name="theme-color" content="#222">
+<meta name="generator" content="Hexo 7.1.1">
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+<link rel="stylesheet" href="/lib/font-awesome/css/all.min.css">
+  <link rel="stylesheet" href="/lib/pace/pace-theme-minimal.min.css">
+  <script src="/lib/pace/pace.min.js"></script>
+
+<script id="hexo-configurations">
+    var NexT = window.NexT || {};
+    var CONFIG = {"hostname":"xioku.top","root":"/","scheme":"Muse","version":"7.8.0","exturl":false,"sidebar":{"position":"left","display":"post","padding":18,"offset":12,"onmobile":false},"copycode":{"enable":false,"show_result":false,"style":null},"back2top":{"enable":true,"sidebar":true,"scrollpercent":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"fancybox":false,"mediumzoom":true,"lazyload":true,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"algolia":{"hits":{"per_page":10},"labels":{"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}},"localsearch":{"enable":true,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false},"motion":{"enable":true,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}},"path":"search.xml"};
+  </script>
+
+  <meta name="description" content="408 数据结构实验室网页版：29 个交互实验逐步演示 C 代码、数据结构、变量与调用栈，附 641 题选择题库和排序性能对比，纯静态、完全离线。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="408 数据结构实验室：29 个可视化实验 + 641 题，把 C 代码跑给你看">
+<meta property="og:url" content="https://xioku.top/2026/12/07/%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84%E5%AE%9E%E9%AA%8C%E5%AE%A4/index.html">
+<meta property="og:site_name" content="xiokuの小さな世界">
+<meta property="og:description" content="408 数据结构实验室网页版：29 个交互实验逐步演示 C 代码、数据结构、变量与调用栈，附 641 题选择题库和排序性能对比，纯静态、完全离线。">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-12-07T06:10:00.000Z">
+<meta property="article:modified_time" content="2026-12-07T06:11:47.028Z">
+<meta property="article:author" content="Xioku">
+<meta property="article:tag" content="893">
+<meta property="article:tag" content="考研">
+<meta property="article:tag" content="408">
+<meta property="article:tag" content="数据结构">
+<meta property="article:tag" content="可视化">
+<meta property="article:tag" content="实验室">
+<meta property="article:tag" content="工具">
+<meta name="twitter:card" content="summary">
+
+<link rel="canonical" href="https://xioku.top/2026/12/07/%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84%E5%AE%9E%E9%AA%8C%E5%AE%A4/">
+
+
+<script id="page-configurations">
+  // https://hexo.io/docs/variables.html
+  CONFIG.page = {
+    sidebar: "",
+    isHome : false,
+    isPost : true,
+    lang   : 'zh-CN'
+  };
+</script>
+
+  <title>408 数据结构实验室：29 个可视化实验 + 641 题，把 C 代码跑给你看 | xiokuの小さな世界</title>
+  
+
+
+
+
+
+
+  <noscript>
+  <style>
+  .use-motion .brand,
+  .use-motion .menu-item,
+  .sidebar-inner,
+  .use-motion .post-block,
+  .use-motion .pagination,
+  .use-motion .comments,
+  .use-motion .post-header,
+  .use-motion .post-body,
+  .use-motion .collection-header { opacity: initial; }
+
+  .use-motion .site-title,
+  .use-motion .site-subtitle {
+    opacity: initial;
+    top: initial;
+  }
+
+  .use-motion .logo-line-before i { left: initial; }
+  .use-motion .logo-line-after i { right: initial; }
+  </style>
+</noscript>
+
+<!-- hexo injector head_end start --><meta name="color-scheme" content="light dark">
+<script>
+(function () {
+  var KEY = 'xioku-theme';
+  var root = document.documentElement;
+  function apply(t) { root.setAttribute('data-theme', t); }
+  var saved = null;
+  try { saved = localStorage.getItem(KEY); } catch (e) {}
+  var dark = saved ? saved === 'dark' : !!(window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
+  apply(dark ? 'dark' : 'light');
+  window.__xiokuApplyTheme = function (t) {
+    apply(t);
+    try { localStorage.setItem(KEY, t); } catch (e) {}
+  };
+  function bind() {
+    var btn = document.getElementById('theme-toggle');
+    if (!btn || btn.dataset.bound) return;
+    btn.dataset.bound = '1';
+    function label() {
+      var isDark = root.getAttribute('data-theme') === 'dark';
+      btn.innerHTML = '<i class="fa fa-adjust fa-fw"></i>' + (isDark ? '白天' : '夜间');
+      btn.setAttribute('aria-label', isDark ? '切换到浅色' : '切换到深色');
+    }
+    label();
+    btn.addEventListener('click', function (e) {
+      e.preventDefault();
+      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      window.__xiokuApplyTheme(next);
+      label();
+    });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bind);
+  } else { bind(); }
+})();
+</script><!-- hexo injector head_end end --></head>
+
+<body itemscope itemtype="http://schema.org/WebPage">
+  <div class="container use-motion">
+    <div class="headband"></div>
+
+    <header class="header" itemscope itemtype="http://schema.org/WPHeader">
+      <div class="header-inner"><div class="site-brand-container">
+  <div class="site-nav-toggle">
+    <div class="toggle" aria-label="切换导航栏">
+      <span class="toggle-line toggle-line-first"></span>
+      <span class="toggle-line toggle-line-middle"></span>
+      <span class="toggle-line toggle-line-last"></span>
+    </div>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <span class="logo-line-before"><i></i></span>
+      <h1 class="site-title">xiokuの小さな世界</h1>
+      <span class="logo-line-after"><i></i></span>
+    </a>
+      <p class="site-subtitle" itemprop="description">xioku的小破站</p>
+  </div>
+
+  <div class="site-nav-right">
+    <div class="toggle popup-trigger">
+        <i class="fa fa-search fa-fw fa-lg"></i>
+    </div>
+  </div>
+</div>
+
+
+
+
+<nav class="site-nav">
+  <ul id="menu" class="main-menu menu">
+        <li class="menu-item menu-item-home">
+
+    <a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a>
+
+  </li>
+        <li class="menu-item menu-item-about">
+
+    <a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>关于</a>
+
+  </li>
+        <li class="menu-item menu-item-tags">
+
+    <a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a>
+
+  </li>
+        <li class="menu-item menu-item-categories">
+
+    <a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类</a>
+
+  </li>
+        <li class="menu-item menu-item-archives">
+
+    <a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a>
+
+  </li>
+        <li class="menu-item menu-item-papers">
+
+    <a href="/papers/" rel="section"><i class="fa fa-book fa-fw"></i>真题</a>
+
+  </li>
+        <li class="menu-item menu-item-resources">
+
+    <a href="/resources/" rel="section"><i class="fa fa-download fa-fw"></i>资源</a>
+
+  </li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  <div class="search-pop-overlay">
+    <div class="popup search-popup">
+        <div class="search-header">
+  <span class="search-icon">
+    <i class="fa fa-search"></i>
+  </span>
+  <div class="search-input-container">
+    <input autocomplete="off" autocapitalize="off"
+           placeholder="搜索..." spellcheck="false"
+           type="search" class="search-input">
+  </div>
+  <span class="popup-btn-close">
+    <i class="fa fa-times-circle"></i>
+  </span>
+</div>
+<div id="search-result">
+  <div id="no-result">
+    <i class="fa fa-spinner fa-pulse fa-5x fa-fw"></i>
+  </div>
+</div>
+
+    </div>
+  </div>
+
+</div>
+    </header>
+
+    
+
+
+    <main class="main">
+      <div class="main-inner">
+        <div class="content-wrap">
+          
+
+          <div class="content post posts-expand">
+            
+
+    
+  
+  
+  <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://xioku.top/2026/12/07/%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84%E5%AE%9E%E9%AA%8C%E5%AE%A4/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar-192.jpg">
+      <meta itemprop="name" content="Xioku">
+      <meta itemprop="description" content="专注于网络安全、考研专业课与技术学习笔记。">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="xiokuの小さな世界">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          408 数据结构实验室：29 个可视化实验 + 641 题，把 C 代码跑给你看
+        </h1>
+
+        <div class="post-meta">
+            <span class="post-meta-item">
+              <span class="post-meta-item-icon">
+                <i class="far fa-calendar"></i>
+              </span>
+              <span class="post-meta-item-text">发表于</span>
+              
+
+              <time title="创建时间：2026-12-07 14:10:00 / 修改时间：14:11:47" itemprop="dateCreated datePublished" datetime="2026-12-07T14:10:00+08:00">2026-12-07</time>
+            </span>
+            <span class="post-meta-item">
+              <span class="post-meta-item-icon">
+                <i class="far fa-folder"></i>
+              </span>
+              <span class="post-meta-item-text">分类于</span>
+                <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+                  <a href="/categories/%E8%80%83%E7%A0%94/" itemprop="url" rel="index"><span itemprop="name">考研</span></a>
+                </span>
+            </span>
+
+          
+            <span class="post-meta-item" title="阅读次数" id="busuanzi_container_page_pv" style="display: none;">
+              <span class="post-meta-item-icon">
+                <i class="fa fa-eye"></i>
+              </span>
+              <span class="post-meta-item-text">阅读次数：</span>
+              <span id="busuanzi_value_page_pv"></span>
+            </span>
+            <div class="post-description">408 数据结构实验室网页版：29 个交互实验逐步演示 C 代码、数据结构、变量与调用栈，附 641 题选择题库和排序性能对比，纯静态、完全离线。<span class="post-meta-item post-readtime" data-readtime="1"><i class="far fa-clock"></i> 约 -- 分钟</span></div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+
+      
+        <p>指针、递归、平衡旋转这些东西，看书能看懂，合上书就想象不出来。所以做了这个实验室：每一步同步给出 C 代码、数据结构、变量和调用栈，把「这一行代码到底改了什么」摊开来看。</p>
+<span id="more"></span>
+
+<div class="ds-embed">
+  <div class="ds-embed-bar">
+    <span><b>408 数据结构实验室 · 在线版</b> · 29 个交互实验 · 641 题题库</span>
+    <a href="/notes/ds/" target="_blank" rel="noopener">全屏打开 ↗</a>
+  </div>
+  <iframe src="/notes/ds/" title="408 数据结构实验室：C 语言数据结构可视化" loading="lazy"></iframe>
+  <p class="ds-embed-tip">可以直接在上面操作：点「进入实验室」挑实验，或走顶部「题库」「排序对比」。小屏建议点右上角「全屏打开」。</p>
+</div>
+
+<h2 id="能做什么"><a href="#能做什么" class="headerlink" title="能做什么"></a>能做什么</h2><ul>
+<li><strong>29 个交互实验</strong>，覆盖 48 个 408 考纲节点：顺序表、单链表、双链表与循环链表、顺序栈、循环队列、串与 KMP、二叉树遍历、中序线索二叉树、树与森林转换、AVL、红黑树、B 树与 B+ 树、Huffman、并查集、图存储（邻接矩阵 &#x2F; 邻接表 &#x2F; 十字链表 &#x2F; 邻接多重表）、Prim 与 Kruskal、Dijkstra、Floyd、拓扑排序与关键路径、九种内部排序、散列表、折半查找、分块查找、表达式转换……</li>
+<li><strong>动画代码 ↔ 完整 C11 程序</strong>：每个实验都能从「逐步动画的核心代码」切到「可独立编译的完整程序」，配套示例在工程的 <code>c-examples</code> 里。</li>
+<li><strong>641 题选择题库</strong>：按章节筛选、关键词搜索、作答判分、看解析。</li>
+<li><strong>排序性能对比页</strong>：同一组输入横向比较九种内部排序的时间复杂度、空间、稳定性、适用存储结构，以及实测的比较 &#x2F; 移动 &#x2F; 交换次数。</li>
+<li><strong>看得舒服</strong>：标准 &#x2F; 大字 &#x2F; 特大字三档字号、明暗主题，学习进度保存在本地浏览器。</li>
+<li><strong>纯静态、完全离线</strong>：所有资源都在本站，不发任何网络请求，断网也能用。</li>
+</ul>
+<h2 id="三条使用路径"><a href="#三条使用路径" class="headerlink" title="三条使用路径"></a>三条使用路径</h2><ol>
+<li><strong>看懂某个结构</strong>：首页「实验室」或「知识地图」，挑对应实验，一步一步点。</li>
+<li><strong>刷题</strong>：顶部「题库」，按章节筛选后作答，错题对照解析。</li>
+<li><strong>比较排序</strong>：顶部「排序对比」，换输入（教材例 &#x2F; 已有序 &#x2F; 逆序 &#x2F; 大量重复 &#x2F; 近乎有序），看差异。</li>
+</ol>
+<h2 id="入口"><a href="#入口" class="headerlink" title="入口"></a>入口</h2><ul>
+<li>在线版（也可点右上角「全屏打开」）：<a href="/notes/ds/">408 数据结构实验室</a></li>
+<li>笔记与工具总览：<a href="/notes/">&#x2F;notes&#x2F;</a></li>
+<li>配套文字笔记：<a href="/2026/07/12/%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/">408 &#x2F; 893 数据结构笔记（上）</a> · <a href="/2026/07/12/%E6%9F%A5%E6%89%BE-%E6%8E%92%E5%BA%8F-%E7%AE%97%E6%B3%95/">（下）查找、排序与算法设计</a></li>
+</ul>
+<h2 id="一点说明"><a href="#一点说明" class="headerlink" title="一点说明"></a>一点说明</h2><p>网页版就是把原工程的 Vite 构建产物直接放进博客，界面和交互跟桌面版一致；桌面版（Electron + Windows 安装包）还在内测，暂不公开下载。内容按 408 考纲整理，893 &#x2F; 951 的数据结构部分同样适用。想加实验或发现讲错的地方，留言就行。</p>
+
+    </div>
+
+    
+    
+    
+
+      <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/893/" rel="tag"># 893</a>
+              <a href="/tags/%E8%80%83%E7%A0%94/" rel="tag"># 考研</a>
+              <a href="/tags/408/" rel="tag"># 408</a>
+              <a href="/tags/%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/" rel="tag"># 数据结构</a>
+              <a href="/tags/%E5%8F%AF%E8%A7%86%E5%8C%96/" rel="tag"># 可视化</a>
+              <a href="/tags/%E5%AE%9E%E9%AA%8C%E5%AE%A4/" rel="tag"># 实验室</a>
+              <a href="/tags/%E5%B7%A5%E5%85%B7/" rel="tag"># 工具</a>
+          </div>
+
+        
+
+
+        
+    <div class="post-nav">
+      <div class="post-nav-item">
+    <a href="/2026/12/06/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C%E8%83%8C%E8%AF%B5%E7%AC%94%E8%AE%B0/" rel="prev" title="西电 893 计算机网络背诵笔记：123 道简答 + 251 条填空速记">
+      <i class="fa fa-chevron-left"></i> 西电 893 计算机网络背诵笔记：123 道简答 + 251 条填空速记
+    </a></div>
+      <div class="post-nav-item"></div>
+    </div>
+      </footer>
+    
+  <div class="post-comments" id="comments"><div class="ct-title">评论</div><script src="https://giscus.app/client.js" data-repo="xioku68/xioku68.github.io" data-repo-id="R_kgDOLM53zw" data-category="Announcements" data-category-id="DIC_kwDOLM53z84DMzVW" data-mapping="pathname" data-strict="0" data-reactions-enabled="1" data-emit-metadata="0" data-input-position="bottom" data-theme="preferred_color_scheme" data-lang="zh-CN" data-loading="lazy" crossorigin="anonymous" async></script></div></article>
+  
+  
+  
+
+
+
+          </div>
+          
+
+<script>
+  window.addEventListener('tabs:register', () => {
+    let { activeClass } = CONFIG.comments;
+    if (CONFIG.comments.storage) {
+      activeClass = localStorage.getItem('comments_active') || activeClass;
+    }
+    if (activeClass) {
+      let activeTab = document.querySelector(`a[href="#comment-${activeClass}"]`);
+      if (activeTab) {
+        activeTab.click();
+      }
+    }
+  });
+  if (CONFIG.comments.storage) {
+    window.addEventListener('tabs:click', event => {
+      if (!event.target.matches('.tabs-comment .tab-content .tab-pane')) return;
+      let commentClass = event.target.classList[1];
+      localStorage.setItem('comments_active', commentClass);
+    });
+  }
+</script>
+
+        </div>
+          
+  
+  <div class="toggle sidebar-toggle">
+    <span class="toggle-line toggle-line-first"></span>
+    <span class="toggle-line toggle-line-middle"></span>
+    <span class="toggle-line toggle-line-last"></span>
+  </div>
+
+  <aside class="sidebar">
+    <div class="sidebar-inner">
+
+      <ul class="sidebar-nav motion-element">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <!--noindex-->
+      <div class="post-toc-wrap sidebar-panel">
+          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%83%BD%E5%81%9A%E4%BB%80%E4%B9%88"><span class="nav-number">1.</span> <span class="nav-text">能做什么</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E6%9D%A1%E4%BD%BF%E7%94%A8%E8%B7%AF%E5%BE%84"><span class="nav-number">2.</span> <span class="nav-text">三条使用路径</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%A5%E5%8F%A3"><span class="nav-number">3.</span> <span class="nav-text">入口</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E7%82%B9%E8%AF%B4%E6%98%8E"><span class="nav-number">4.</span> <span class="nav-text">一点说明</span></a></li></ol></div>
+      </div>
+      <!--/noindex-->
+
+      <div class="site-overview-wrap sidebar-panel">
+        <div class="site-author motion-element" itemprop="author" itemscope itemtype="http://schema.org/Person">
+    <img class="site-author-image" itemprop="image" alt="Xioku"
+      src="/images/avatar-192.jpg">
+  <p class="site-author-name" itemprop="name">Xioku</p>
+  <div class="site-description" itemprop="description">专注于网络安全、考研专业课与技术学习笔记。</div>
+</div>
+<div class="site-state-wrap motion-element">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+          <a href="/archives/">
+        
+          <span class="site-state-item-count">17</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+            <a href="/categories/">
+          
+        <span class="site-state-item-count">5</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+            <a href="/tags/">
+          
+        <span class="site-state-item-count">41</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+  <div class="links-of-author motion-element">
+      <span class="links-of-author-item">
+        <a href="/atom.xml" title="RSS → &#x2F;atom.xml"><i class="fa fa-rss fa-fw"></i>RSS</a>
+      </span>
+  </div>
+
+
+
+      </div>
+        <div class="back-to-top motion-element">
+          <i class="fa fa-arrow-up"></i>
+          <span>0%</span>
+        </div>
+
+    </div>
+  </aside>
+  <div id="sidebar-dimmer"></div>
+
+
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        
+
+        
+
+<div class="copyright">
+  
+  &copy; 2024 – 
+  <span itemprop="copyrightYear">2026</span>
+  <span class="with-love">
+    <i class="fa fa-heart"></i>
+  </span>
+  <span class="author" itemprop="copyrightHolder">Xioku</span>
+</div>
+  <div class="powered-by">由 <a href="https://hexo.io/" class="theme-link" rel="noopener" target="_blank">Hexo</a> & <a href="https://muse.theme-next.org/" class="theme-link" rel="noopener" target="_blank">NexT.Muse</a> 强力驱动
+  </div>
+
+        
+<div class="busuanzi-count">
+  <script data-pjax async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+    <span class="post-meta-item" id="busuanzi_container_site_uv" style="display: none;">
+      <span class="post-meta-item-icon">
+        <i class="fa fa-user"></i>
+      </span>
+      <span class="site-uv" title="总访客量">
+        <span id="busuanzi_value_site_uv"></span>
+      </span>
+    </span>
+    <span class="post-meta-divider">|</span>
+    <span class="post-meta-item" id="busuanzi_container_site_pv" style="display: none;">
+      <span class="post-meta-item-icon">
+        <i class="fa fa-eye"></i>
+      </span>
+      <span class="site-pv" title="总访问量">
+        <span id="busuanzi_value_site_pv"></span>
+      </span>
+    </span>
+</div>
+
+
+
+
+
+
+
+
+      </div>
+    </footer>
+  </div>
+
+  
+  <script color='0,0,255' opacity='0.5' zIndex='-1' count='99' src="/lib/canvas-nest/canvas-nest-nomobile.min.js"></script>
+  <script src="/lib/anime.min.js"></script>
+  <script src="/lib/pjax/pjax.min.js"></script>
+  <script src="/lib/medium-zoom/medium-zoom.min.js"></script>
+  <script src="/lib/lozad/lozad.min.js"></script>
+  <script src="/lib/velocity/velocity.min.js"></script>
+  <script src="/lib/velocity/velocity.ui.min.js"></script>
+
+<script src="/js/utils.js"></script>
+
+<script src="/js/motion.js"></script>
+
+
+<script src="/js/schemes/muse.js"></script>
+
+
+<script src="/js/next-boot.js"></script>
+
+  <script>
+var pjax = new Pjax({
+  selectors: [
+    'head title',
+    '#page-configurations',
+    '.content-wrap',
+    '.post-toc-wrap',
+    '.languages',
+    '#pjax'
+  ],
+  switches: {
+    '.post-toc-wrap': Pjax.switches.innerHTML
+  },
+  analytics: false,
+  cacheBust: false,
+  scrollTo : !CONFIG.bookmark.enable
+});
+
+window.addEventListener('pjax:success', () => {
+  document.querySelectorAll('script[data-pjax], script#page-configurations, #pjax script').forEach(element => {
+    var code = element.text || element.textContent || element.innerHTML || '';
+    var parent = element.parentNode;
+    parent.removeChild(element);
+    var script = document.createElement('script');
+    if (element.id) {
+      script.id = element.id;
+    }
+    if (element.className) {
+      script.className = element.className;
+    }
+    if (element.type) {
+      script.type = element.type;
+    }
+    if (element.src) {
+      script.src = element.src;
+      // Force synchronous loading of peripheral JS.
+      script.async = false;
+    }
+    if (element.dataset.pjax !== undefined) {
+      script.dataset.pjax = '';
+    }
+    if (code !== '') {
+      script.appendChild(document.createTextNode(code));
+    }
+    parent.appendChild(script);
+  });
+  NexT.boot.refresh();
+  // Define Motion Sequence & Bootstrap Motion.
+  if (CONFIG.motion.enable) {
+    NexT.motion.integrator
+      .init()
+      .add(NexT.motion.middleWares.subMenu)
+      .add(NexT.motion.middleWares.postList)
+      .bootstrap();
+  }
+  NexT.utils.updateSidebarPosition();
+});
+</script>
+
+
+
+
+  
+
+
+
+
+  
+<script src="/js/local-search.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <div id="pjax">
+  
+
+  
+
+    </div>
+<!-- hexo injector body_end start --><nav class="mobile-tabbar" aria-label="页面导航">
+<a href="/" data-tab="home"><i class="fa fa-home"></i><span>首页</span></a>
+<a href="/papers/" data-tab="papers"><i class="fa fa-book"></i><span>真题</span></a>
+<a href="/notes/" data-tab="notes"><i class="fa fa-pencil-alt"></i><span>笔记</span></a>
+<button type="button" data-tab="search"><i class="fa fa-search"></i><span>搜索</span></button>
+<button type="button" data-tab="theme"><i class="fa fa-adjust"></i><span>夜间</span></button>
+</nav>
+<script>
+(function () {
+  function each(sel, fn) {
+    Array.prototype.forEach.call(document.querySelectorAll(sel), fn);
+  }
+
+  /* 阅读时长 */
+  function initReadtime() {
+    var body = document.querySelector('.post-body');
+    var target = document.querySelector('[data-readtime]');
+    if (!body || !target) return;
+    var text = (body.innerText || '').replace(/\s/g, '');
+    var mins = Math.max(1, Math.round(text.length / 400));
+    target.innerHTML = '<i class="far fa-clock"></i> 约 ' + mins + ' 分钟';
+  }
+
+  /* 目录滚动高亮 */
+  var tocIO = null;
+  function initTOC() {
+    var links = document.querySelectorAll('.post-toc .nav-link');
+    if (!links.length) return;
+    var map = {};
+    Array.prototype.forEach.call(links, function (a) {
+      var href = a.getAttribute('href') || '';
+      if (href.charAt(0) === '#') {
+        try { map[decodeURIComponent(href.slice(1))] = a; } catch (e) {}
+      }
+    });
+    var heads = Array.prototype.slice.call(
+      document.querySelectorAll('.post-body h2[id], .post-body h3[id], .post-body h4[id]')
+    );
+    if (!heads.length) return;
+
+    function activate(id) {
+      Array.prototype.forEach.call(document.querySelectorAll('.post-toc .nav-link.active'), function (a) {
+        a.classList.remove('active');
+      });
+      if (map[id]) map[id].classList.add('active');
+    }
+    function pick() {
+      var idx = -1;
+      for (var i = 0; i < heads.length; i++) {
+        if (heads[i].getBoundingClientRect().top <= 100) idx = i;
+        else break;
+      }
+      // 往回找最近的、在目录里存在的标题
+      while (idx >= 0 && !map[heads[idx].id]) idx--;
+      if (idx >= 0) activate(heads[idx].id);
+    }
+
+    if (tocIO) tocIO.disconnect();
+    if ('IntersectionObserver' in window) {
+      tocIO = new IntersectionObserver(pick, { rootMargin: '-80px 0px -70% 0px', threshold: [0, 1] });
+      heads.forEach(function (h) { tocIO.observe(h); });
+    }
+    if (window.__tocScroll) {
+      window.removeEventListener('scroll', window.__tocScroll);
+      document.removeEventListener('scroll', window.__tocScroll, true);
+    }
+    window.__tocScroll = function () {
+      if (!window.__tocRaf) {
+        window.__tocRaf = requestAnimationFrame(function () { window.__tocRaf = null; pick(); });
+      }
+      clearTimeout(window.__tocTimer);
+      window.__tocTimer = setTimeout(pick, 220);
+    };
+    window.addEventListener('scroll', window.__tocScroll, { passive: true });
+    document.addEventListener('scroll', window.__tocScroll, { passive: true, capture: true });
+    window.addEventListener('load', function () { setTimeout(pick, 400); });
+    pick();
+  }
+
+  /* 统一的复制实现：clipboard 失败时回退 */
+  function copyText(text, done) {
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      done();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else {
+      fallback();
+    }
+  }
+
+  /* 代码复制 */
+  function initCopy() {
+    each('.highlight', function (block) {
+      if (block.dataset.copyReady) return;
+      block.dataset.copyReady = '1';
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'code-copy';
+      btn.textContent = '复制';
+      btn.setAttribute('aria-label', '复制代码');
+      btn.addEventListener('click', function () {
+        var codeEl = block.querySelector('td.code pre') || block.querySelector('pre');
+        var text = codeEl ? codeEl.innerText : '';
+        var done = function () {
+          btn.textContent = '已复制';
+          btn.classList.add('done');
+          setTimeout(function () { btn.textContent = '复制'; btn.classList.remove('done'); }, 1600);
+        };
+        copyText(text, done);
+      });
+      block.appendChild(btn);
+    });
+  }
+
+  /* 提取码复制 */
+  function initCodeCopy() {
+    each('.copy-code', function (btn) {
+      if (btn.dataset.copyReady) return;
+      btn.dataset.copyReady = '1';
+      btn.addEventListener('click', function () {
+        var code = btn.getAttribute('data-code') || '';
+        var done = function () {
+          btn.textContent = '已复制';
+          btn.classList.add('done');
+          setTimeout(function () { btn.textContent = '复制'; btn.classList.remove('done'); }, 1600);
+        };
+        copyText(code, done);
+      });
+    });
+  }
+
+  /* 分类配色 */
+  function initCats() {
+    each('a[href*="/categories/"], .category-list-link', function (a) {
+      if (a.dataset.cat) return;
+      var name = (a.textContent || '').replace(/\s+/g, ' ').trim();
+      if (name) a.dataset.cat = name;
+    });
+  }
+
+  /* 移动端底栏 */
+  function initTabbar() {
+    var bar = document.querySelector('.mobile-tabbar');
+    if (!bar) return;
+    var path = location.pathname;
+    var active = 'home';
+    if (path.indexOf('/papers') === 0) active = 'papers';
+    else if (path.indexOf('/notes') === 0) active = 'notes';
+    each('.mobile-tabbar [data-tab]', function (el) {
+      el.classList.toggle('on', el.getAttribute('data-tab') === active);
+    });
+    if (bar.dataset.bound) return;
+    bar.dataset.bound = '1';
+    bar.addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-tab]');
+      if (!btn) return;
+      var tab = btn.getAttribute('data-tab');
+      if (tab === 'search') {
+        e.preventDefault();
+        var trigger = document.querySelector('.popup-trigger');
+        if (trigger) trigger.click();
+      } else if (tab === 'theme') {
+        e.preventDefault();
+        var t = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        if (window.__xiokuApplyTheme) window.__xiokuApplyTheme(t);
+        else document.documentElement.setAttribute('data-theme', t);
+        var menuBtn = document.getElementById('theme-toggle');
+        if (menuBtn) menuBtn.click();
+      }
+    });
+  }
+
+  function initAll() {
+    initReadtime();
+    initTOC();
+    initCopy();
+    initCodeCopy();
+    initCats();
+    initTabbar();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initAll);
+  } else { initAll(); }
+  document.addEventListener('pjax:success', initAll);
+})();
+</script>
+<script>
+(function () {
+  try {
+    var w = window.innerWidth || document.documentElement.clientWidth;
+    if (w < 900) return;                                   // 手机/窄屏不加载
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (navigator.connection && navigator.connection.saveData) return;
+    var s = document.createElement('script');
+    s.src = '/live2dw/lib/L2Dwidget.min.js';
+    s.async = true;
+    s.onload = function () {
+      if (!window.L2Dwidget) return;
+      L2Dwidget.init({
+        pluginRootPath: '/live2dw/',
+        pluginJsPath: 'lib/',
+        pluginModelPath: 'assets/',
+        tagMode: false,
+        debug: false,
+        model: { jsonPath: '/live2dw/assets/shizuku.model.json' },
+        display: { position: 'right', width: 150, height: 300 },
+        mobile: { show: false },
+        react: { opacity: 0.7 },
+        dialog: { enable: true, hitokoto: true }
+      });
+    };
+    document.body.appendChild(s);
+  } catch (e) {}
+})();
+</script>
+<!-- hexo injector body_end end --></body>
+</html>
+<!-- 已移除点击随机爱心特效（与纸感主题不搭，可从此处恢复） -->
+
+
