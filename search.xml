@@ -2295,7 +2295,7 @@
       </tags>
   </entry>
   <entry>
-    <title>Hexo 更新主题或文章后页面不刷新的排查与解决</title>
+    <title>Hexo 更换主题或更新文章后页面不刷新：清缓存与 Cookie</title>
     <url>/2024/02/03/%E5%8D%9A%E5%AE%A2%E4%B8%8D%E5%88%B7%E6%96%B0/</url>
     <content><![CDATA[<p>删除原来的浏览记录，包括cookie 刷新原有网页</p>
 ]]></content>

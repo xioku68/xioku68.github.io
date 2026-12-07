@@ -128,11 +128,11 @@
     <summary>本文按《汇编语言》小甲鱼零基础课程整理基础知识、寄存器、内存访问、中断和 BIOS 等核心内容。</summary>
   </entry>
   <entry>
-    <title>Hexo 更新主题或文章后页面不刷新的排查与解决</title>
+    <title>Hexo 更换主题或更新文章后页面不刷新：清缓存与 Cookie</title>
     <link href="https://xioku.top/2024/02/03/博客不刷新/"/>
     <id>https://xioku.top/2024/02/03/博客不刷新/</id>
     <published>2024-02-03T09:09:24.000Z</published>
-    <updated>2026-12-07T05:47:35.512Z</updated>
+    <updated>2026-12-07T05:50:27.342Z</updated>
     <summary>删除原来的浏览记录，包括cookie 刷新原有网页</summary>
   </entry>
 </feed>
