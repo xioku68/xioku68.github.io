@@ -37,6 +37,16 @@
     });
   }
 
+  // 打印页眉里的日期（PDF 由 _tools/make_wrong_pdfs.py 预生成）
+  function fillPrintDate() {
+    var el = document.getElementById('print-date');
+    if (!el) return;
+    var d = new Date();
+    var p = function (n) { return (n < 10 ? '0' : '') + n; };
+    el.textContent = d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+  }
+  fillPrintDate();
+
   // 阅读进度
   var bar = document.getElementById('progressbar');
   if (bar) {

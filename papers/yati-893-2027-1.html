@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027 押题卷（一） · 893 网络空间安全基础综合</title>
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.paper-top{text-align:center;margin:26px 0 8px}
+.pt-title{font-family:var(--serif);font-size:15px;letter-spacing:.3em;color:#555}
+.paper-top h1{font-family:var(--serif);font-size:30px;margin:8px 0 4px;letter-spacing:.1em}
+.pt-sub{color:var(--muted);font-size:14px;margin:0 0 14px}
+.paper-top .kv{margin:0 auto 10px}
+.pt-tip{font-size:13px;color:#7a7265;background:#f7f3e9;border:1px dashed #d9cfb8;border-radius:8px;padding:8px 12px;display:inline-block}
+.psec{background:var(--paper);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);padding:26px 30px;margin:16px 0}
+.psec-head{border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:14px}
+.psec-head h2{font-family:var(--serif);font-size:20px;margin:0}
+.psec-head p{margin:4px 0 0;color:var(--muted);font-size:13px;font-family:var(--sans)}
+.pq{position:relative;padding:12px 0 12px 42px;border-bottom:1px dashed var(--line-soft)}
+.pq:last-child{border-bottom:0}
+.pq-head{position:absolute;left:0;top:13px;display:flex;flex-direction:column;align-items:center;gap:2px;width:34px}
+.pno{font-family:var(--serif);font-weight:700;font-size:16px}
+.pscore{font-family:var(--sans);font-size:10.5px;color:#a29782}
+.pq-body{font-family:var(--serif);font-size:16.5px}
+.aq{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:14px 18px;margin:0 0 10px}
+.aq-head{display:flex;align-items:baseline;gap:10px;margin-bottom:6px}
+.aq-src{font-family:var(--sans);font-size:12px;color:#a29782}
+.aq-ans,.aq-exp{display:flex;gap:10px;margin:6px 0;font-family:var(--sans);font-size:14px}
+.aq-ans>div,.aq-exp>div{flex:1}
+.aq-ans .tag,.aq-exp .tag{flex:0 0 auto;font-size:12px;color:#fff;background:var(--ok);padding:1px 7px;border-radius:4px;height:20px;line-height:18px}
+.aq-exp .tag{background:#8a7b5c}
+.quick{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:16px 0;overflow-x:auto}
+.quick h2{font-family:var(--serif);font-size:18px;margin:0 0 10px}
+.quick table{border-collapse:collapse;font-family:var(--sans);font-size:12px;text-align:center;margin-bottom:8px}
+.quick td,.quick th{border:1px solid #d9cfb8;padding:4px 6px;min-width:32px}
+.quick th{background:#f3eee1}
+@media print{
+  .site-head,.pt-tip{display:none!important}
+  body{background:#fff}
+  .psec{box-shadow:none;border:1pt solid #bbb;page-break-inside:auto}
+  .psec-head{page-break-inside:avoid;break-inside:avoid;page-break-after:avoid;break-after:avoid}
+  .pq{page-break-inside:avoid}
+  .aq{page-break-inside:avoid}
+  .pq-body .fig{page-break-inside:avoid;margin:6pt 0;text-align:center}
+  .pq-body .fig img{max-width:72%;max-height:11cm;width:auto;height:auto}
+  .aq .fig img{max-width:60%;max-height:10cm}
+  .paper-top{margin-top:0}
+  .wrap{max-width:none;padding:0}
+}
+</style></head>
+<body data-page="paper">
+<header class="site-head"><div class="wrap"><div class="brand"><span class="dot"></span>西安电子科技大学 · 2027 押题卷（一）</div><nav><a href="index.html">目录</a><a href="yati-893-2027-1.html" class="on">题目</a><a href="yati-893-2027-1-answer.html">答案与解析</a><a href="yati-893-2027-2.html">卷二 →</a><button onclick="window.print()" class="chip" style="margin-left:8px">打印</button></nav></div></header><main class="wrap"><div class="paper-top">
+  <div class="pt-title">西安电子科技大学 · 硕士研究生招生考试（模拟）</div>
+  <h1>2027 押题卷（一）</h1>
+  <p class="pt-sub">893 网络空间安全基础综合 · 满分 150 分 · 考试时间 180 分钟 · 闭卷</p>
+  <table class="kv">
+    <tr><th>题型</th><td>选择 30×2 + 简答 5×6 + 综合 6×10（对齐 2026 真题，无填空）</td></tr>
+    <tr><th>题量</th><td>49 题</td></tr>
+  </table>
+  <p class="pt-tip">本卷按 2026 年真题的题量与风格命制：选择题 30 道覆盖三科基础，简答 5 道，
+  综合 6 道；<b>最后两题刻意出在考纲边缘</b>（椭圆曲线点运算、Shamir 门限），对应 2026 卷第 5、6 题的命题习惯。</p>
+</div><section class="psec"><div class="psec-head"><h2>一、单项选择题</h2><p>下列每题给出的四个选项中，只有一个符合题目要求。每题 2 分，共 60 分。</p></div>
+<section class="pq" id="q1">
+  <div class="pq-head"><span class="pno">1</span><span class="pscore">2 分</span></div>
+  <div class="pq-body"><p>下列程序段的时间复杂度是（　）。</p>
+<pre class="code"><code>int i = 0, s = 0;
+while (s &lt; n) { i++; s += i; }</code></pre>
+<ul class="opts"><li><b>A</b><span>$O(n)$</span></li><li><b>B</b><span>$O(\log_2 n)$</span></li><li><b>C</b><span>$O(\sqrt{n})$</span></li><li><b>D</b><span>$O(n^2)$</span></li></ul></div>
+</section>
+<section class="pq" id="q2">
+  <div class="pq-head"><span class="pno">2</span><span class="pscore">2 分</span></div>
+  <div class="pq-body"><p>向长度为 $n$ 的顺序表的第 $i$ 个位置（$1\le i\le n+1$）插入一个元素，需要向后移动的元素个数为（　）。</p>
+<ul class="opts"><li><b>A</b><span>$n-i$</span></li><li><b>B</b><span>$n-i+1$</span></li><li><b>C</b><span>$n-i-1$</span></li><li><b>D</b><span>$i$</span></li></ul></div>
+</section>
+<section class="pq" id="q3">
+  <div class="pq-head"><span class="pno">3</span><span class="pscore">2 分</span></div>
+  <div class="pq-body"><p>若元素 1、2、3、4 依次入栈，且每个元素入栈后可以立即出栈，则不可能得到的出栈序列是（　）。</p>
+<ul class="opts"><li><b>A</b><span>4 3 2 1</span></li><li><b>B</b><span>1 2 3 4</span></li><li><b>C</b><span>3 2 4 1</span></li><li><b>D</b><span>4 1 2 3</span></li></ul></div>
+</section>
+<section class="pq" id="q4">
+  <div class="pq-head"><span class="pno">4</span><span class="pscore">2 分</span></div>
+  <div class="pq-body"><p>模式串 $P=\mathrm{ababaa}$ 的 next 数组（约定 $\mathrm{next}[1]=0$）为（　）。</p>
+<ul class="opts"><li><b>A</b><span>0, 1, 1, 2, 3, 4</span></li><li><b>B</b><span>0, 1, 2, 3, 4, 5</span></li><li><b>C</b><span>0, 0, 1, 2, 3, 4</span></li><li><b>D</b><span>0, 1, 1, 2, 3, 5</span></li></ul></div>
+</section>
+<section class="pq" id="q5">
+  <div class="pq-head"><span class="pno">5</span><span class="pscore">2 分</span></div>
+  <div class="pq-body"><p>一棵完全二叉树共有 1000 个结点，则其中叶子结点的个数为（　）。</p>
+<ul class="opts"><li><b>A</b><span>499</span></li><li><b>B</b><span>500</span></li><li><b>C</b><span>501</span></li><li><b>D</b><span>512</span></li></ul></div>
+</section>
+<section class="pq" id="q6">
+  <div class="pq-head"><span class="pno">6</span><span class="pscore">2 分</span></div>
+  <div class="pq-body"><p>对权值集合 $\{2,3,4,5,6\}$ 构造哈夫曼树，其带权路径长度 $\mathrm{WPL}$ 为（　）。</p>
+<ul class="opts"><li><b>A</b><span>40</span></li><li><b>B</b><span>45</span></li><li><b>C</b><span>50</span></li><li><b>D</b><span>60</span></li></ul></div>
+</section>
+<section class="pq" id="q7">
+  <div class="pq-head"><span class="pno">7</span><span class="pscore">2 分</span></div>
+  <div class="pq-body"><p>有向图采用邻接矩阵存储，则第 $i$ 行中非零元素的个数表示顶点 $i$ 的（　）。</p>
+<ul class="opts"><li><b>A</b><span>入度</span></li><li><b>B</b><span>出度</span></li><li><b>C</b><span>度</span></li><li><b>D</b><span>边数</span></li></ul></div>
+</section>
+<section class="pq" id="q8">
+  <div class="pq-head"><span class="pno">8</span><span class="pscore">2 分</span></div>
+  <div class="pq-body"><p>关于最小生成树，下列说法正确的是（　）。</p>
+<ul class="opts"><li><b>A</b><span>Prim 算法更适合边稀疏的图</span></li><li><b>B</b><span>Kruskal 算法更适合顶点多、边也多的稠密图</span></li><li><b>C</b><span>任何连通图的最小生成树都是唯一的</span></li><li><b>D</b><span>当图中各边权值互不相同时，最小生成树唯一</span></li></ul></div>
+</section>
+<section class="pq" id="q9">
+  <div class="pq-head"><span class="pno">9</span><span class="pscore">2 分</span></div>
+  <div class="pq-body"><p>在长度为 1000 的有序表中进行折半查找，最多需要比较（　）次。</p>
+<ul class="opts"><li><b>A</b><span>9</span></li><li><b>B</b><span>10</span></li><li><b>C</b><span>11</span></li><li><b>D</b><span>500</span></li></ul></div>
+</section>
+<section class="pq" id="q10">
+  <div class="pq-head"><span class="pno">10</span><span class="pscore">2 分</span></div>
+  <div class="pq-body"><p>下列排序算法中，每一趟都能确定一个元素最终位置的是（　）。</p>
+<ul class="opts"><li><b>A</b><span>归并排序</span></li><li><b>B</b><span>快速排序</span></li><li><b>C</b><span>希尔排序</span></li><li><b>D</b><span>基数排序</span></li></ul></div>
+</section>
+<section class="pq" id="q11">
+  <div class="pq-head"><span class="pno">11</span><span class="pscore">2 分</span></div>
+  <div class="pq-body"><p>0-1 背包问题最适合用（　）求解。</p>
+<ul class="opts"><li><b>A</b><span>贪心算法</span></li><li><b>B</b><span>分治算法</span></li><li><b>C</b><span>动态规划</span></li><li><b>D</b><span>回溯算法</span></li></ul></div>
+</section>
+<section class="pq" id="q12">
+  <div class="pq-head"><span class="pno">12</span><span class="pscore">2 分</span></div>
+  <div class="pq-body"><p>网络协议的三要素是（　）。</p>
+<ul class="opts"><li><b>A</b><span>语法、语义、时序</span></li><li><b>B</b><span>语法、语义、接口</span></li><li><b>C</b><span>服务、接口、协议</span></li><li><b>D</b><span>分层、封装、复用</span></li></ul></div>
+</section>
+<section class="pq" id="q13">
+  <div class="pq-head"><span class="pno">13</span><span class="pscore">2 分</span></div>
+  <div class="pq-body"><p>某信道带宽 4kHz，采用 4 种电平传输且无噪声，则最大数据速率为（　）。</p>
+<ul class="opts"><li><b>A</b><span>4 kbps</span></li><li><b>B</b><span>8 kbps</span></li><li><b>C</b><span>16 kbps</span></li><li><b>D</b><span>32 kbps</span></li></ul></div>
+</section>
+<section class="pq" id="q14">
+  <div class="pq-head"><span class="pno">14</span><span class="pscore">2 分</span></div>
+  <div class="pq-body"><p>以太网中两站相距 1km，信号传播速度 $200\ \mathrm{m/\mu s}$，数据率 10Mbps，则最小帧长为（　）。</p>
+<ul class="opts"><li><b>A</b><span>50 bit</span></li><li><b>B</b><span>100 bit</span></li><li><b>C</b><span>200 bit</span></li><li><b>D</b><span>1000 bit</span></li></ul></div>
+</section>
+<section class="pq" id="q15">
+  <div class="pq-head"><span class="pno">15</span><span class="pscore">2 分</span></div>
+  <div class="pq-body"><p>采用 3 位序号的滑动窗口协议，选择重传（SR）的最大发送窗口为（　）。</p>
+<ul class="opts"><li><b>A</b><span>3</span></li><li><b>B</b><span>4</span></li><li><b>C</b><span>7</span></li><li><b>D</b><span>8</span></li></ul></div>
+</section>
+<section class="pq" id="q16">
+  <div class="pq-head"><span class="pno">16</span><span class="pscore">2 分</span></div>
+  <div class="pq-body"><p>一个 IP 数据报总长 4000 字节（首部 20 字节），经过 MTU=1500 字节的链路，需分成（　）片。</p>
+<ul class="opts"><li><b>A</b><span>2</span></li><li><b>B</b><span>3</span></li><li><b>C</b><span>4</span></li><li><b>D</b><span>5</span></li></ul></div>
+</section>
+<section class="pq" id="q17">
+  <div class="pq-head"><span class="pno">17</span><span class="pscore">2 分</span></div>
+  <div class="pq-body"><p>将 192.168.1.0/24 划分为 6 个子网，子网掩码应为（　）。</p>
+<ul class="opts"><li><b>A</b><span>255.255.255.128</span></li><li><b>B</b><span>255.255.255.192</span></li><li><b>C</b><span>255.255.255.224</span></li><li><b>D</b><span>255.255.255.240</span></li></ul></div>
+</section>
+<section class="pq" id="q18">
+  <div class="pq-head"><span class="pno">18</span><span class="pscore">2 分</span></div>
+  <div class="pq-body"><p>下列路由协议中采用链路状态算法的是（　）。</p>
+<ul class="opts"><li><b>A</b><span>RIP</span></li><li><b>B</b><span>OSPF</span></li><li><b>C</b><span>BGP</span></li><li><b>D</b><span>ARP</span></li></ul></div>
+</section>
+<section class="pq" id="q19">
+  <div class="pq-head"><span class="pno">19</span><span class="pscore">2 分</span></div>
+  <div class="pq-body"><p>TCP 三次握手：A 发 $\mathrm{SYN}=1,\mathrm{seq}=x$；B 回 $\mathrm{SYN}=1,\mathrm{ACK}=1,\mathrm{seq}=y,\mathrm{ack}=x+1$。A 再发的第三段报文 $\mathrm{seq}$、$\mathrm{ack}$ 为（　）。</p>
+<ul class="opts"><li><b>A</b><span>$x,\ y$</span></li><li><b>B</b><span>$x+1,\ y+1$</span></li><li><b>C</b><span>$y+1,\ x+1$</span></li><li><b>D</b><span>$y,\ x$</span></li></ul></div>
+</section>
+<section class="pq" id="q20">
+  <div class="pq-head"><span class="pno">20</span><span class="pscore">2 分</span></div>
+  <div class="pq-body"><p>TCP 慢启动阶段，初始 $\mathrm{cwnd}=1$ MSS，则每经过一个 RTT，$\mathrm{cwnd}$（　）。</p>
+<ul class="opts"><li><b>A</b><span>加 1 个 MSS</span></li><li><b>B</b><span>翻倍</span></li><li><b>C</b><span>加 2 个 MSS</span></li><li><b>D</b><span>保持不变</span></li></ul></div>
+</section>
+<section class="pq" id="q21">
+  <div class="pq-head"><span class="pno">21</span><span class="pscore">2 分</span></div>
+  <div class="pq-body"><p>把域名解析成 IP 地址所使用的协议是（　）。</p>
+<ul class="opts"><li><b>A</b><span>ARP</span></li><li><b>B</b><span>DNS</span></li><li><b>C</b><span>DHCP</span></li><li><b>D</b><span>ICMP</span></li></ul></div>
+</section>
+<section class="pq" id="q22">
+  <div class="pq-head"><span class="pno">22</span><span class="pscore">2 分</span></div>
+  <div class="pq-body"><p>在交换机上划分 VLAN 的主要作用是（　）。</p>
+<ul class="opts"><li><b>A</b><span>隔离冲突域</span></li><li><b>B</b><span>隔离广播域</span></li><li><b>C</b><span>提高链路速率</span></li><li><b>D</b><span>实现网段间路由</span></li></ul></div>
+</section>
+<section class="pq" id="q23">
+  <div class="pq-head"><span class="pno">23</span><span class="pscore">2 分</span></div>
+  <div class="pq-body"><p>维吉尼亚（Vigenère）密码属于（　）。</p>
+<ul class="opts"><li><b>A</b><span>单表代换密码</span></li><li><b>B</b><span>多表代换密码</span></li><li><b>C</b><span>置换密码</span></li><li><b>D</b><span>流密码</span></li></ul></div>
+</section>
+<section class="pq" id="q24">
+  <div class="pq-head"><span class="pno">24</span><span class="pscore">2 分</span></div>
+  <div class="pq-body"><p>DES 的有效密钥长度和分组长度分别为（　）。</p>
+<ul class="opts"><li><b>A</b><span>56 位、64 位</span></li><li><b>B</b><span>64 位、64 位</span></li><li><b>C</b><span>64 位、56 位</span></li><li><b>D</b><span>128 位、128 位</span></li></ul></div>
+</section>
+<section class="pq" id="q25">
+  <div class="pq-head"><span class="pno">25</span><span class="pscore">2 分</span></div>
+  <div class="pq-body"><p>AES-128 的加密轮数为（　）。</p>
+<ul class="opts"><li><b>A</b><span>8</span></li><li><b>B</b><span>10</span></li><li><b>C</b><span>12</span></li><li><b>D</b><span>14</span></li></ul></div>
+</section>
+<section class="pq" id="q26">
+  <div class="pq-head"><span class="pno">26</span><span class="pscore">2 分</span></div>
+  <div class="pq-body"><p>下列工作模式中，解密可并行、加密不能并行的是（　）。</p>
+<ul class="opts"><li><b>A</b><span>ECB</span></li><li><b>B</b><span>CBC</span></li><li><b>C</b><span>CTR</span></li><li><b>D</b><span>OFB</span></li></ul></div>
+</section>
+<section class="pq" id="q27">
+  <div class="pq-head"><span class="pno">27</span><span class="pscore">2 分</span></div>
+  <div class="pq-body"><p>取 $p=17,\ q=11,\ e=7$，则 RSA 的私钥指数 $d$ 为（　）。</p>
+<ul class="opts"><li><b>A</b><span>13</span></li><li><b>B</b><span>17</span></li><li><b>C</b><span>23</span></li><li><b>D</b><span>160</span></li></ul></div>
+</section>
+<section class="pq" id="q28">
+  <div class="pq-head"><span class="pno">28</span><span class="pscore">2 分</span></div>
+  <div class="pq-body"><p>ElGamal 密码体制的安全性基于（　）。</p>
+<ul class="opts"><li><b>A</b><span>大整数分解</span></li><li><b>B</b><span>离散对数</span></li><li><b>C</b><span>椭圆曲线离散对数</span></li><li><b>D</b><span>格上最短向量</span></li></ul></div>
+</section>
+<section class="pq" id="q29">
+  <div class="pq-head"><span class="pno">29</span><span class="pscore">2 分</span></div>
+  <div class="pq-body"><p>MD5 的输出长度和分组长度分别为（　）。</p>
+<ul class="opts"><li><b>A</b><span>128 位、512 位</span></li><li><b>B</b><span>160 位、512 位</span></li><li><b>C</b><span>128 位、1024 位</span></li><li><b>D</b><span>256 位、512 位</span></li></ul></div>
+</section>
+<section class="pq" id="q30">
+  <div class="pq-head"><span class="pno">30</span><span class="pscore">2 分</span></div>
+  <div class="pq-body"><p>RSA 数字签名中，签名者生成签名时使用（　）。</p>
+<ul class="opts"><li><b>A</b><span>自己的公钥</span></li><li><b>B</b><span>自己的私钥</span></li><li><b>C</b><span>会话密钥</span></li><li><b>D</b><span>消息本身</span></li></ul></div>
+</section>
+</section>
+<section class="psec"><div class="psec-head"><h2>二、填空题</h2><p>共 10 小题，每题 2 分，共 20 分。</p></div>
+<section class="pq" id="q31">
+  <div class="pq-head"><span class="pno">31</span><span class="pscore">2 分</span></div>
+  <div class="pq-body"><p>在有 $n$ 个元素的有序表中进行折半查找，其时间复杂度为<span class="blank"><span class="bn">①</span></span>。</p></div>
+</section>
+<section class="pq" id="q32">
+  <div class="pq-head"><span class="pno">32</span><span class="pscore">2 分</span></div>
+  <div class="pq-body"><p>高度为 $h$ 的二叉树最多有<span class="blank"><span class="bn">①</span></span>个结点。</p></div>
+</section>
+<section class="pq" id="q33">
+  <div class="pq-head"><span class="pno">33</span><span class="pscore">2 分</span></div>
+  <div class="pq-body"><p>含有 $n$ 个顶点的无向图采用邻接矩阵存储，共需<span class="blank"><span class="bn">①</span></span>个存储单元。</p></div>
+</section>
+<section class="pq" id="q34">
+  <div class="pq-head"><span class="pno">34</span><span class="pscore">2 分</span></div>
+  <div class="pq-body"><p>快速排序平均情况下的时间复杂度为<span class="blank"><span class="bn">①</span></span>，最坏情况下为<span class="blank"><span class="bn">②</span></span>。</p></div>
+</section>
+<section class="pq" id="q35">
+  <div class="pq-head"><span class="pno">35</span><span class="pscore">2 分</span></div>
+  <div class="pq-body"><p>香农公式 $C=$<span class="blank"><span class="bn">①</span></span>。</p></div>
+</section>
+<section class="pq" id="q36">
+  <div class="pq-head"><span class="pno">36</span><span class="pscore">2 分</span></div>
+  <div class="pq-body"><p>网络地址 192.168.1.0/26 的广播地址是<span class="blank"><span class="bn">①</span></span>。</p></div>
+</section>
+<section class="pq" id="q37">
+  <div class="pq-head"><span class="pno">37</span><span class="pscore">2 分</span></div>
+  <div class="pq-body"><p>TCP 报文段首部的最小长度是<span class="blank"><span class="bn">①</span></span>字节。</p></div>
+</section>
+<section class="pq" id="q38">
+  <div class="pq-head"><span class="pno">38</span><span class="pscore">2 分</span></div>
+  <div class="pq-body"><p>以太网规定的最小帧长为<span class="blank"><span class="bn">①</span></span>字节。</p></div>
+</section>
+<section class="pq" id="q39">
+  <div class="pq-head"><span class="pno">39</span><span class="pscore">2 分</span></div>
+  <div class="pq-body"><p>分组密码工作模式中，加密时必须使用初始化向量 IV、且密文分组之间存在链接关系的是<span class="blank"><span class="bn">①</span></span>模式。</p></div>
+</section>
+<section class="pq" id="q40">
+  <div class="pq-head"><span class="pno">40</span><span class="pscore">2 分</span></div>
+  <div class="pq-body"><p>数字签名时通常先对消息计算<span class="blank"><span class="bn">①</span></span>，再用签名者私钥对该结果进行签名运算。</p></div>
+</section>
+</section>
+<section class="psec"><div class="psec-head"><h2>三、简答题</h2><p>共 4 小题，每题 5 分，共 20 分。</p></div>
+<section class="pq" id="q41">
+  <div class="pq-head"><span class="pno">41</span><span class="pscore">5 分</span></div>
+  <div class="pq-body"><p>简述哈夫曼树的构造过程，并说明哈夫曼编码为什么是前缀编码。</p></div>
+</section>
+<section class="pq" id="q42">
+  <div class="pq-head"><span class="pno">42</span><span class="pscore">5 分</span></div>
+  <div class="pq-body"><p>简述 TCP 拥塞控制的四个阶段，并说明它们之间的转换关系。</p></div>
+</section>
+<section class="pq" id="q43">
+  <div class="pq-head"><span class="pno">43</span><span class="pscore">5 分</span></div>
+  <div class="pq-body"><p>简述 Diffie-Hellman 密钥交换的过程，并说明它为什么容易受到中间人攻击。</p></div>
+</section>
+<section class="pq" id="q44">
+  <div class="pq-head"><span class="pno">44</span><span class="pscore">5 分</span></div>
+  <div class="pq-body"><p>简述数字签名的基本原理，并写出 RSA 签名的生成与验证过程。</p></div>
+</section>
+</section>
+<section class="psec"><div class="psec-head"><h2>四、综合题</h2><p>共 5 小题，每题 10 分，共 50 分。</p></div>
+<section class="pq" id="q45">
+  <div class="pq-head"><span class="pno">45</span><span class="pscore">10 分</span></div>
+  <div class="pq-body"><p>某电文由 6 种字符组成，它们出现的频率为：A:5、B:9、C:12、D:13、E:16、F:45。</p>
+<p>（1）构造哈夫曼树，写出各字符的哈夫曼编码；</p>
+<p>（2）计算该哈夫曼树的带权路径长度 WPL；</p>
+<p>（3）求平均码长，并说明与等长编码（3 位）相比节省了多少。</p></div>
+</section>
+<section class="pq" id="q46">
+  <div class="pq-head"><span class="pno">46</span><span class="pscore">10 分</span></div>
+  <div class="pq-body"><p>给定带权无向图 $G$：顶点 $\{A,B,C,D,E,F\}$，边及权值为 $A-B:4,\ A-C:2,\ B-C:1,\ B-D:5,\ C-D:8,\ C-E:10,\ D-E:2,\ D-F:6,\ E-F:3$。</p>
+<p>（1）写出该图的邻接矩阵；</p>
+<p>（2）用 Dijkstra 算法求 A 到其余各顶点的最短距离，并写出每一步选中的顶点；</p>
+<p>（3）写出 A 到 F 的最短路径。</p></div>
+</section>
+<section class="pq" id="q47">
+  <div class="pq-head"><span class="pno">47</span><span class="pscore">10 分</span></div>
+  <div class="pq-body"><p>某公司分到地址块 192.168.10.0/24，需要划分给 4 个部门，每个部门至少 50 台主机。</p>
+<p>（1）应采用的子网掩码是什么？每个子网有多少可用主机地址？</p>
+<p>（2）写出 4 个子网的网络地址、可用地址范围和广播地址；</p>
+<p>（3）若向 Internet 只通告一条聚合路由，应写成什么？</p></div>
+</section>
+<section class="pq" id="q48">
+  <div class="pq-head"><span class="pno">48</span><span class="pscore">10 分</span></div>
+  <div class="pq-body"><p>主机 A 与 B 建立 TCP 连接（MSS=1KB，RTT=10ms），初始 $\mathrm{cwnd}=1$ MSS，慢启动阈值 $\mathrm{ssthresh}=8$ MSS，忽略传输时延，且不发生丢包。</p>
+<p>（1）求第 5 个 RTT 结束时 A 的拥塞窗口大小；</p>
+<p>（2）若在第 8 个 RTT 结束时发生超时，求超时后的 ssthresh 和 cwnd；</p>
+<p>（3）前 4 个 RTT 内 A 共发送了多少个 MSS？</p></div>
+</section>
+<section class="pq" id="q49">
+  <div class="pq-head"><span class="pno">49</span><span class="pscore">10 分</span></div>
+  <div class="pq-body"><p>RSA 中取 $p=17$、$q=11$、公钥指数 $e=7$。</p>
+<p>（1）求模数 $n$、欧拉函数 $\varphi(n)$ 和私钥指数 $d$；</p>
+<p>（2）对明文 $m=88$ 加密，求密文 $c$，并验证解密结果；</p>
+<p>（3）说明 RSA 的安全性基础，以及若 $n$ 被成功分解会有什么后果。</p></div>
+</section>
+</section><p style="text-align:center;color:#a29782;font-size:12.5px;margin:24px 0 60px">— 试卷结束 · 答案与解析见 <a href="押题卷-答案.html">答案页</a> —</p></main>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$','$']], displayMath: [['$$','$$'],['\\[','\\]']], processEscapes: true, tags: 'none' },
+  svg: { fontCache: 'global', scale: 1.02 },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="lib/mathjax/tex-svg.js" id="MathJax-script" async></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
