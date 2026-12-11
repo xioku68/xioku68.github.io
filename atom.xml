@@ -4,7 +4,7 @@
   <subtitle>专注于网络安全、考研专业课与技术学习笔记。</subtitle>
   <link href="https://xioku.top/atom.xml" rel="self"/>
   <link href="https://xioku.top/"/>
-  <updated>2026-12-11T10:59:45.394Z</updated>
+  <updated>2026-12-11T11:12:58.836Z</updated>
   <id>https://xioku.top/</id>
   <author><name>Xioku</name></author>
   <entry>
@@ -12,7 +12,7 @@
     <link href="https://xioku.top/2026/12/11/漏洞简报/"/>
     <id>https://xioku.top/2026/12/11/漏洞简报/</id>
     <published>2026-12-11T11:10:00.000Z</published>
-    <updated>2026-12-11T10:59:45.394Z</updated>
+    <updated>2026-12-11T11:12:58.836Z</updated>
     <summary>这周值得动手的有两条，都能在自建环境里复现；另外几条已经在野利用，但没有公开 PoC。数据来自 CISA KEV 12 月 10 日版、NVD 和 GitHub Advisory Database。</summary>
   </entry>
   <entry>
@@ -20,7 +20,7 @@
     <link href="https://xioku.top/2026/12/07/数据结构实验室/"/>
     <id>https://xioku.top/2026/12/07/数据结构实验室/</id>
     <published>2026-12-07T06:10:00.000Z</published>
-    <updated>2026-12-07T06:11:47.028Z</updated>
+    <updated>2026-12-11T11:12:58.525Z</updated>
     <summary>指针、递归、平衡旋转这些东西，看书能看懂，合上书就想象不出来。所以做了这个实验室：每一步同步给出 C 代码、数据结构、变量和调用栈，把「这一行代码到底改了什么」摊开来看。</summary>
   </entry>
   <entry>
@@ -28,7 +28,7 @@
     <link href="https://xioku.top/2026/12/06/计算机网络背诵笔记/"/>
     <id>https://xioku.top/2026/12/06/计算机网络背诵笔记/</id>
     <published>2026-12-06T10:20:00.000Z</published>
-    <updated>2026-12-07T05:47:28.966Z</updated>
+    <updated>2026-12-11T11:12:58.810Z</updated>
     <summary>把计算机网络的两套背诵材料做成了网页版：一套按题背，一套按空背，互相配套。</summary>
   </entry>
   <entry>
@@ -36,7 +36,7 @@
     <link href="https://xioku.top/2026/12/06/密码学知识点清单/"/>
     <id>https://xioku.top/2026/12/06/密码学知识点清单/</id>
     <published>2026-12-06T09:10:00.000Z</published>
-    <updated>2026-12-07T05:47:28.998Z</updated>
+    <updated>2026-12-11T11:12:58.848Z</updated>
     <summary>把密码学这门课的复习笔记整理成了一份在线清单，按考纲六个模块重新编排，一共 8 章 + 一章「攻击面全景」，76 个小节。</summary>
   </entry>
   <entry>
@@ -44,7 +44,7 @@
     <link href="https://xioku.top/2026/12/02/西电考研真题-在线版/"/>
     <id>https://xioku.top/2026/12/02/西电考研真题-在线版/</id>
     <published>2026-12-02T11:30:00.000Z</published>
-    <updated>2026-12-09T12:19:35.785Z</updated>
+    <updated>2026-12-11T11:12:58.924Z</updated>
     <summary>把之前攒的西电真题搬成网页版了。在线翻、直接打印都行。</summary>
   </entry>
   <entry>
@@ -52,31 +52,31 @@
     <link href="https://xioku.top/2026/07/12/计算机网络/"/>
     <id>https://xioku.top/2026/07/12/计算机网络/</id>
     <published>2026-07-12T04:02:00.000Z</published>
-    <updated>2026-12-07T05:48:01.477Z</updated>
-    <summary>本文按 408 六章结构整理计算机网络的基本概念、协议与重点知识，从体系结构与物理层一直讲到应用层。</summary>
+    <updated>2026-12-11T11:12:58.801Z</updated>
+    <summary>按 408 六章结构整理：基本概念、协议与重点，从体系结构与物理层讲到应用层。</summary>
   </entry>
   <entry>
     <title>408 / 893 数据结构笔记（下）：查找、排序与算法设计</title>
     <link href="https://xioku.top/2026/07/12/查找-排序-算法/"/>
     <id>https://xioku.top/2026/07/12/查找-排序-算法/</id>
     <published>2026-07-12T04:01:00.000Z</published>
-    <updated>2026-12-07T05:48:01.433Z</updated>
-    <summary>本文整理查找、排序及相关算法的核心知识：顺序 &amp;#x2F; 折半 &amp;#x2F; 分块查找，BST、AVL、红黑树、B 树与 B+ 树，散列技术，各类内部排序与外部排序，以及分治、动态规划、贪心与背包问题。</summary>
+    <updated>2026-12-11T11:12:58.628Z</updated>
+    <summary>这份笔记整理查找、排序和相关算法：顺序 &amp;#x2F; 折半 &amp;#x2F; 分块查找，BST、AVL、红黑树、B 树与 B+ 树，散列技术，各类内部排序与外部排序，以及分治、动态规划、贪心与背包问题。</summary>
   </entry>
   <entry>
     <title>408 / 893 数据结构笔记（上）：线性表、栈队列、串、树、图与索引散列</title>
     <link href="https://xioku.top/2026/07/12/数据结构/"/>
     <id>https://xioku.top/2026/07/12/数据结构/</id>
     <published>2026-07-12T04:00:00.000Z</published>
-    <updated>2026-12-07T06:11:51.497Z</updated>
-    <summary>本文整理考研数据结构的核心知识：绪论、线性表、栈与队列、串、树与二叉树、图、索引结构与散列技术，并给出常用操作的 C 代码实现。配套的 408 数据结构实验室 （29 个可视化实验 + 641 题题库）可以直接在线操作。</summary>
+    <updated>2026-12-11T11:12:58.916Z</updated>
+    <summary>这份笔记整理数据结构核心知识：绪论、线性表、栈与队列、串、树与二叉树、图、索引结构与散列技术，并给出常用操作的 C 代码实现。配套的 408 数据结构实验室 （29 个可视化实验 + 641 题题库）可以直接在线操作。</summary>
   </entry>
   <entry>
     <title>验证码绕过攻防指南：前端校验、逻辑缺陷、OCR 与高级对抗</title>
     <link href="https://xioku.top/2026/07/09/验证码绕过/"/>
     <id>https://xioku.top/2026/07/09/验证码绕过/</id>
     <published>2026-07-09T02:40:00.000Z</published>
-    <updated>2026-12-07T05:47:32.275Z</updated>
+    <updated>2026-12-11T11:12:58.984Z</updated>
     <summary>研究日期 ：2026-07-08 漏洞类型 ：逻辑漏洞 &amp;#x2F; 业务安全 风险等级 ：中危 ~ 高危（取决于利用场景） 核心原则 ：验证码只是一种减缓手段，不能作为唯一的安全防线</summary>
   </entry>
   <entry>
@@ -84,7 +84,7 @@
     <link href="https://xioku.top/2026/07/09/博达CMS API未授权访问/"/>
     <id>https://xioku.top/2026/07/09/博达CMS API未授权访问/</id>
     <published>2026-07-09T02:20:00.000Z</published>
-    <updated>2026-12-07T05:47:32.222Z</updated>
+    <updated>2026-12-11T11:12:58.559Z</updated>
     <summary>CMS名称 ：博达全媒体网站群管理平台（Visual SiteBuilder &amp;#x2F; VSB） 开发商 ：西安博达软件股份有限公司（成立于2000年） 技术栈 ：Java + Tomcat + PostgreSQL&amp;#x2F;Oracle&amp;#x2F;MySQL 部署架构 ：站群管理模式（1台管理服务器 + N台发布服务器） 客户群体 ：高校（70%+）、政府机构、科研院所 文档日期 ：2026-07-08</summary>
   </entry>
   <entry>
@@ -92,7 +92,7 @@
     <link href="https://xioku.top/2026/07/09/今日漏洞简报/"/>
     <id>https://xioku.top/2026/07/09/今日漏洞简报/</id>
     <published>2026-07-09T02:10:00.000Z</published>
-    <updated>2026-12-07T05:47:35.443Z</updated>
+    <updated>2026-12-11T11:12:58.825Z</updated>
     <summary>2026 年 7 月 8 日 | 数据来源：GitHub Advisory Database、NVD、GitHub Trending</summary>
   </entry>
   <entry>
@@ -100,7 +100,7 @@
     <link href="https://xioku.top/2026/07/09/PentAGI自动渗透测试平台搭建与使用教程/"/>
     <id>https://xioku.top/2026/07/09/PentAGI自动渗透测试平台搭建与使用教程/</id>
     <published>2026-07-09T01:50:00.000Z</published>
-    <updated>2026-12-07T05:47:35.381Z</updated>
+    <updated>2026-12-11T11:12:59.147Z</updated>
     <summary>版本：v1.0 | 更新时间：2026-07-08 | 基于 PentAGI v0.3.0+</summary>
   </entry>
   <entry>
@@ -108,7 +108,7 @@
     <link href="https://xioku.top/2026/07/09/Kali Linux 修改定制教程/"/>
     <id>https://xioku.top/2026/07/09/Kali Linux 修改定制教程/</id>
     <published>2026-07-09T01:40:00.000Z</published>
-    <updated>2026-12-07T05:47:35.313Z</updated>
+    <updated>2026-12-11T11:12:59.117Z</updated>
     <summary>适用场景：HexStrike-AI 项目 Kali VM（192.168.56.138）&amp;amp; PentAGI Docker Kali 镜像 | 2026-07-08 基于 Kali Linux 2024.x &amp;#x2F; 2025.x</summary>
   </entry>
   <entry>
@@ -116,7 +116,7 @@
     <link href="https://xioku.top/2026/07/09/JKU注入/"/>
     <id>https://xioku.top/2026/07/09/JKU注入/</id>
     <published>2026-07-09T01:30:00.000Z</published>
-    <updated>2026-12-07T05:47:32.403Z</updated>
+    <updated>2026-12-11T11:12:59.058Z</updated>
     <summary>研究日期 ：2026-07-08 漏洞类型 ：JWT 头部注入 &amp;#x2F; 认证绕过 风险等级 ：高危（可导致任意用户身份伪造）</summary>
   </entry>
   <entry>
@@ -124,7 +124,7 @@
     <link href="https://xioku.top/2026/07/09/CVE-2025-55182/"/>
     <id>https://xioku.top/2026/07/09/CVE-2025-55182/</id>
     <published>2026-07-09T01:20:00.000Z</published>
-    <updated>2026-12-07T05:47:32.475Z</updated>
+    <updated>2026-12-11T11:12:59.029Z</updated>
     <summary>别名 : React2Shell CVSS v3.1 : 10.0 (CRITICAL) CWE : CWE-502 (不可信数据反序列化) 发现者 : Lachlan Davidson（2025-11-29 报告） 公开日期 : 2025-12-03 CISA KEV 收录 : 2025-12-05（已在野利用） 来源 : Meta &amp;#x2F; Facebook</summary>
   </entry>
   <entry>
@@ -132,7 +132,7 @@
     <link href="https://xioku.top/2026/07/09/API未授权/"/>
     <id>https://xioku.top/2026/07/09/API未授权/</id>
     <published>2026-07-09T01:00:00.000Z</published>
-    <updated>2026-12-07T05:47:32.346Z</updated>
+    <updated>2026-12-11T11:14:58.555Z</updated>
     <summary>版本 ：v1.0 | 最后更新 ：2026-07-08 适用场景 ：渗透测试 &amp;#x2F; SRC 挖掘 &amp;#x2F; 红蓝对抗 &amp;#x2F; 安全加固</summary>
   </entry>
   <entry>
@@ -140,15 +140,15 @@
     <link href="https://xioku.top/2024/03/21/汇编语言学习笔记/"/>
     <id>https://xioku.top/2024/03/21/汇编语言学习笔记/</id>
     <published>2024-03-21T09:44:16.000Z</published>
-    <updated>2026-12-07T05:47:32.171Z</updated>
-    <summary>本文按《汇编语言》小甲鱼零基础课程整理基础知识、寄存器、内存访问、中断和 BIOS 等核心内容。</summary>
+    <updated>2026-12-11T11:12:58.744Z</updated>
+    <summary>按小甲鱼《汇编语言》零基础课程整理：基础知识、寄存器、内存访问、中断和 BIOS。</summary>
   </entry>
   <entry>
     <title>Hexo 更换主题或更新文章后页面不刷新：清缓存与 Cookie</title>
     <link href="https://xioku.top/2024/02/03/博客不刷新/"/>
     <id>https://xioku.top/2024/02/03/博客不刷新/</id>
     <published>2024-02-03T09:09:24.000Z</published>
-    <updated>2026-12-07T05:50:27.342Z</updated>
+    <updated>2026-12-11T11:12:58.568Z</updated>
     <summary>删除原来的浏览记录，包括cookie 刷新原有网页</summary>
   </entry>
 </feed>

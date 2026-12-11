@@ -30,7 +30,7 @@
 <meta property="og:description" content="2026 年 7 月 8 日 | 数据来源：GitHub Advisory Database、NVD、GitHub Trending">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2026-07-09T02:10:00.000Z">
-<meta property="article:modified_time" content="2026-12-07T05:47:35.443Z">
+<meta property="article:modified_time" content="2026-12-11T11:12:58.825Z">
 <meta property="article:author" content="Xioku">
 <meta property="article:tag" content="CVE">
 <meta property="article:tag" content="漏洞">
@@ -271,7 +271,7 @@
                   <i class="far fa-calendar-check"></i>
                 </span>
                 <span class="post-meta-item-text">更新于</span>
-                <time title="修改时间：2026-12-07 13:47:35" itemprop="dateModified" datetime="2026-12-07T13:47:35+08:00">2026-12-07</time>
+                <time title="修改时间：2026-12-11 19:12:58" itemprop="dateModified" datetime="2026-12-11T19:12:58+08:00">2026-12-11</time>
               </span>
             <span class="post-meta-item">
               <span class="post-meta-item-icon">
@@ -307,32 +307,36 @@
 <span id="more"></span>
 
 <hr>
-<h2 id="🚨-严重等级说明"><a href="#🚨-严重等级说明" class="headerlink" title="🚨 严重等级说明"></a>🚨 严重等级说明</h2><table>
+<h2 id="等级说明"><a href="#等级说明" class="headerlink" title="等级说明"></a>等级说明</h2><table>
 <thead>
 <tr>
-<th align="center">图标</th>
+<th align="center">等级</th>
 <th align="left">含义</th>
 </tr>
 </thead>
 <tbody><tr>
-<td align="center">🔴 Critical</td>
+<td align="center">Critical</td>
 <td align="left">CVSS ≥ 9.0，远程可利用，可能导致完全失陷</td>
 </tr>
 <tr>
-<td align="center">🟠 High</td>
+<td align="center">High</td>
 <td align="left">CVSS 7.0–8.9，严重影响或需要特定条件</td>
 </tr>
 <tr>
-<td align="center">🟡 Medium</td>
+<td align="center">Medium</td>
 <td align="left">CVSS 4.0–6.9，有限条件下利用</td>
 </tr>
 <tr>
-<td align="center">🟢 Low</td>
+<td align="center">Low</td>
 <td align="left">CVSS &lt; 4.0，影响有限</td>
+</tr>
+<tr>
+<td align="center">KEV</td>
+<td align="left">已确认在野利用</td>
 </tr>
 </tbody></table>
 <hr>
-<h2 id="一、本周-Top-5-高危漏洞"><a href="#一、本周-Top-5-高危漏洞" class="headerlink" title="一、本周 Top 5 高危漏洞"></a>一、本周 Top 5 高危漏洞</h2><h3 id="1️⃣-🔴-CVE-2026-6307-—-Google-Chrome-V8-类型混淆-RCE"><a href="#1️⃣-🔴-CVE-2026-6307-—-Google-Chrome-V8-类型混淆-RCE" class="headerlink" title="1️⃣ 🔴 CVE-2026-6307 — Google Chrome V8 类型混淆 RCE"></a>1️⃣ 🔴 CVE-2026-6307 — Google Chrome V8 类型混淆 RCE</h3><table>
+<h2 id="一、本周-Top-5-高危漏洞"><a href="#一、本周-Top-5-高危漏洞" class="headerlink" title="一、本周 Top 5 高危漏洞"></a>一、本周 Top 5 高危漏洞</h2><h3 id="1-CVE-2026-6307-—-Google-Chrome-V8-类型混淆-RCE"><a href="#1-CVE-2026-6307-—-Google-Chrome-V8-类型混淆-RCE" class="headerlink" title="1. CVE-2026-6307 — Google Chrome V8 类型混淆 RCE"></a>1. CVE-2026-6307 — Google Chrome V8 类型混淆 RCE</h3><table>
 <thead>
 <tr>
 <th align="left">属性</th>
@@ -361,7 +365,7 @@
 </tr>
 <tr>
 <td align="left"><strong>PoC 状态</strong></td>
-<td align="left">✅ <strong>已公开</strong>（多个仓库）</td>
+<td align="left"><strong>已公开</strong>（多个仓库）</td>
 </tr>
 </tbody></table>
 <p><strong>漏洞详情：</strong><br>V8 TurboFan 编译器在 JS→WebAssembly 调用内联时，<code>FrameStateFunctionInfo</code> 的相等性比较遗漏了 <code>signature_</code> 字段，导致 <code>FrameState</code> 节点错误合并。去优化时错误解释返回寄存器，攻击者可获得 <code>addrof</code> &#x2F; <code>fakeobj</code> 原语，穿透 V8 堆沙箱，最终在渲染进程中执行任意代码。</p>
@@ -371,14 +375,14 @@
 <li><a target="_blank" rel="noopener" href="https://github.com/J4ck3LSyN-Gen2/CVE-2026-6307-Longinus"><code>J4ck3LSyN-Gen2/CVE-2026-6307-Longinus</code></a> — 含 YARA 检测规则</li>
 </ul>
 <p><strong>技术分析：</strong> <a target="_blank" rel="noopener" href="https://nebusec.ai/research/v8-cve-2026-6307-writeup/">Nebula Security - Longinus: 2 Boundaries in One Bug</a></p>
-<p><strong>🛡 应对措施：</strong></p>
+<p>** 应对措施：**</p>
 <ul>
 <li>立即更新 Chrome 至最新版（≥ 147.0.7727.101）</li>
 <li>启用 Site Isolation 和 CFI</li>
 <li>使用严格 CSP 策略</li>
 </ul>
 <hr>
-<h3 id="2️⃣-🔴-CVE-2026-20896-—-Gitea-Docker-认证绕过"><a href="#2️⃣-🔴-CVE-2026-20896-—-Gitea-Docker-认证绕过" class="headerlink" title="2️⃣ 🔴 CVE-2026-20896 — Gitea Docker 认证绕过"></a>2️⃣ 🔴 CVE-2026-20896 — Gitea Docker 认证绕过</h3><table>
+<h3 id="2-CVE-2026-20896-—-Gitea-Docker-认证绕过"><a href="#2-CVE-2026-20896-—-Gitea-Docker-认证绕过" class="headerlink" title="2. CVE-2026-20896 — Gitea Docker 认证绕过"></a>2. CVE-2026-20896 — Gitea Docker 认证绕过</h3><table>
 <thead>
 <tr>
 <th align="left">属性</th>
@@ -407,19 +411,19 @@
 </tr>
 <tr>
 <td align="left"><strong>PoC 状态</strong></td>
-<td align="left">✅ <strong>已公开，在野利用已确认</strong></td>
+<td align="left"><strong>已公开，在野利用已确认</strong></td>
 </tr>
 </tbody></table>
 <p><strong>漏洞详情：</strong><br>Gitea 官方 Docker 镜像的默认配置中硬编码了 <code>REVERSE_PROXY_TRUSTED_PROXIES = *</code>。当启用反向代理认证时，<code>*</code> 通配符表示信任所有来源 IP，攻击者只需直接发送 <code>X-WEBAUTH-USER</code> 请求头即可冒充任意用户登录（包括管理员）。开启自动注册时甚至可即时创建新账户。</p>
 <p><strong>PoC 仓库：</strong> <a target="_blank" rel="noopener" href="https://github.com/rz1027/CVE-2026-20896"><code>rz1027/CVE-2026-20896</code></a>（含检测脚本 <code>detect.py</code>）</p>
-<p><strong>🛡 应对措施：</strong></p>
+<p>** 应对措施：**</p>
 <ul>
-<li>⚠️ <strong>立即升级</strong>到 Gitea 1.26.3 &#x2F; 1.26.4+</li>
+<li><strong>立即升级</strong>到 Gitea 1.26.3 &#x2F; 1.26.4+</li>
 <li>无法升级时：手动设置 <code>REVERSE_PROXY_TRUSTED_PROXIES</code> 为实际代理 IP&#x2F;CIDR（**绝不能用 <code>*</code>**）</li>
 <li>未使用反向代理认证时：关闭 <code>ENABLE_REVERSE_PROXY_AUTHENTICATION</code></li>
 </ul>
 <hr>
-<h3 id="3️⃣-🔴-CVE-2026-44024-—-Fluentd-RCE"><a href="#3️⃣-🔴-CVE-2026-44024-—-Fluentd-RCE" class="headerlink" title="3️⃣ 🔴 CVE-2026-44024 — Fluentd RCE"></a>3️⃣ 🔴 CVE-2026-44024 — Fluentd RCE</h3><table>
+<h3 id="3-CVE-2026-44024-—-Fluentd-RCE"><a href="#3-CVE-2026-44024-—-Fluentd-RCE" class="headerlink" title="3. CVE-2026-44024 — Fluentd RCE"></a>3. CVE-2026-44024 — Fluentd RCE</h3><table>
 <thead>
 <tr>
 <th align="left">属性</th>
@@ -448,18 +452,18 @@
 </tr>
 <tr>
 <td align="left"><strong>PoC 状态</strong></td>
-<td align="left">📄 安全公告已发布</td>
+<td align="left">安全公告已发布</td>
 </tr>
 </tbody></table>
 <p><strong>漏洞详情：</strong><br>Fluentd 允许用 <code>$&#123;tag&#125;</code> 占位符动态构建文件路径，但验证不充分。如果实例配置为接收来自不信任来源的日志并在文件配置中使用 <code>$&#123;tag&#125;</code> 占位符（例如 <code>out_file</code> 插件的 <code>path</code> 参数），攻击者可注入 <code>../</code> 路径遍历字符，结合特定格式选项实现任意文件写入，直接升级为远程代码执行。<strong>无需认证即可利用。</strong></p>
-<p><strong>🛡 应对措施：</strong></p>
+<p>** 应对措施：**</p>
 <ul>
-<li>🚨 <strong>立即升级到 Fluentd 1.19.3</strong></li>
+<li><strong>立即升级到 Fluentd 1.19.3</strong></li>
 <li>检查是否存在使用 <code>$&#123;tag&#125;</code> 的 <code>out_file</code> 配置</li>
 <li>限制日志接收来源为可信网络</li>
 </ul>
 <hr>
-<h3 id="4️⃣-🔴-CVE-2026-39831-—-Go-SSH-库-FIDO-U2F-绕过"><a href="#4️⃣-🔴-CVE-2026-39831-—-Go-SSH-库-FIDO-U2F-绕过" class="headerlink" title="4️⃣ 🔴 CVE-2026-39831 — Go SSH 库 FIDO&#x2F;U2F 绕过"></a>4️⃣ 🔴 CVE-2026-39831 — Go SSH 库 FIDO&#x2F;U2F 绕过</h3><table>
+<h3 id="4-CVE-2026-39831-—-Go-SSH-库-FIDO-U2F-绕过"><a href="#4-CVE-2026-39831-—-Go-SSH-库-FIDO-U2F-绕过" class="headerlink" title="4. CVE-2026-39831 — Go SSH 库 FIDO&#x2F;U2F 绕过"></a>4. CVE-2026-39831 — Go SSH 库 FIDO&#x2F;U2F 绕过</h3><table>
 <thead>
 <tr>
 <th align="left">属性</th>
@@ -488,18 +492,18 @@
 </tr>
 <tr>
 <td align="left"><strong>PoC 状态</strong></td>
-<td align="left">📄 安全公告已发布</td>
+<td align="left">安全公告已发布</td>
 </tr>
 </tbody></table>
 <p><strong>漏洞详情：</strong><br>Go SSH 库在处理 FIDO&#x2F;U2F 安全密钥类型（<code>sk-ecdsa-sha2-nistp256@openssh.com</code>、<code>sk-ssh-ed25519@openssh.com</code>）时，<code>Verify()</code> 方法未检查 <code>User Presence</code> 标志。这意味着无需物理触碰硬件密钥即可通过签名验证，攻击者可在无人值守的情况下使用被盗或远程连接的硬件密钥完成认证。</p>
-<p><strong>🛡 应对措施：</strong></p>
+<p>** 应对措施：**</p>
 <ul>
 <li>更新 <code>golang.org/x/crypto</code> 到 <strong>v0.52.0+</strong></li>
 <li>检查所有使用 <code>ssh</code> 包的 Go 项目依赖</li>
 <li>使用 <code>go mod tidy &amp;&amp; go mod vendor</code> 更新锁定文件</li>
 </ul>
 <hr>
-<h3 id="5️⃣-🟠-CVE-2026-3854-—-GitHub-Enterprise-Server-RCE"><a href="#5️⃣-🟠-CVE-2026-3854-—-GitHub-Enterprise-Server-RCE" class="headerlink" title="5️⃣ 🟠 CVE-2026-3854 — GitHub Enterprise Server RCE"></a>5️⃣ 🟠 CVE-2026-3854 — GitHub Enterprise Server RCE</h3><table>
+<h3 id="5-CVE-2026-3854-—-GitHub-Enterprise-Server-RCE"><a href="#5-CVE-2026-3854-—-GitHub-Enterprise-Server-RCE" class="headerlink" title="5. CVE-2026-3854 — GitHub Enterprise Server RCE"></a>5. CVE-2026-3854 — GitHub Enterprise Server RCE</h3><table>
 <thead>
 <tr>
 <th align="left">属性</th>
@@ -528,11 +532,11 @@
 </tr>
 <tr>
 <td align="left"><strong>PoC 状态</strong></td>
-<td align="left">⛔ 未公开（Bug Bounty 上报）</td>
+<td align="left">未公开（Bug Bounty 上报）</td>
 </tr>
 </tbody></table>
 <p><strong>漏洞详情：</strong><br>攻击者具有仓库 push 权限即可利用此漏洞。在 git push 操作过程中，用户提供的 push option 值未正确清理即被包含在内部服务头中。由于内部头格式使用了一个可能出现在用户输入中的分隔符，攻击者可通过精心构造的 push option 值注入额外的元数据字段，实现远程代码执行。</p>
-<p><strong>🛡 应对措施：</strong></p>
+<p>** 应对措施：**</p>
 <ul>
 <li>根据版本对照表升级 GHES</li>
 <li>限制仓库 push 权限，遵循最小权限原则</li>
@@ -553,7 +557,7 @@
 <td align="left"><strong>CVE-2026-0073</strong></td>
 <td align="left">Android ADB</td>
 <td align="left">TLS 认证绕过 → 未授权 shell</td>
-<td align="center">🔴 Critical</td>
+<td align="center">Critical</td>
 <td align="left"><a target="_blank" rel="noopener" href="https://github.com/MartinPSDev/CVE-2026-0073-Android-ADBD-bypass-POC">GitHub</a></td>
 <td align="center">部分修复</td>
 </tr>
@@ -561,15 +565,15 @@
 <td align="left"><strong>CVE-2026-22874</strong></td>
 <td align="left">Gitea &lt; 1.26.3</td>
 <td align="left">SSRF</td>
-<td align="center">🟠 High</td>
+<td align="center">High</td>
 <td align="left"><a target="_blank" rel="noopener" href="https://github.com/Eliot-code/CVE-2026-22874-PoC">GitHub</a></td>
-<td align="center">✅ 已修复</td>
+<td align="center">已修复</td>
 </tr>
 <tr>
 <td align="left"><strong>CVE-2026-48907</strong></td>
 <td align="left">待确认</td>
 <td align="left">待确认</td>
-<td align="center">🟠 High</td>
+<td align="center">High</td>
 <td align="left"><a target="_blank" rel="noopener" href="https://github.com/NoXiVaR/CVE-2026-48907">GitHub</a></td>
 <td align="center">待确认</td>
 </tr>
@@ -577,23 +581,23 @@
 <td align="left"><strong>CVE-2026-14753</strong></td>
 <td align="left">Stumasy</td>
 <td align="left">IDOR &#x2F; 授权绕过 (CVSS 7.3)</td>
-<td align="center">🟠 High</td>
+<td align="center">High</td>
 <td align="left">已公开（未修复）</td>
-<td align="center">❌ 未修复</td>
+<td align="center">未修复</td>
 </tr>
 <tr>
 <td align="left"><strong>CVE-2026-14439</strong></td>
 <td align="left">Altium Enterprise&#x2F;365</td>
 <td align="left">路径遍历 → RCE (CVSS 9.4)</td>
-<td align="center">🔴 Critical</td>
+<td align="center">Critical</td>
 <td align="left">GHSA 已发布</td>
-<td align="center">✅ 8.1.1</td>
+<td align="center">8.1.1</td>
 </tr>
 <tr>
 <td align="left"><strong>CVE-2026-23879</strong></td>
 <td align="left">py7zr 1.1.0</td>
 <td align="left">符号链接 → 任意文件写入</td>
-<td align="center">🟠 High</td>
+<td align="center">High</td>
 <td align="left">GHSA 已发布</td>
 <td align="center">⏳ 暂无修复</td>
 </tr>
@@ -613,42 +617,42 @@
 <tbody><tr>
 <td align="left">CVE-2026-3854</td>
 <td align="left">Push Option 注入 → RCE</td>
-<td align="center">🟠 High</td>
+<td align="center">High</td>
 <td align="left">3.14–3.19</td>
 <td align="left">各系列最新补丁</td>
 </tr>
 <tr>
 <td align="left">CVE-2026-8606</td>
 <td align="left">SSRF → 敏感信息泄露</td>
-<td align="center">🟠 High</td>
+<td align="center">High</td>
 <td align="left">&lt; 3.21.1</td>
 <td align="left">3.20.3 &#x2F; 3.19.7 等</td>
 </tr>
 <tr>
 <td align="left">CVE-2026-9312</td>
 <td align="left">SSRF（未认证）</td>
-<td align="center">🟠 High</td>
+<td align="center">High</td>
 <td align="left">&lt; 3.22</td>
 <td align="left">3.17.17 &#x2F; 3.18.11 等</td>
 </tr>
 <tr>
 <td align="left">CVE-2026-7541</td>
 <td align="left">待确认</td>
-<td align="center">🟠 High</td>
+<td align="center">High</td>
 <td align="left">&lt; 3.21</td>
 <td align="left">3.20.2 等</td>
 </tr>
 <tr>
 <td align="left">CVE-2026-3306</td>
 <td align="left">授权绕过</td>
-<td align="center">🟠 Medium</td>
+<td align="center">Medium</td>
 <td align="left">3.14–3.19</td>
 <td align="left">各系列最新补丁</td>
 </tr>
 </tbody></table>
 <hr>
 <h2 id="四、最新公开漏洞补充（全平台-·-7月1日–8日）"><a href="#四、最新公开漏洞补充（全平台-·-7月1日–8日）" class="headerlink" title="四、最新公开漏洞补充（全平台 · 7月1日–8日）"></a>四、最新公开漏洞补充（全平台 · 7月1日–8日）</h2><p>以下为上一轮未覆盖的最新漏洞，按严重程度排列。</p>
-<h3 id="🔴-Critical"><a href="#🔴-Critical" class="headerlink" title="🔴 Critical"></a>🔴 Critical</h3><table>
+<h3 id="Critical"><a href="#Critical" class="headerlink" title="Critical"></a>Critical</h3><table>
 <thead>
 <tr>
 <th align="left">CVE ID</th>
@@ -665,7 +669,7 @@
 <td align="left"><strong>虚拟机逃逸</strong>（UAF）”Januscape”</td>
 <td align="center">Critical</td>
 <td align="center">07-07</td>
-<td align="left">✅ DoS PoC 已公开，0-day 成功用于 kvmCTF</td>
+<td align="left">DoS PoC 已公开，0-day 成功用于 kvmCTF</td>
 </tr>
 <tr>
 <td align="left"><strong>CVE-2026-44963</strong></td>
@@ -673,7 +677,7 @@
 <td align="left">BinaryFormatter 反序列化 → RCE (SYSTEM)</td>
 <td align="center"><strong>9.4</strong></td>
 <td align="center">07-06</td>
-<td align="left">✅ 技术细节公开，域用户即可触发</td>
+<td align="left">技术细节公开，域用户即可触发</td>
 </tr>
 <tr>
 <td align="left"><strong>CVE-2026-48172</strong></td>
@@ -681,7 +685,7 @@
 <td align="left"><strong>提权到 Root</strong></td>
 <td align="center"><strong>9.8</strong></td>
 <td align="center">07-05</td>
-<td align="left">✅ 5月起在野利用，EPSS 19%</td>
+<td align="left">5月起在野利用，EPSS 19%</td>
 </tr>
 <tr>
 <td align="left"><strong>CVE-2026-41106</strong></td>
@@ -689,7 +693,7 @@
 <td align="left">Open Redirect → 权限提升</td>
 <td align="center"><strong>9.3</strong></td>
 <td align="center">07-02</td>
-<td align="left">✅ 云服务端已修复，无需用户操作</td>
+<td align="left">云服务端已修复，无需用户操作</td>
 </tr>
 <tr>
 <td align="left"><strong>CVE-2026-14420</strong></td>
@@ -697,7 +701,7 @@
 <td align="left">OOB 读写 → <strong>沙箱逃逸</strong></td>
 <td align="center">Critical</td>
 <td align="center">07-01</td>
-<td align="left">✅ Chrome 150 已修复（共382个漏洞）</td>
+<td align="left">Chrome 150 已修复（共382个漏洞）</td>
 </tr>
 <tr>
 <td align="left"><strong>CVE-2026-13776</strong></td>
@@ -705,7 +709,7 @@
 <td align="left">类型混淆 → <strong>沙箱逃逸</strong></td>
 <td align="center">Critical</td>
 <td align="center">06-30</td>
-<td align="left">✅ Chrome 150 已修复</td>
+<td align="left">Chrome 150 已修复</td>
 </tr>
 <tr>
 <td align="left"><strong>CVE-2026-13780</strong></td>
@@ -713,7 +717,7 @@
 <td align="left">输入验证不足 → <strong>沙箱逃逸</strong></td>
 <td align="center">Critical</td>
 <td align="center">06-30</td>
-<td align="left">✅ Chrome 150 已修复</td>
+<td align="left">Chrome 150 已修复</td>
 </tr>
 <tr>
 <td align="left"><strong>CVE-2026-13782</strong></td>
@@ -721,7 +725,7 @@
 <td align="left"><strong>UAF</strong> → <strong>沙箱逃逸</strong></td>
 <td align="center">Critical</td>
 <td align="center">06-30</td>
-<td align="left">✅ Chrome 150 已修复</td>
+<td align="left">Chrome 150 已修复</td>
 </tr>
 <tr>
 <td align="left"><strong>CVE-2026-12569</strong></td>
@@ -729,7 +733,7 @@
 <td align="left">反序列化 RCE</td>
 <td align="center"><strong>9.3</strong></td>
 <td align="center">06-18</td>
-<td align="left">✅ 已修复</td>
+<td align="left">已修复</td>
 </tr>
 <tr>
 <td align="left"><strong>CVE-2026-46897</strong></td>
@@ -745,10 +749,10 @@
 <td align="left">未指定（Critical 评级）</td>
 <td align="center"><strong>9.8</strong></td>
 <td align="center">06-09</td>
-<td align="left">✅ 已修复</td>
+<td align="left">已修复</td>
 </tr>
 </tbody></table>
-<h3 id="🟠-High"><a href="#🟠-High" class="headerlink" title="🟠 High"></a>🟠 High</h3><table>
+<h3 id="High"><a href="#High" class="headerlink" title="High"></a>High</h3><table>
 <thead>
 <tr>
 <th align="left">CVE ID</th>
@@ -765,7 +769,7 @@
 <td align="left">认证绕过（API）</td>
 <td align="center">High</td>
 <td align="center">07-02</td>
-<td align="left">✅ 7.1.83</td>
+<td align="left">7.1.83</td>
 </tr>
 <tr>
 <td align="left"><strong>CVE-2026-6678</strong></td>
@@ -773,7 +777,7 @@
 <td align="left">PKCS#7 整数下溢 → 堆溢出 RCE</td>
 <td align="center">High</td>
 <td align="center">07-01</td>
-<td align="left">✅ 5.9.2</td>
+<td align="left">5.9.2</td>
 </tr>
 <tr>
 <td align="left"><strong>CVE-2026-24247</strong></td>
@@ -781,7 +785,7 @@
 <td align="left">反序列化 → RCE&#x2F;提权</td>
 <td align="center"><strong>7.8</strong></td>
 <td align="center">07-01</td>
-<td align="left">✅ 0.4.0+</td>
+<td align="left">0.4.0+</td>
 </tr>
 <tr>
 <td align="left"><strong>CVE-2026-55597</strong></td>
@@ -789,7 +793,7 @@
 <td align="left">JP2 编码器堆溢出</td>
 <td align="center">High</td>
 <td align="center">07-01</td>
-<td align="left">✅ 7.1.2-26</td>
+<td align="left">7.1.2-26</td>
 </tr>
 <tr>
 <td align="left"><strong>CVE-2026-47207</strong></td>
@@ -797,7 +801,7 @@
 <td align="left">多消息 gRPC UAF</td>
 <td align="center">High</td>
 <td align="center">06-26</td>
-<td align="left">✅ 多个版本修复</td>
+<td align="left">多个版本修复</td>
 </tr>
 <tr>
 <td align="left"><strong>CVE-2026-48095</strong></td>
@@ -805,7 +809,7 @@
 <td align="left">NTFS 流堆溢出 → RCE</td>
 <td align="center">High</td>
 <td align="center">06-05</td>
-<td align="left">✅ 26.01</td>
+<td align="left">26.01</td>
 </tr>
 <tr>
 <td align="left"><strong>CVE-2026-41852</strong></td>
@@ -813,7 +817,7 @@
 <td align="left">SpEL 零参数方法调用</td>
 <td align="center">High</td>
 <td align="center">06-09</td>
-<td align="left">✅ 各版本线均已修复</td>
+<td align="left">各版本线均已修复</td>
 </tr>
 <tr>
 <td align="left"><strong>CVE-2026-54823</strong></td>
@@ -829,7 +833,7 @@
 <td align="left">访问控制缺陷 → SYSTEM 代码执行</td>
 <td align="center"><strong>8.5</strong></td>
 <td align="center">06-26</td>
-<td align="left">✅ 已修复</td>
+<td align="left">已修复</td>
 </tr>
 <tr>
 <td align="left"><strong>CVE-2026-10816</strong></td>
@@ -837,7 +841,7 @@
 <td align="left"><strong>未认证任意文件读</strong></td>
 <td align="center">High</td>
 <td align="center">06-30</td>
-<td align="left">✅ 14.1-72.61+</td>
+<td align="left">14.1-72.61+</td>
 </tr>
 <tr>
 <td align="left"><strong>CVE-2026-8655</strong></td>
@@ -845,7 +849,7 @@
 <td align="left">内存溢出 → DoS</td>
 <td align="center"><strong>8.8</strong></td>
 <td align="center">06-30</td>
-<td align="left">✅ 已修复</td>
+<td align="left">已修复</td>
 </tr>
 <tr>
 <td align="left"><strong>CVE-2026-25707</strong></td>
@@ -853,10 +857,10 @@
 <td align="left">相对路径遍历 → 文件覆写&#x2F;提权</td>
 <td align="center">High</td>
 <td align="center">06-29</td>
-<td align="left">✅ 17.38.10</td>
+<td align="left">17.38.10</td>
 </tr>
 </tbody></table>
-<h3 id="🟡-已入-CISA-KEV（在野利用确认）"><a href="#🟡-已入-CISA-KEV（在野利用确认）" class="headerlink" title="🟡 已入 CISA KEV（在野利用确认）"></a>🟡 已入 CISA KEV（在野利用确认）</h3><table>
+<h3 id="已入-CISA-KEV（在野利用确认）"><a href="#已入-CISA-KEV（在野利用确认）" class="headerlink" title="已入 CISA KEV（在野利用确认）"></a>已入 CISA KEV（在野利用确认）</h3><table>
 <thead>
 <tr>
 <th align="left">CVE</th>
@@ -890,7 +894,7 @@
 <td align="left">5月起在野利用</td>
 </tr>
 </tbody></table>
-<h3 id="🟡-其他-Critical（有公开-PoC-但细节较少）"><a href="#🟡-其他-Critical（有公开-PoC-但细节较少）" class="headerlink" title="🟡 其他 Critical（有公开 PoC 但细节较少）"></a>🟡 其他 Critical（有公开 PoC 但细节较少）</h3><table>
+<h3 id="其他-Critical（有公开-PoC-但细节较少）"><a href="#其他-Critical（有公开-PoC-但细节较少）" class="headerlink" title="其他 Critical（有公开 PoC 但细节较少）"></a>其他 Critical（有公开 PoC 但细节较少）</h3><table>
 <thead>
 <tr>
 <th align="left">CVE</th>
@@ -979,68 +983,68 @@
 <td align="left"><strong>GHSA-499r-g7pc-vmp9</strong></td>
 <td align="left">Composer</td>
 <td align="left">恶意包名 → 任意文件写入</td>
-<td align="center">🟠 High</td>
+<td align="center">High</td>
 <td align="left">需配合恶意第三方包源</td>
 </tr>
 <tr>
 <td align="left"><strong>CVE-2026-13356</strong></td>
 <td align="left">Firefox for iOS</td>
 <td align="left">导航中断 → UI 状态混淆</td>
-<td align="center">🟡 Medium</td>
+<td align="center">Medium</td>
 <td align="left">07-07，已修复 152.3</td>
 </tr>
 <tr>
 <td align="left"><strong>CVE-2026-54401&#x2F;403&#x2F;404</strong></td>
 <td align="left">UniFi 系列</td>
 <td align="left">多项访问控制缺陷</td>
-<td align="center">🟠 High</td>
+<td align="center">High</td>
 <td align="left">07-02 批量发布</td>
 </tr>
 <tr>
 <td align="left"><strong>CVE-2026-13474</strong></td>
 <td align="left">Citrix NetScaler</td>
 <td align="left">HTTP&#x2F;2 Bomb DoS</td>
-<td align="center">🟠 High</td>
+<td align="center">High</td>
 <td align="left">OpenAI Codex 发现</td>
 </tr>
 <tr>
 <td align="left"><strong>PraisonAI RCE</strong></td>
 <td align="left">PraisonAI</td>
 <td align="left">YAML 反序列化 RCE</td>
-<td align="center">🔴 Critical</td>
+<td align="center">Critical</td>
 <td align="left">代理定义加载器</td>
 </tr>
 <tr>
 <td align="left"><strong>Parse Server ×3</strong></td>
 <td align="left">Parse Server</td>
 <td align="left">SQL 注入 × 3</td>
-<td align="center">🔴 Critical</td>
+<td align="center">Critical</td>
 <td align="left">PostgreSQL 后端</td>
 </tr>
 <tr>
 <td align="left"><strong>AVideo RCE</strong></td>
 <td align="left">AVideo</td>
 <td align="left">克隆密钥泄露链式攻击</td>
-<td align="center">🔴 Critical</td>
+<td align="center">Critical</td>
 <td align="left">未认证 RCE</td>
 </tr>
 <tr>
 <td align="left"><strong>Froxlor RCE</strong></td>
 <td align="left">Froxlor</td>
 <td align="left">路径遍历 + 代码注入</td>
-<td align="center">🔴 Critical</td>
+<td align="center">Critical</td>
 <td align="left">API 参数注入</td>
 </tr>
 <tr>
 <td align="left"><strong>Paperclip IDOR</strong></td>
 <td align="left">Paperclip</td>
 <td align="left">跨租户 API Key 泄露</td>
-<td align="center">🔴 Critical</td>
+<td align="center">Critical</td>
 <td align="left">完全受害者公司沦陷</td>
 </tr>
 </tbody></table>
 <hr>
-<h2 id="六、快速行动清单"><a href="#六、快速行动清单" class="headerlink" title="六、快速行动清单"></a>六、快速行动清单</h2><h3 id="🔴-立即行动"><a href="#🔴-立即行动" class="headerlink" title="🔴 立即行动"></a>🔴 立即行动</h3><ul>
+<h2 id="六、快速行动清单"><a href="#六、快速行动清单" class="headerlink" title="六、快速行动清单"></a>六、快速行动清单</h2><h3 id="立即行动"><a href="#立即行动" class="headerlink" title="立即行动"></a>立即行动</h3><ul>
 <li><input disabled="" type="checkbox"> <strong>Linux KVM 宿主机</strong> — 检查内核是否包含 <code>81ccda30b4e8</code> 补丁，或禁用嵌套虚拟化（CVE-2026-53359 Januscape，虚拟机逃逸）</li>
 <li><input disabled="" type="checkbox"> <strong>更新 Chrome</strong> 至 ≥ 150.0.7871.47（CVE-2026-6307 + CVE-2026-13776&#x2F;780&#x2F;782 + CVE-2026-14420，多个沙箱逃逸）</li>
 <li><input disabled="" type="checkbox"> <strong>更新 Gitea Docker</strong> 至 ≥ 1.26.3（CVE-2026-20896，在野利用中）</li>
@@ -1049,7 +1053,7 @@
 <li><input disabled="" type="checkbox"> <strong>Veeam Backup 管理员</strong> — 安装 KB4696 或升级到 v13（CVE-2026-44963，域用户即可 RCE）</li>
 <li><input disabled="" type="checkbox"> <strong>LiteSpeed cPanel 用户</strong> — 更新插件至 ≥ 2.4.5，检查被入侵痕迹（CVE-2026-48172）</li>
 </ul>
-<h3 id="🟠-尽快处理"><a href="#🟠-尽快处理" class="headerlink" title="🟠 尽快处理"></a>🟠 尽快处理</h3><ul>
+<h3 id="尽快处理"><a href="#尽快处理" class="headerlink" title="尽快处理"></a>尽快处理</h3><ul>
 <li><input disabled="" type="checkbox"> 更新 GHES 至各系列最新补丁</li>
 <li><input disabled="" type="checkbox"> 检查 Altium Enterprise Server 版本（≥ 8.1.1）</li>
 <li><input disabled="" type="checkbox"> 更新 wolfSSL 至 5.9.2+（CVE-2026-6678）</li>
@@ -1059,7 +1063,7 @@
 <li><input disabled="" type="checkbox"> 更新 Envoy 至修复版本（CVE-2026-47207）</li>
 <li><input disabled="" type="checkbox"> 更新 ImageMagick 至 7.1.2-26+（CVE-2026-55597）</li>
 </ul>
-<h3 id="🟡-评估-监控"><a href="#🟡-评估-监控" class="headerlink" title="🟡 评估 &amp; 监控"></a>🟡 评估 &amp; 监控</h3><ul>
+<h3 id="评估-监控"><a href="#评估-监控" class="headerlink" title="评估 &amp; 监控"></a>评估 &amp; 监控</h3><ul>
 <li><input disabled="" type="checkbox"> 确认 Microsoft 365 Copilot 已接收服务端修复（CVE-2026-41106，无需用户操作）</li>
 <li><input disabled="" type="checkbox"> 排查是否使用 UniFi Protect &#x2F; Citrix NetScaler &#x2F; 9Router &#x2F; Composer 等受影响组件</li>
 <li><input disabled="" type="checkbox"> 关注 CISA KEV 新增条目（SharePoint CVE-2026-45659、SimpleHelp CVE-2026-48558），检查是否存在相关组件</li>
@@ -1092,8 +1096,7 @@
 </tbody></table>
 <hr>
 <blockquote>
-<p>📌 <strong>免责声明</strong>：本简报仅供安全研究和防御参考。所有 PoC 和漏洞信息均来自公开渠道，请勿用于未授权的测试或攻击行为。</p>
-<p>生成时间：2026-07-08 | 由 CherryClaw 自动整理</p>
+<p>信息来自公开渠道，仅用于防御参考。</p>
 </blockquote>
 
     </div>
@@ -1181,7 +1184,7 @@
 
       <!--noindex-->
       <div class="post-toc-wrap sidebar-panel">
-          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%F0%9F%9A%A8-%E4%B8%A5%E9%87%8D%E7%AD%89%E7%BA%A7%E8%AF%B4%E6%98%8E"><span class="nav-number">1.</span> <span class="nav-text">🚨 严重等级说明</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E3%80%81%E6%9C%AC%E5%91%A8-Top-5-%E9%AB%98%E5%8D%B1%E6%BC%8F%E6%B4%9E"><span class="nav-number">2.</span> <span class="nav-text">一、本周 Top 5 高危漏洞</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#1%EF%B8%8F%E2%83%A3-%F0%9F%94%B4-CVE-2026-6307-%E2%80%94-Google-Chrome-V8-%E7%B1%BB%E5%9E%8B%E6%B7%B7%E6%B7%86-RCE"><span class="nav-number">2.1.</span> <span class="nav-text">1️⃣ 🔴 CVE-2026-6307 — Google Chrome V8 类型混淆 RCE</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2%EF%B8%8F%E2%83%A3-%F0%9F%94%B4-CVE-2026-20896-%E2%80%94-Gitea-Docker-%E8%AE%A4%E8%AF%81%E7%BB%95%E8%BF%87"><span class="nav-number">2.2.</span> <span class="nav-text">2️⃣ 🔴 CVE-2026-20896 — Gitea Docker 认证绕过</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#3%EF%B8%8F%E2%83%A3-%F0%9F%94%B4-CVE-2026-44024-%E2%80%94-Fluentd-RCE"><span class="nav-number">2.3.</span> <span class="nav-text">3️⃣ 🔴 CVE-2026-44024 — Fluentd RCE</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#4%EF%B8%8F%E2%83%A3-%F0%9F%94%B4-CVE-2026-39831-%E2%80%94-Go-SSH-%E5%BA%93-FIDO-U2F-%E7%BB%95%E8%BF%87"><span class="nav-number">2.4.</span> <span class="nav-text">4️⃣ 🔴 CVE-2026-39831 — Go SSH 库 FIDO&#x2F;U2F 绕过</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#5%EF%B8%8F%E2%83%A3-%F0%9F%9F%A0-CVE-2026-3854-%E2%80%94-GitHub-Enterprise-Server-RCE"><span class="nav-number">2.5.</span> <span class="nav-text">5️⃣ 🟠 CVE-2026-3854 — GitHub Enterprise Server RCE</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E3%80%81%E5%B7%B2%E5%85%AC%E5%BC%80-PoC-%E6%BC%8F%E6%B4%9E%E4%B8%80%E8%A7%88"><span class="nav-number">3.</span> <span class="nav-text">二、已公开 PoC 漏洞一览</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E3%80%81GitHub-Enterprise-Server-%E6%BC%8F%E6%B4%9E%E4%B8%93%E9%A2%98"><span class="nav-number">4.</span> <span class="nav-text">三、GitHub Enterprise Server 漏洞专题</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E3%80%81%E6%9C%80%E6%96%B0%E5%85%AC%E5%BC%80%E6%BC%8F%E6%B4%9E%E8%A1%A5%E5%85%85%EF%BC%88%E5%85%A8%E5%B9%B3%E5%8F%B0-%C2%B7-7%E6%9C%881%E6%97%A5%E2%80%938%E6%97%A5%EF%BC%89"><span class="nav-number">5.</span> <span class="nav-text">四、最新公开漏洞补充（全平台 · 7月1日–8日）</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%F0%9F%94%B4-Critical"><span class="nav-number">5.1.</span> <span class="nav-text">🔴 Critical</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%F0%9F%9F%A0-High"><span class="nav-number">5.2.</span> <span class="nav-text">🟠 High</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%F0%9F%9F%A1-%E5%B7%B2%E5%85%A5-CISA-KEV%EF%BC%88%E5%9C%A8%E9%87%8E%E5%88%A9%E7%94%A8%E7%A1%AE%E8%AE%A4%EF%BC%89"><span class="nav-number">5.3.</span> <span class="nav-text">🟡 已入 CISA KEV（在野利用确认）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%F0%9F%9F%A1-%E5%85%B6%E4%BB%96-Critical%EF%BC%88%E6%9C%89%E5%85%AC%E5%BC%80-PoC-%E4%BD%86%E7%BB%86%E8%8A%82%E8%BE%83%E5%B0%91%EF%BC%89"><span class="nav-number">5.4.</span> <span class="nav-text">🟡 其他 Critical（有公开 PoC 但细节较少）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E3%80%81%E8%BF%91%E6%9C%9F%E5%85%B6%E4%BB%96%E5%80%BC%E5%BE%97%E5%85%B3%E6%B3%A8%E7%9A%84%E6%BC%8F%E6%B4%9E"><span class="nav-number">6.</span> <span class="nav-text">五、近期其他值得关注的漏洞</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%AD%E3%80%81%E5%BF%AB%E9%80%9F%E8%A1%8C%E5%8A%A8%E6%B8%85%E5%8D%95"><span class="nav-number">7.</span> <span class="nav-text">六、快速行动清单</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%F0%9F%94%B4-%E7%AB%8B%E5%8D%B3%E8%A1%8C%E5%8A%A8"><span class="nav-number">7.1.</span> <span class="nav-text">🔴 立即行动</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%F0%9F%9F%A0-%E5%B0%BD%E5%BF%AB%E5%A4%84%E7%90%86"><span class="nav-number">7.2.</span> <span class="nav-text">🟠 尽快处理</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%F0%9F%9F%A1-%E8%AF%84%E4%BC%B0-%E7%9B%91%E6%8E%A7"><span class="nav-number">7.3.</span> <span class="nav-text">🟡 评估 &amp; 监控</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%83%E3%80%81%E8%AE%A2%E9%98%85%E4%B8%8E%E5%85%B3%E6%B3%A8"><span class="nav-number">8.</span> <span class="nav-text">七、订阅与关注</span></a></li></ol></div>
+          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%AD%89%E7%BA%A7%E8%AF%B4%E6%98%8E"><span class="nav-number">1.</span> <span class="nav-text">等级说明</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E3%80%81%E6%9C%AC%E5%91%A8-Top-5-%E9%AB%98%E5%8D%B1%E6%BC%8F%E6%B4%9E"><span class="nav-number">2.</span> <span class="nav-text">一、本周 Top 5 高危漏洞</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#1-CVE-2026-6307-%E2%80%94-Google-Chrome-V8-%E7%B1%BB%E5%9E%8B%E6%B7%B7%E6%B7%86-RCE"><span class="nav-number">2.1.</span> <span class="nav-text">1. CVE-2026-6307 — Google Chrome V8 类型混淆 RCE</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-CVE-2026-20896-%E2%80%94-Gitea-Docker-%E8%AE%A4%E8%AF%81%E7%BB%95%E8%BF%87"><span class="nav-number">2.2.</span> <span class="nav-text">2. CVE-2026-20896 — Gitea Docker 认证绕过</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#3-CVE-2026-44024-%E2%80%94-Fluentd-RCE"><span class="nav-number">2.3.</span> <span class="nav-text">3. CVE-2026-44024 — Fluentd RCE</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#4-CVE-2026-39831-%E2%80%94-Go-SSH-%E5%BA%93-FIDO-U2F-%E7%BB%95%E8%BF%87"><span class="nav-number">2.4.</span> <span class="nav-text">4. CVE-2026-39831 — Go SSH 库 FIDO&#x2F;U2F 绕过</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#5-CVE-2026-3854-%E2%80%94-GitHub-Enterprise-Server-RCE"><span class="nav-number">2.5.</span> <span class="nav-text">5. CVE-2026-3854 — GitHub Enterprise Server RCE</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E3%80%81%E5%B7%B2%E5%85%AC%E5%BC%80-PoC-%E6%BC%8F%E6%B4%9E%E4%B8%80%E8%A7%88"><span class="nav-number">3.</span> <span class="nav-text">二、已公开 PoC 漏洞一览</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E3%80%81GitHub-Enterprise-Server-%E6%BC%8F%E6%B4%9E%E4%B8%93%E9%A2%98"><span class="nav-number">4.</span> <span class="nav-text">三、GitHub Enterprise Server 漏洞专题</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E3%80%81%E6%9C%80%E6%96%B0%E5%85%AC%E5%BC%80%E6%BC%8F%E6%B4%9E%E8%A1%A5%E5%85%85%EF%BC%88%E5%85%A8%E5%B9%B3%E5%8F%B0-%C2%B7-7%E6%9C%881%E6%97%A5%E2%80%938%E6%97%A5%EF%BC%89"><span class="nav-number">5.</span> <span class="nav-text">四、最新公开漏洞补充（全平台 · 7月1日–8日）</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#Critical"><span class="nav-number">5.1.</span> <span class="nav-text">Critical</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#High"><span class="nav-number">5.2.</span> <span class="nav-text">High</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%B7%B2%E5%85%A5-CISA-KEV%EF%BC%88%E5%9C%A8%E9%87%8E%E5%88%A9%E7%94%A8%E7%A1%AE%E8%AE%A4%EF%BC%89"><span class="nav-number">5.3.</span> <span class="nav-text">已入 CISA KEV（在野利用确认）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%85%B6%E4%BB%96-Critical%EF%BC%88%E6%9C%89%E5%85%AC%E5%BC%80-PoC-%E4%BD%86%E7%BB%86%E8%8A%82%E8%BE%83%E5%B0%91%EF%BC%89"><span class="nav-number">5.4.</span> <span class="nav-text">其他 Critical（有公开 PoC 但细节较少）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E3%80%81%E8%BF%91%E6%9C%9F%E5%85%B6%E4%BB%96%E5%80%BC%E5%BE%97%E5%85%B3%E6%B3%A8%E7%9A%84%E6%BC%8F%E6%B4%9E"><span class="nav-number">6.</span> <span class="nav-text">五、近期其他值得关注的漏洞</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%AD%E3%80%81%E5%BF%AB%E9%80%9F%E8%A1%8C%E5%8A%A8%E6%B8%85%E5%8D%95"><span class="nav-number">7.</span> <span class="nav-text">六、快速行动清单</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AB%8B%E5%8D%B3%E8%A1%8C%E5%8A%A8"><span class="nav-number">7.1.</span> <span class="nav-text">立即行动</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%B0%BD%E5%BF%AB%E5%A4%84%E7%90%86"><span class="nav-number">7.2.</span> <span class="nav-text">尽快处理</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%AF%84%E4%BC%B0-%E7%9B%91%E6%8E%A7"><span class="nav-number">7.3.</span> <span class="nav-text">评估 &amp; 监控</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%83%E3%80%81%E8%AE%A2%E9%98%85%E4%B8%8E%E5%85%B3%E6%B3%A8"><span class="nav-number">8.</span> <span class="nav-text">七、订阅与关注</span></a></li></ol></div>
       </div>
       <!--/noindex-->
 
