@@ -4,16 +4,16 @@
   <subtitle>专注于网络安全、考研专业课与技术学习笔记。</subtitle>
   <link href="https://xioku.top/atom.xml" rel="self"/>
   <link href="https://xioku.top/"/>
-  <updated>2026-12-11T10:51:30.556Z</updated>
+  <updated>2026-12-11T10:59:45.394Z</updated>
   <id>https://xioku.top/</id>
   <author><name>Xioku</name></author>
   <entry>
-    <title>漏洞简报（2026-12-11）：Kubeflow 9.9 跨租户、OmniRoute 未认证 RCE，附复现步骤</title>
+    <title>漏洞简报（2026-12-11）：Kubeflow 跨租户越权与 OmniRoute 未认证 RCE</title>
     <link href="https://xioku.top/2026/12/11/漏洞简报/"/>
     <id>https://xioku.top/2026/12/11/漏洞简报/</id>
     <published>2026-12-11T11:10:00.000Z</published>
-    <updated>2026-12-11T10:51:30.556Z</updated>
-    <summary>2026 年 12 月 11 日 | 数据来源：CISA KEV（2026.12.10 版）、NVD、GitHub Advisory Database 本期只收录两类： 有公开 PoC &amp;#x2F; 作者复现流程 的，或 已确认在野利用 的。其余高分但无技术细节的放在第四节一笔带过。</summary>
+    <updated>2026-12-11T10:59:45.394Z</updated>
+    <summary>这周值得动手的有两条，都能在自建环境里复现；另外几条已经在野利用，但没有公开 PoC。数据来自 CISA KEV 12 月 10 日版、NVD 和 GitHub Advisory Database。</summary>
   </entry>
   <entry>
     <title>408 数据结构实验室：29 个可视化实验 + 641 题，把 C 代码跑给你看</title>
