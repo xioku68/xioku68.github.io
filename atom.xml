@@ -4,9 +4,17 @@
   <subtitle>专注于网络安全、考研专业课与技术学习笔记。</subtitle>
   <link href="https://xioku.top/atom.xml" rel="self"/>
   <link href="https://xioku.top/"/>
-  <updated>2026-12-07T06:11:47.028Z</updated>
+  <updated>2026-12-11T09:47:26.641Z</updated>
   <id>https://xioku.top/</id>
   <author><name>Xioku</name></author>
+  <entry>
+    <title>漏洞简报（2026-12-11）：TeamCity、Fortinet、PAN-OS 在野利用，Azure SAP 与 Kubeflow 高危</title>
+    <link href="https://xioku.top/2026/12/11/漏洞简报/"/>
+    <id>https://xioku.top/2026/12/11/漏洞简报/</id>
+    <published>2026-12-11T10:20:00.000Z</published>
+    <updated>2026-12-11T09:47:26.641Z</updated>
+    <summary>2026 年 12 月 11 日 | 数据来源：CISA KEV（2026.12.10 版）、NVD、GitHub Advisory Database 本期统计口径：NVD 近 7 天（12-04～12-11）新增 22 个 CVSS ≥ 9.0 ；CISA KEV 近一个月新增 46 条在野利用 ，其中 12-09～12-10 两天集中进了 10 条。</summary>
+  </entry>
   <entry>
     <title>408 数据结构实验室：29 个可视化实验 + 641 题，把 C 代码跑给你看</title>
     <link href="https://xioku.top/2026/12/07/数据结构实验室/"/>

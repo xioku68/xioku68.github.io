@@ -1,0 +1,1283 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=2">
+<meta name="theme-color" content="#222">
+<meta name="generator" content="Hexo 7.1.1">
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+<link rel="stylesheet" href="/lib/font-awesome/css/all.min.css">
+  <link rel="stylesheet" href="/lib/pace/pace-theme-minimal.min.css">
+  <script src="/lib/pace/pace.min.js"></script>
+
+<script id="hexo-configurations">
+    var NexT = window.NexT || {};
+    var CONFIG = {"hostname":"xioku.top","root":"/","scheme":"Muse","version":"7.8.0","exturl":false,"sidebar":{"position":"left","display":"post","padding":18,"offset":12,"onmobile":false},"copycode":{"enable":false,"show_result":false,"style":null},"back2top":{"enable":true,"sidebar":true,"scrollpercent":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"fancybox":false,"mediumzoom":true,"lazyload":true,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"algolia":{"hits":{"per_page":10},"labels":{"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}},"localsearch":{"enable":true,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false},"motion":{"enable":true,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}},"path":"search.xml"};
+  </script>
+
+  <meta name="description" content="2026 年 12 月 11 日 | 数据来源：CISA KEV（2026.12.10 版）、NVD、GitHub Advisory Database 本期统计口径：NVD 近 7 天（12-04～12-11）新增 22 个 CVSS ≥ 9.0；CISA KEV 近一个月新增 46 条在野利用，其中 12-09～12-10 两天集中进了 10 条。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="漏洞简报（2026-12-11）：TeamCity、Fortinet、PAN-OS 在野利用，Azure SAP 与 Kubeflow 高危">
+<meta property="og:url" content="https://xioku.top/2026/12/11/%E6%BC%8F%E6%B4%9E%E7%AE%80%E6%8A%A5/index.html">
+<meta property="og:site_name" content="xiokuの小さな世界">
+<meta property="og:description" content="2026 年 12 月 11 日 | 数据来源：CISA KEV（2026.12.10 版）、NVD、GitHub Advisory Database 本期统计口径：NVD 近 7 天（12-04～12-11）新增 22 个 CVSS ≥ 9.0；CISA KEV 近一个月新增 46 条在野利用，其中 12-09～12-10 两天集中进了 10 条。">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-12-11T10:20:00.000Z">
+<meta property="article:modified_time" content="2026-12-11T09:47:26.641Z">
+<meta property="article:author" content="Xioku">
+<meta property="article:tag" content="CVE">
+<meta property="article:tag" content="漏洞">
+<meta property="article:tag" content="情报">
+<meta property="article:tag" content="安全">
+<meta property="article:tag" content="KEV">
+<meta property="article:tag" content="补丁">
+<meta name="twitter:card" content="summary">
+
+<link rel="canonical" href="https://xioku.top/2026/12/11/%E6%BC%8F%E6%B4%9E%E7%AE%80%E6%8A%A5/">
+
+
+<script id="page-configurations">
+  // https://hexo.io/docs/variables.html
+  CONFIG.page = {
+    sidebar: "",
+    isHome : false,
+    isPost : true,
+    lang   : 'zh-CN'
+  };
+</script>
+
+  <title>漏洞简报（2026-12-11）：TeamCity、Fortinet、PAN-OS 在野利用，Azure SAP 与 Kubeflow 高危 | xiokuの小さな世界</title>
+  
+
+
+
+
+
+
+  <noscript>
+  <style>
+  .use-motion .brand,
+  .use-motion .menu-item,
+  .sidebar-inner,
+  .use-motion .post-block,
+  .use-motion .pagination,
+  .use-motion .comments,
+  .use-motion .post-header,
+  .use-motion .post-body,
+  .use-motion .collection-header { opacity: initial; }
+
+  .use-motion .site-title,
+  .use-motion .site-subtitle {
+    opacity: initial;
+    top: initial;
+  }
+
+  .use-motion .logo-line-before i { left: initial; }
+  .use-motion .logo-line-after i { right: initial; }
+  </style>
+</noscript>
+
+<!-- hexo injector head_end start --><meta name="color-scheme" content="light dark">
+<script>
+(function () {
+  var KEY = 'xioku-theme';
+  var root = document.documentElement;
+  function apply(t) { root.setAttribute('data-theme', t); }
+  var saved = null;
+  try { saved = localStorage.getItem(KEY); } catch (e) {}
+  var dark = saved ? saved === 'dark' : !!(window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
+  apply(dark ? 'dark' : 'light');
+  window.__xiokuApplyTheme = function (t) {
+    apply(t);
+    try { localStorage.setItem(KEY, t); } catch (e) {}
+  };
+  function bind() {
+    var btn = document.getElementById('theme-toggle');
+    if (!btn || btn.dataset.bound) return;
+    btn.dataset.bound = '1';
+    function label() {
+      var isDark = root.getAttribute('data-theme') === 'dark';
+      btn.innerHTML = '<i class="fa fa-adjust fa-fw"></i>' + (isDark ? '白天' : '夜间');
+      btn.setAttribute('aria-label', isDark ? '切换到浅色' : '切换到深色');
+    }
+    label();
+    btn.addEventListener('click', function (e) {
+      e.preventDefault();
+      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      window.__xiokuApplyTheme(next);
+      label();
+    });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bind);
+  } else { bind(); }
+})();
+</script><!-- hexo injector head_end end --></head>
+
+<body itemscope itemtype="http://schema.org/WebPage">
+  <div class="container use-motion">
+    <div class="headband"></div>
+
+    <header class="header" itemscope itemtype="http://schema.org/WPHeader">
+      <div class="header-inner"><div class="site-brand-container">
+  <div class="site-nav-toggle">
+    <div class="toggle" aria-label="切换导航栏">
+      <span class="toggle-line toggle-line-first"></span>
+      <span class="toggle-line toggle-line-middle"></span>
+      <span class="toggle-line toggle-line-last"></span>
+    </div>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <span class="logo-line-before"><i></i></span>
+      <h1 class="site-title">xiokuの小さな世界</h1>
+      <span class="logo-line-after"><i></i></span>
+    </a>
+      <p class="site-subtitle" itemprop="description">xioku的小破站</p>
+  </div>
+
+  <div class="site-nav-right">
+    <div class="toggle popup-trigger">
+        <i class="fa fa-search fa-fw fa-lg"></i>
+    </div>
+  </div>
+</div>
+
+
+
+
+<nav class="site-nav">
+  <ul id="menu" class="main-menu menu">
+        <li class="menu-item menu-item-home">
+
+    <a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a>
+
+  </li>
+        <li class="menu-item menu-item-about">
+
+    <a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>关于</a>
+
+  </li>
+        <li class="menu-item menu-item-tags">
+
+    <a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a>
+
+  </li>
+        <li class="menu-item menu-item-categories">
+
+    <a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类</a>
+
+  </li>
+        <li class="menu-item menu-item-archives">
+
+    <a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a>
+
+  </li>
+        <li class="menu-item menu-item-papers">
+
+    <a href="/papers/" rel="section"><i class="fa fa-book fa-fw"></i>真题</a>
+
+  </li>
+        <li class="menu-item menu-item-resources">
+
+    <a href="/resources/" rel="section"><i class="fa fa-download fa-fw"></i>资源</a>
+
+  </li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  <div class="search-pop-overlay">
+    <div class="popup search-popup">
+        <div class="search-header">
+  <span class="search-icon">
+    <i class="fa fa-search"></i>
+  </span>
+  <div class="search-input-container">
+    <input autocomplete="off" autocapitalize="off"
+           placeholder="搜索..." spellcheck="false"
+           type="search" class="search-input">
+  </div>
+  <span class="popup-btn-close">
+    <i class="fa fa-times-circle"></i>
+  </span>
+</div>
+<div id="search-result">
+  <div id="no-result">
+    <i class="fa fa-spinner fa-pulse fa-5x fa-fw"></i>
+  </div>
+</div>
+
+    </div>
+  </div>
+
+</div>
+    </header>
+
+    
+
+
+    <main class="main">
+      <div class="main-inner">
+        <div class="content-wrap">
+          
+
+          <div class="content post posts-expand">
+            
+
+    
+  
+  
+  <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://xioku.top/2026/12/11/%E6%BC%8F%E6%B4%9E%E7%AE%80%E6%8A%A5/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar-192.jpg">
+      <meta itemprop="name" content="Xioku">
+      <meta itemprop="description" content="专注于网络安全、考研专业课与技术学习笔记。">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="xiokuの小さな世界">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          漏洞简报（2026-12-11）：TeamCity、Fortinet、PAN-OS 在野利用，Azure SAP 与 Kubeflow 高危
+        </h1>
+
+        <div class="post-meta">
+            <span class="post-meta-item">
+              <span class="post-meta-item-icon">
+                <i class="far fa-calendar"></i>
+              </span>
+              <span class="post-meta-item-text">发表于</span>
+              
+
+              <time title="创建时间：2026-12-11 18:20:00 / 修改时间：17:47:26" itemprop="dateCreated datePublished" datetime="2026-12-11T18:20:00+08:00">2026-12-11</time>
+            </span>
+            <span class="post-meta-item">
+              <span class="post-meta-item-icon">
+                <i class="far fa-folder"></i>
+              </span>
+              <span class="post-meta-item-text">分类于</span>
+                <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+                  <a href="/categories/%E6%BC%8F%E6%B4%9E%E6%83%85%E6%8A%A5/" itemprop="url" rel="index"><span itemprop="name">漏洞情报</span></a>
+                </span>
+            </span>
+
+          
+            <span class="post-meta-item" title="阅读次数" id="busuanzi_container_page_pv" style="display: none;">
+              <span class="post-meta-item-icon">
+                <i class="fa fa-eye"></i>
+              </span>
+              <span class="post-meta-item-text">阅读次数：</span>
+              <span id="busuanzi_value_page_pv"></span>
+            </span>
+
+        <span class="post-meta-item post-readtime" data-readtime="1"><i class="far fa-clock"></i> 约 -- 分钟</span></div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+
+      
+        <blockquote>
+<p><strong>2026 年 12 月 11 日</strong> | 数据来源：CISA KEV（2026.12.10 版）、NVD、GitHub Advisory Database</p>
+<p>本期统计口径：NVD 近 7 天（12-04～12-11）新增 <strong>22 个 CVSS ≥ 9.0</strong>；CISA KEV 近一个月新增 <strong>46 条在野利用</strong>，其中 12-09～12-10 两天集中进了 10 条。</p>
+</blockquote>
+<span id="more"></span>
+
+<h2 id="🚨-严重等级说明"><a href="#🚨-严重等级说明" class="headerlink" title="🚨 严重等级说明"></a>🚨 严重等级说明</h2><table>
+<thead>
+<tr>
+<th align="center">图标</th>
+<th align="left">含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="center">🔴 Critical</td>
+<td align="left">CVSS ≥ 9.0，远程可利用，可能导致完全失陷</td>
+</tr>
+<tr>
+<td align="center">🟠 High</td>
+<td align="left">CVSS 7.0–8.9，严重影响或需要特定条件</td>
+</tr>
+<tr>
+<td align="center">🟡 Medium</td>
+<td align="left">CVSS 4.0–6.9，有限条件下利用</td>
+</tr>
+<tr>
+<td align="center">🟢 Low</td>
+<td align="left">CVSS &lt; 4.0，影响有限</td>
+</tr>
+<tr>
+<td align="center">⚡ KEV</td>
+<td align="left">已确认在野利用（CISA 已知被利用漏洞目录）</td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="一、在野利用（优先处理）"><a href="#一、在野利用（优先处理）" class="headerlink" title="一、在野利用（优先处理）"></a>一、在野利用（优先处理）</h2><h3 id="1️⃣-🔴-CVE-2026-136858-—-JetBrains-TeamCity-构建代理注册授权绕过"><a href="#1️⃣-🔴-CVE-2026-136858-—-JetBrains-TeamCity-构建代理注册授权绕过" class="headerlink" title="1️⃣ 🔴 CVE-2026-136858 — JetBrains TeamCity 构建代理注册授权绕过"></a>1️⃣ 🔴 CVE-2026-136858 — JetBrains TeamCity 构建代理注册授权绕过</h3><table>
+<thead>
+<tr>
+<th align="left">属性</th>
+<th align="left">内容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>类型</strong></td>
+<td align="left">授权绕过（用户可控 key）→ 混入 CI&#x2F;CD</td>
+</tr>
+<tr>
+<td align="left"><strong>组件</strong></td>
+<td align="left">TeamCity On-Premises</td>
+</tr>
+<tr>
+<td align="left"><strong>入 KEV</strong></td>
+<td align="left">2026-12-10</td>
+</tr>
+<tr>
+<td align="left"><strong>危害</strong></td>
+<td align="left">攻击者可向构建集群注册恶意 agent，污染构建产物，属于典型供应链入口</td>
+</tr>
+</tbody></table>
+<p><strong>说明：</strong> 问题出在 build-agent 注册环节的授权校验，攻击者可控的 key 被直接用于身份判定。CI 一旦被污染，产出的制品、镜像、发布包都不可信，且很难事后发现。</p>
+<p><strong>🛡 应对措施：</strong></p>
+<ul>
+<li>升级 TeamCity 至官方修复版本</li>
+<li>排查近期新增&#x2F;异常的 agent 注册记录</li>
+<li>收紧 TeamCity 管理端与 agent 端口的暴露面，禁止公网直连</li>
+</ul>
+<hr>
+<h3 id="2️⃣-🔴-CVE-2026-147577-—-Fortinet-FortiAnalyzer-FortiManager-认证不当"><a href="#2️⃣-🔴-CVE-2026-147577-—-Fortinet-FortiAnalyzer-FortiManager-认证不当" class="headerlink" title="2️⃣ 🔴 CVE-2026-147577 — Fortinet FortiAnalyzer &#x2F; FortiManager 认证不当"></a>2️⃣ 🔴 CVE-2026-147577 — Fortinet FortiAnalyzer &#x2F; FortiManager 认证不当</h3><table>
+<thead>
+<tr>
+<th align="left">属性</th>
+<th align="left">内容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>类型</strong></td>
+<td align="left">认证不当 → 未认证执行管理员操作</td>
+</tr>
+<tr>
+<td align="left"><strong>组件</strong></td>
+<td align="left">FortiAnalyzer、FortiManager</td>
+</tr>
+<tr>
+<td align="left"><strong>入 KEV</strong></td>
+<td align="left">2026-12-10</td>
+</tr>
+<tr>
+<td align="left"><strong>危害</strong></td>
+<td align="left">攻击者无需凭据即可对设备执行管理级操作</td>
+</tr>
+</tbody></table>
+<p><strong>🛡 应对措施：</strong></p>
+<ul>
+<li>升级至 Fortinet 公告中的修复版本</li>
+<li>管理接口禁止暴露公网，限制可信管理网段</li>
+<li>检查设备日志中的异常管理请求与配置变更</li>
+</ul>
+<hr>
+<h3 id="3️⃣-🔴-CVE-2026-0342-—-Palo-Alto-PAN-OS-SAML-签名校验不当"><a href="#3️⃣-🔴-CVE-2026-0342-—-Palo-Alto-PAN-OS-SAML-签名校验不当" class="headerlink" title="3️⃣ 🔴 CVE-2026-0342 — Palo Alto PAN-OS SAML 签名校验不当"></a>3️⃣ 🔴 CVE-2026-0342 — Palo Alto PAN-OS SAML 签名校验不当</h3><table>
+<thead>
+<tr>
+<th align="left">属性</th>
+<th align="left">内容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>类型</strong></td>
+<td align="left">密码学签名校验缺失 → 认证绕过</td>
+</tr>
+<tr>
+<td align="left"><strong>组件</strong></td>
+<td align="left">PAN-OS（SAML 认证场景）</td>
+</tr>
+<tr>
+<td align="left"><strong>入 KEV</strong></td>
+<td align="left">2026-12-10</td>
+</tr>
+<tr>
+<td align="left"><strong>危害</strong></td>
+<td align="left">可伪造 SAML 断言绕过认证进入管理面</td>
+</tr>
+</tbody></table>
+<p><strong>🛡 应对措施：</strong></p>
+<ul>
+<li>升级 PAN-OS 至修复版本</li>
+<li>检查 GlobalProtect &#x2F; 管理面是否启用 SAML，临时关闭或加白</li>
+<li>审计认证日志中的异常登录与 IdP 断言</li>
+</ul>
+<hr>
+<h3 id="4️⃣-🔴-CVE-2026-142748-—-Microsoft-NET-Framework-代码注入（已被勒索利用）"><a href="#4️⃣-🔴-CVE-2026-142748-—-Microsoft-NET-Framework-代码注入（已被勒索利用）" class="headerlink" title="4️⃣ 🔴 CVE-2026-142748 — Microsoft .NET Framework 代码注入（已被勒索利用）"></a>4️⃣ 🔴 CVE-2026-142748 — Microsoft .NET Framework 代码注入（已被勒索利用）</h3><table>
+<thead>
+<tr>
+<th align="left">属性</th>
+<th align="left">内容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>类型</strong></td>
+<td align="left">ASP.NET 动态编译管道代码注入 → 未认证 RCE</td>
+</tr>
+<tr>
+<td align="left"><strong>组件</strong></td>
+<td align="left">.NET Framework</td>
+</tr>
+<tr>
+<td align="left"><strong>入 KEV</strong></td>
+<td align="left">2026-12-09，KEV 标注 <strong>Known ransomware use</strong></td>
+</tr>
+<tr>
+<td align="left"><strong>危害</strong></td>
+<td align="left">未认证远程代码执行，且已确认被勒索团伙使用</td>
+</tr>
+</tbody></table>
+<p><strong>🛡 应对措施：</strong></p>
+<ul>
+<li>通过 Windows Update 安装最新 .NET Framework 安全更新</li>
+<li>无法立即打的，收敛对外暴露的 ASP.NET 应用与编译相关端点</li>
+<li>检查 IIS&#x2F;ASP.NET 进程异常子进程、可疑 w3wp 行为</li>
+</ul>
+<hr>
+<h3 id="5️⃣-🔴-CVE-2026-145717-—-F5-BIG-IP-APM-动态求值注入"><a href="#5️⃣-🔴-CVE-2026-145717-—-F5-BIG-IP-APM-动态求值注入" class="headerlink" title="5️⃣ 🔴 CVE-2026-145717 — F5 BIG-IP APM 动态求值注入"></a>5️⃣ 🔴 CVE-2026-145717 — F5 BIG-IP APM 动态求值注入</h3><table>
+<thead>
+<tr>
+<th align="left">属性</th>
+<th align="left">内容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>类型</strong></td>
+<td align="left">动态求值代码未中和（eval 注入）</td>
+</tr>
+<tr>
+<td align="left"><strong>组件</strong></td>
+<td align="left">F5 BIG-IP Access Policy Manager</td>
+</tr>
+<tr>
+<td align="left"><strong>入 KEV</strong></td>
+<td align="left">2026-12-09</td>
+</tr>
+<tr>
+<td align="left"><strong>前提</strong></td>
+<td align="left">已配置 APM（非默认部署）</td>
+</tr>
+</tbody></table>
+<p><strong>🛡 应对措施：</strong></p>
+<ul>
+<li>升级 BIG-IP 至修复版本</li>
+<li>检查 APM 访问策略中是否有可疑自定义表达式</li>
+<li>管理界面与 APM 虚拟服务按最小暴露原则收敛</li>
+</ul>
+<hr>
+<h3 id="6️⃣-🔴-CVE-2026-105519-—-Windows-IIS-路径等价解析"><a href="#6️⃣-🔴-CVE-2026-105519-—-Windows-IIS-路径等价解析" class="headerlink" title="6️⃣ 🔴 CVE-2026-105519 — Windows &#x2F; IIS 路径等价解析"></a>6️⃣ 🔴 CVE-2026-105519 — Windows &#x2F; IIS 路径等价解析</h3><table>
+<thead>
+<tr>
+<th align="left">属性</th>
+<th align="left">内容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>类型</strong></td>
+<td align="left">路径等价解析不当，未认证可利用</td>
+</tr>
+<tr>
+<td align="left"><strong>组件</strong></td>
+<td align="left">Microsoft Windows（IIS）</td>
+</tr>
+<tr>
+<td align="left"><strong>入 KEV</strong></td>
+<td align="left">2026-12-10</td>
+</tr>
+</tbody></table>
+<p><strong>🛡 应对措施：</strong> 安装当月 Windows 累积更新；对 IIS 站点做一次目录穿越&#x2F;路径规范化自检。</p>
+<hr>
+<h3 id="7️⃣-🔴-CVE-2026-145693-—-Microsoft-Exchange-OWA-反射型-XSS"><a href="#7️⃣-🔴-CVE-2026-145693-—-Microsoft-Exchange-OWA-反射型-XSS" class="headerlink" title="7️⃣ 🔴 CVE-2026-145693 — Microsoft Exchange OWA 反射型 XSS"></a>7️⃣ 🔴 CVE-2026-145693 — Microsoft Exchange OWA 反射型 XSS</h3><table>
+<thead>
+<tr>
+<th align="left">属性</th>
+<th align="left">内容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>类型</strong></td>
+<td align="left">网页生成期间输入未中和（XSS）</td>
+</tr>
+<tr>
+<td align="left"><strong>组件</strong></td>
+<td align="left">Exchange Server（Outlook on the web）</td>
+</tr>
+<tr>
+<td align="left"><strong>入 KEV</strong></td>
+<td align="left">2026-12-07</td>
+</tr>
+<tr>
+<td align="left"><strong>危害</strong></td>
+<td align="left">未认证可构造链接，诱导已登录用户触发</td>
+</tr>
+</tbody></table>
+<p><strong>🛡 应对措施：</strong> 安装 Exchange 安全更新（SU）；对 OWA 前置 WAF&#x2F;邮件网关做链接检测；关注异常 OWA 会话。</p>
+<hr>
+<h3 id="8️⃣-⚡-其余近期-KEV（简述）"><a href="#8️⃣-⚡-其余近期-KEV（简述）" class="headerlink" title="8️⃣ ⚡ 其余近期 KEV（简述）"></a>8️⃣ ⚡ 其余近期 KEV（简述）</h3><table>
+<thead>
+<tr>
+<th align="left">CVE</th>
+<th align="left">组件</th>
+<th align="left">类型</th>
+<th align="left">入 KEV</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><a target="_blank" rel="noopener" href="https://nvd.nist.gov/vuln/detail/CVE-2026-131530">CVE-2026-131530</a></td>
+<td align="left">Cisco Secure Email Gateway (AsyncOS)</td>
+<td align="left">eval 注入</td>
+<td align="left">12-09</td>
+</tr>
+<tr>
+<td align="left"><a target="_blank" rel="noopener" href="https://nvd.nist.gov/vuln/detail/CVE-2026-144435">CVE-2026-144435</a></td>
+<td align="left">F5 AI Guardrails &#x2F; Red Team</td>
+<td align="left">SSRF（需非默认配置）</td>
+<td align="left">12-09</td>
+</tr>
+<tr>
+<td align="left"><a target="_blank" rel="noopener" href="https://nvd.nist.gov/vuln/detail/CVE-2026-52910">CVE-2026-52910</a></td>
+<td align="left">Linux Kernel</td>
+<td align="left">BPF reuseport 竞态</td>
+<td align="left">12-09</td>
+</tr>
+<tr>
+<td align="left"><a target="_blank" rel="noopener" href="https://nvd.nist.gov/vuln/detail/CVE-2026-23871">CVE-2026-23871</a></td>
+<td align="left">WhatsApp</td>
+<td align="left">输入校验 → IP 泄露</td>
+<td align="left">12-09</td>
+</tr>
+<tr>
+<td align="left"><a target="_blank" rel="noopener" href="https://nvd.nist.gov/vuln/detail/CVE-2026-80326">CVE-2026-80326</a></td>
+<td align="left">Ping Identity PingIDM</td>
+<td align="left">权限保留 → 绕过字段级 ACL</td>
+<td align="left">12-04</td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="二、本周-Critical（CVSS-≥-9-5，暂未见在野利用）"><a href="#二、本周-Critical（CVSS-≥-9-5，暂未见在野利用）" class="headerlink" title="二、本周 Critical（CVSS ≥ 9.5，暂未见在野利用）"></a>二、本周 Critical（CVSS ≥ 9.5，暂未见在野利用）</h2><table>
+<thead>
+<tr>
+<th align="left">CVE</th>
+<th align="left">组件</th>
+<th align="left">类型</th>
+<th align="center">CVSS</th>
+<th align="left">备注</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><a target="_blank" rel="noopener" href="https://nvd.nist.gov/vuln/detail/CVE-2026-133300">CVE-2026-133300</a></td>
+<td align="left">Azure Center for SAP Solutions</td>
+<td align="left">授权错误 → 未授权网络 RCE</td>
+<td align="center"><strong>10.0</strong></td>
+<td align="left">云上 SAP 用户优先自查</td>
+</tr>
+<tr>
+<td align="left"><a target="_blank" rel="noopener" href="https://nvd.nist.gov/vuln/detail/CVE-2026-28333">CVE-2026-28333</a></td>
+<td align="left">SolarWinds Web Help Desk</td>
+<td align="left">恶意参数注入 → RCE</td>
+<td align="center"><strong>9.9</strong></td>
+<td align="left">边界资产，暴露面大</td>
+</tr>
+<tr>
+<td align="left"><a target="_blank" rel="noopener" href="https://nvd.nist.gov/vuln/detail/CVE-2026-127238">CVE-2026-127238</a></td>
+<td align="left">SolarWinds Web Help Desk</td>
+<td align="left">访问控制缺陷</td>
+<td align="center">9.8</td>
+<td align="left">同产品连续两条</td>
+</tr>
+<tr>
+<td align="left"><a target="_blank" rel="noopener" href="https://nvd.nist.gov/vuln/detail/CVE-2026-149132">CVE-2026-149132</a></td>
+<td align="left">OmniRoute &lt; 3.8.52</td>
+<td align="left">OS 命令注入（<code>tokenizeVersionCommand</code>）</td>
+<td align="center">9.8</td>
+<td align="left">—</td>
+</tr>
+<tr>
+<td align="left"><a target="_blank" rel="noopener" href="https://nvd.nist.gov/vuln/detail/CVE-2026-147791">CVE-2026-147791</a></td>
+<td align="left">OpenL Studio &lt; 7.0.0</td>
+<td align="left">表达式语言注入</td>
+<td align="center">9.8</td>
+<td align="left">—</td>
+</tr>
+<tr>
+<td align="left"><a target="_blank" rel="noopener" href="https://nvd.nist.gov/vuln/detail/CVE-2026-147792">CVE-2026-147792</a></td>
+<td align="left">OpenL Studio 5.26.0–&lt;7.0.0</td>
+<td align="left"><strong>匿名</strong> Excel 对比接口代码注入</td>
+<td align="center">9.8</td>
+<td align="left">无需登录</td>
+</tr>
+<tr>
+<td align="left"><a target="_blank" rel="noopener" href="https://nvd.nist.gov/vuln/detail/CVE-2026-144346">CVE-2026-144346</a></td>
+<td align="left">WordPress 插件 JetAppointment</td>
+<td align="left">PHP 对象注入</td>
+<td align="center">9.8</td>
+<td align="left">插件类，全版本受影响</td>
+</tr>
+<tr>
+<td align="left"><a target="_blank" rel="noopener" href="https://nvd.nist.gov/vuln/detail/CVE-2026-149437">CVE-2026-149437</a> &#x2F; <a target="_blank" rel="noopener" href="https://nvd.nist.gov/vuln/detail/CVE-2026-149438">149438</a></td>
+<td align="left">SiYuan &lt; 3.9.0</td>
+<td align="left">存储型 XSS</td>
+<td align="center">9.6</td>
+<td align="left">桌面版与服务端双线</td>
+</tr>
+<tr>
+<td align="left"><a target="_blank" rel="noopener" href="https://nvd.nist.gov/vuln/detail/CVE-2026-149967">CVE-2026-149967</a></td>
+<td align="left">Pangolin &lt; 1.27.0</td>
+<td align="left"><code>createTarget/updateTarget</code> 越权</td>
+<td align="center">9.6</td>
+<td align="left">内网穿透面板</td>
+</tr>
+<tr>
+<td align="left"><a target="_blank" rel="noopener" href="https://nvd.nist.gov/vuln/detail/CVE-2026-139933">CVE-2026-139933</a></td>
+<td align="left">Microsoft Teams SDK</td>
+<td align="left">签名校验不当 → 冒充</td>
+<td align="center">9.1</td>
+<td align="left">依赖该 SDK 的应用</td>
+</tr>
+<tr>
+<td align="left"><a target="_blank" rel="noopener" href="https://nvd.nist.gov/vuln/detail/CVE-2026-149991">CVE-2026-149991</a></td>
+<td align="left">Ocelot ≤ 25.0.3</td>
+<td align="left">IPSecurityPolicy 比较错误 → 认证绕过</td>
+<td align="center">9.1</td>
+<td align="left">.NET 网关</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>另有 4 个 9.8–10.0 集中在消费级设备（D-Link DIR-868L &#x2F; DCS-6501LH、Edimax BR-6208AC、HEOS AIOS-6 固件、AREC CI-T10 摄像头），属”分数高但影响面取决于资产”的一类，家庭&#x2F;办公网里有对应设备的话再排优先级。</p>
+</blockquote>
+<hr>
+<h2 id="三、GitHub-Advisory-今日新发（2026-12-11）"><a href="#三、GitHub-Advisory-今日新发（2026-12-11）" class="headerlink" title="三、GitHub Advisory 今日新发（2026-12-11）"></a>三、GitHub Advisory 今日新发（2026-12-11）</h2><table>
+<thead>
+<tr>
+<th align="left">GHSA</th>
+<th align="left">组件</th>
+<th align="left">问题</th>
+<th align="left">CVSS</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><a target="_blank" rel="noopener" href="https://github.com/advisories/GHSA-r7g8-78wq-m666">GHSA-r7g8-78wq-m666</a></td>
+<td align="left">Kubeflow Model Registry (<code>kubeflow/hub</code> &lt; 0.3.11)</td>
+<td align="left">自带的 Istio 授权策略”带头即放行”，任意同 mesh Pod 可跨租户读写模型仓库，<strong>可把 ModelArtifact URI 改成攻击者的桶</strong>（供应链投毒）</td>
+<td align="left"><strong>9.9</strong></td>
+</tr>
+<tr>
+<td align="left"><a target="_blank" rel="noopener" href="https://github.com/advisories/GHSA-m735-6r63-9h7q">GHSA-m735-6r63-9h7q</a></td>
+<td align="left"><code>@opena2a/aim-sdk</code> 1.0.0–1.0.2</td>
+<td align="left">委派验证不校验签名里的过期时间，过期委派仍有效</td>
+<td align="left">8.1</td>
+</tr>
+<tr>
+<td align="left"><a target="_blank" rel="noopener" href="https://github.com/advisories/GHSA-xwg7-7579-vg67">GHSA-xwg7-7579-vg67</a></td>
+<td align="left"><code>braintrust</code> &lt; 0.28.0</td>
+<td align="left">LiteLLM 探针把 provider 凭据写进 trace 元数据</td>
+<td align="left">7.7</td>
+</tr>
+<tr>
+<td align="left"><a target="_blank" rel="noopener" href="https://github.com/advisories/GHSA-f5rx-pv38-28f9">GHSA-f5rx-pv38-28f9</a></td>
+<td align="left"><code>bracex</code> &lt; 3.0</td>
+<td align="left">未闭合大括号触发指数级回溯，约 30 字节打满一个核</td>
+<td align="left">7.5</td>
+</tr>
+<tr>
+<td align="left"><a target="_blank" rel="noopener" href="https://github.com/advisories/GHSA-82ww-mx23-fmq6">GHSA-82ww-mx23-fmq6</a></td>
+<td align="left"><code>holocron-sync</code> &lt; 1.4.1</td>
+<td align="left">webhook 的 <code>clone_url</code> 未过滤，<code>ext::</code> 传输直接 RCE</td>
+<td align="left">6.7</td>
+</tr>
+<tr>
+<td align="left"><a target="_blank" rel="noopener" href="https://github.com/advisories/GHSA-6j45-w2wp-gg6g">GHSA-6j45-w2wp-gg6g</a></td>
+<td align="left"><code>@tinyhttp/send</code> &lt; 2.2.6</td>
+<td align="left">未指定 <code>root</code> 时 <code>sendFile/download</code> 路径穿越 → 任意文件读取</td>
+<td align="left">5.9</td>
+</tr>
+<tr>
+<td align="left"><a target="_blank" rel="noopener" href="https://github.com/advisories/GHSA-8q4p-mhxr-fq83">GHSA-8q4p-mhxr-fq83</a></td>
+<td align="left"><code>@tinyhttp/res</code> 2.2.11–2.2.12</td>
+<td align="left">反斜杠未编码 → 开放重定向</td>
+<td align="left">4.3</td>
+</tr>
+</tbody></table>
+<p>其中 Kubeflow 那条是本日最值得写进周报的：<strong>CVSS 9.9，但攻击面只在集群内部</strong>——真正的破坏力在于改模型 URI 之后的”生产环境跑什么模型由别人说了算”。</p>
+<hr>
+<h2 id="四、快速行动清单"><a href="#四、快速行动清单" class="headerlink" title="四、快速行动清单"></a>四、快速行动清单</h2><h3 id="🔴-立即行动"><a href="#🔴-立即行动" class="headerlink" title="🔴 立即行动"></a>🔴 立即行动</h3><ul>
+<li><input disabled="" type="checkbox"> <strong>TeamCity</strong> — 升级，并排查异常 agent 注册记录（CVE-2026-136858）</li>
+<li><input disabled="" type="checkbox"> <strong>FortiAnalyzer &#x2F; FortiManager</strong> — 升级，管理口收回到可信网段（CVE-2026-147577）</li>
+<li><input disabled="" type="checkbox"> <strong>PAN-OS</strong> — 升级，复核 SAML 配置与认证日志（CVE-2026-0342）</li>
+<li><input disabled="" type="checkbox"> <strong>.NET Framework</strong> — 打当月补丁，重点排查对外 ASP.NET 应用（CVE-2026-142748，已知勒索利用）</li>
+<li><input disabled="" type="checkbox"> <strong>Microsoft Exchange</strong> — 安装最新 SU（CVE-2026-145693）</li>
+<li><input disabled="" type="checkbox"> <strong>Windows &#x2F; IIS</strong> — 安装当月累积更新（CVE-2026-105519）</li>
+<li><input disabled="" type="checkbox"> <strong>F5 BIG-IP APM</strong> — 升级（CVE-2026-145717）</li>
+</ul>
+<h3 id="🟠-尽快处理"><a href="#🟠-尽快处理" class="headerlink" title="🟠 尽快处理"></a>🟠 尽快处理</h3><ul>
+<li><input disabled="" type="checkbox"> Azure Center for SAP Solutions 用户确认租户侧已修复（CVE-2026-133300，10.0）</li>
+<li><input disabled="" type="checkbox"> SolarWinds Web Help Desk 升级（CVE-2026-28333 &#x2F; 127238）</li>
+<li><input disabled="" type="checkbox"> 若使用 OpenL Studio、OmniRoute、Pangolin、SiYuan，按版本升级</li>
+<li><input disabled="" type="checkbox"> WordPress 站点检查 JetAppointment 插件（CVE-2026-144346）</li>
+<li><input disabled="" type="checkbox"> Kubeflow 用户检查 <code>options/istio</code> 授权策略是否仍为”带头即放行”（GHSA-r7g8-78wq-m666）</li>
+</ul>
+<h3 id="🟡-评估-监控"><a href="#🟡-评估-监控" class="headerlink" title="🟡 评估 &amp; 监控"></a>🟡 评估 &amp; 监控</h3><ul>
+<li><input disabled="" type="checkbox"> 清点 D-Link &#x2F; Edimax &#x2F; HEOS &#x2F; AREC 等设备，能升级的升级，不能升的隔离</li>
+<li><input disabled="" type="checkbox"> 订阅 KEV 增量（本期 46 条），比对资产清单</li>
+<li><input disabled="" type="checkbox"> 关注 TeamCity、Fortinet、Palo Alto 后续是否有在野利用细节公开</li>
+</ul>
+<hr>
+<h2 id="五、一个观察：分数高-≠-该先修"><a href="#五、一个观察：分数高-≠-该先修" class="headerlink" title="五、一个观察：分数高 ≠ 该先修"></a>五、一个观察：分数高 ≠ 该先修</h2><p>本周 22 个 CVSS ≥ 9.0 的洞，<strong>没有一个进入 KEV</strong>；而 KEV 新进的这批，分数未必最高，但已经有人真在打。排优先级时我一般按这个顺序：</p>
+<ol>
+<li><strong>在野利用（KEV &#x2F; 厂商确认）</strong></li>
+<li><strong>资产是否直接暴露在公网</strong>（边界设备、CI、邮件、VPN）</li>
+<li><strong>能否未认证触发</strong></li>
+<li>最后才看 CVSS 分数</li>
+</ol>
+<hr>
+<h2 id="六、订阅与关注"><a href="#六、订阅与关注" class="headerlink" title="六、订阅与关注"></a>六、订阅与关注</h2><table>
+<thead>
+<tr>
+<th align="left">来源</th>
+<th align="left">链接</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">CISA Known Exploited Vulnerabilities</td>
+<td align="left"><a target="_blank" rel="noopener" href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">https://www.cisa.gov/known-exploited-vulnerabilities-catalog</a></td>
+</tr>
+<tr>
+<td align="left">NVD (National Vulnerability Database)</td>
+<td align="left"><a target="_blank" rel="noopener" href="https://nvd.nist.gov/">https://nvd.nist.gov</a></td>
+</tr>
+<tr>
+<td align="left">GitHub Advisory Database</td>
+<td align="left"><a target="_blank" rel="noopener" href="https://github.com/advisories">https://github.com/advisories</a></td>
+</tr>
+<tr>
+<td align="left">GitHub Security Lab</td>
+<td align="left"><a target="_blank" rel="noopener" href="https://securitylab.github.com/">https://securitylab.github.com</a></td>
+</tr>
+</tbody></table>
+<hr>
+<blockquote>
+<p>📌 <strong>免责声明</strong>：本简报仅供安全研究和防御参考。信息来自公开渠道（CISA KEV 2026.12.10 版、NVD、GitHub Advisory Database），不构成任何攻击指导；请勿用于未授权测试。</p>
+<p>生成时间：2026-12-11 18:20</p>
+</blockquote>
+
+    </div>
+
+    
+    
+    
+
+      <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/CVE/" rel="tag"># CVE</a>
+              <a href="/tags/%E6%BC%8F%E6%B4%9E/" rel="tag"># 漏洞</a>
+              <a href="/tags/%E6%83%85%E6%8A%A5/" rel="tag"># 情报</a>
+              <a href="/tags/%E5%AE%89%E5%85%A8/" rel="tag"># 安全</a>
+              <a href="/tags/KEV/" rel="tag"># KEV</a>
+              <a href="/tags/%E8%A1%A5%E4%B8%81/" rel="tag"># 补丁</a>
+          </div>
+
+        
+
+
+        
+    <div class="post-nav">
+      <div class="post-nav-item">
+    <a href="/2026/12/07/%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84%E5%AE%9E%E9%AA%8C%E5%AE%A4/" rel="prev" title="408 数据结构实验室：29 个可视化实验 + 641 题，把 C 代码跑给你看">
+      <i class="fa fa-chevron-left"></i> 408 数据结构实验室：29 个可视化实验 + 641 题，把 C 代码跑给你看
+    </a></div>
+      <div class="post-nav-item"></div>
+    </div>
+      </footer>
+    
+  <div class="post-comments" id="comments"><div class="ct-title">评论</div><script src="https://giscus.app/client.js" data-repo="xioku68/xioku68.github.io" data-repo-id="R_kgDOLM53zw" data-category="Announcements" data-category-id="DIC_kwDOLM53z84DMzVW" data-mapping="pathname" data-strict="0" data-reactions-enabled="1" data-emit-metadata="0" data-input-position="bottom" data-theme="preferred_color_scheme" data-lang="zh-CN" data-loading="lazy" crossorigin="anonymous" async></script></div></article>
+  
+  
+  
+
+
+
+          </div>
+          
+
+<script>
+  window.addEventListener('tabs:register', () => {
+    let { activeClass } = CONFIG.comments;
+    if (CONFIG.comments.storage) {
+      activeClass = localStorage.getItem('comments_active') || activeClass;
+    }
+    if (activeClass) {
+      let activeTab = document.querySelector(`a[href="#comment-${activeClass}"]`);
+      if (activeTab) {
+        activeTab.click();
+      }
+    }
+  });
+  if (CONFIG.comments.storage) {
+    window.addEventListener('tabs:click', event => {
+      if (!event.target.matches('.tabs-comment .tab-content .tab-pane')) return;
+      let commentClass = event.target.classList[1];
+      localStorage.setItem('comments_active', commentClass);
+    });
+  }
+</script>
+
+        </div>
+          
+  
+  <div class="toggle sidebar-toggle">
+    <span class="toggle-line toggle-line-first"></span>
+    <span class="toggle-line toggle-line-middle"></span>
+    <span class="toggle-line toggle-line-last"></span>
+  </div>
+
+  <aside class="sidebar">
+    <div class="sidebar-inner">
+
+      <ul class="sidebar-nav motion-element">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <!--noindex-->
+      <div class="post-toc-wrap sidebar-panel">
+          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%F0%9F%9A%A8-%E4%B8%A5%E9%87%8D%E7%AD%89%E7%BA%A7%E8%AF%B4%E6%98%8E"><span class="nav-number">1.</span> <span class="nav-text">🚨 严重等级说明</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E3%80%81%E5%9C%A8%E9%87%8E%E5%88%A9%E7%94%A8%EF%BC%88%E4%BC%98%E5%85%88%E5%A4%84%E7%90%86%EF%BC%89"><span class="nav-number">2.</span> <span class="nav-text">一、在野利用（优先处理）</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#1%EF%B8%8F%E2%83%A3-%F0%9F%94%B4-CVE-2026-136858-%E2%80%94-JetBrains-TeamCity-%E6%9E%84%E5%BB%BA%E4%BB%A3%E7%90%86%E6%B3%A8%E5%86%8C%E6%8E%88%E6%9D%83%E7%BB%95%E8%BF%87"><span class="nav-number">2.1.</span> <span class="nav-text">1️⃣ 🔴 CVE-2026-136858 — JetBrains TeamCity 构建代理注册授权绕过</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2%EF%B8%8F%E2%83%A3-%F0%9F%94%B4-CVE-2026-147577-%E2%80%94-Fortinet-FortiAnalyzer-FortiManager-%E8%AE%A4%E8%AF%81%E4%B8%8D%E5%BD%93"><span class="nav-number">2.2.</span> <span class="nav-text">2️⃣ 🔴 CVE-2026-147577 — Fortinet FortiAnalyzer &#x2F; FortiManager 认证不当</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#3%EF%B8%8F%E2%83%A3-%F0%9F%94%B4-CVE-2026-0342-%E2%80%94-Palo-Alto-PAN-OS-SAML-%E7%AD%BE%E5%90%8D%E6%A0%A1%E9%AA%8C%E4%B8%8D%E5%BD%93"><span class="nav-number">2.3.</span> <span class="nav-text">3️⃣ 🔴 CVE-2026-0342 — Palo Alto PAN-OS SAML 签名校验不当</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#4%EF%B8%8F%E2%83%A3-%F0%9F%94%B4-CVE-2026-142748-%E2%80%94-Microsoft-NET-Framework-%E4%BB%A3%E7%A0%81%E6%B3%A8%E5%85%A5%EF%BC%88%E5%B7%B2%E8%A2%AB%E5%8B%92%E7%B4%A2%E5%88%A9%E7%94%A8%EF%BC%89"><span class="nav-number">2.4.</span> <span class="nav-text">4️⃣ 🔴 CVE-2026-142748 — Microsoft .NET Framework 代码注入（已被勒索利用）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#5%EF%B8%8F%E2%83%A3-%F0%9F%94%B4-CVE-2026-145717-%E2%80%94-F5-BIG-IP-APM-%E5%8A%A8%E6%80%81%E6%B1%82%E5%80%BC%E6%B3%A8%E5%85%A5"><span class="nav-number">2.5.</span> <span class="nav-text">5️⃣ 🔴 CVE-2026-145717 — F5 BIG-IP APM 动态求值注入</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#6%EF%B8%8F%E2%83%A3-%F0%9F%94%B4-CVE-2026-105519-%E2%80%94-Windows-IIS-%E8%B7%AF%E5%BE%84%E7%AD%89%E4%BB%B7%E8%A7%A3%E6%9E%90"><span class="nav-number">2.6.</span> <span class="nav-text">6️⃣ 🔴 CVE-2026-105519 — Windows &#x2F; IIS 路径等价解析</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#7%EF%B8%8F%E2%83%A3-%F0%9F%94%B4-CVE-2026-145693-%E2%80%94-Microsoft-Exchange-OWA-%E5%8F%8D%E5%B0%84%E5%9E%8B-XSS"><span class="nav-number">2.7.</span> <span class="nav-text">7️⃣ 🔴 CVE-2026-145693 — Microsoft Exchange OWA 反射型 XSS</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#8%EF%B8%8F%E2%83%A3-%E2%9A%A1-%E5%85%B6%E4%BD%99%E8%BF%91%E6%9C%9F-KEV%EF%BC%88%E7%AE%80%E8%BF%B0%EF%BC%89"><span class="nav-number">2.8.</span> <span class="nav-text">8️⃣ ⚡ 其余近期 KEV（简述）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E3%80%81%E6%9C%AC%E5%91%A8-Critical%EF%BC%88CVSS-%E2%89%A5-9-5%EF%BC%8C%E6%9A%82%E6%9C%AA%E8%A7%81%E5%9C%A8%E9%87%8E%E5%88%A9%E7%94%A8%EF%BC%89"><span class="nav-number">3.</span> <span class="nav-text">二、本周 Critical（CVSS ≥ 9.5，暂未见在野利用）</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E3%80%81GitHub-Advisory-%E4%BB%8A%E6%97%A5%E6%96%B0%E5%8F%91%EF%BC%882026-12-11%EF%BC%89"><span class="nav-number">4.</span> <span class="nav-text">三、GitHub Advisory 今日新发（2026-12-11）</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E3%80%81%E5%BF%AB%E9%80%9F%E8%A1%8C%E5%8A%A8%E6%B8%85%E5%8D%95"><span class="nav-number">5.</span> <span class="nav-text">四、快速行动清单</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%F0%9F%94%B4-%E7%AB%8B%E5%8D%B3%E8%A1%8C%E5%8A%A8"><span class="nav-number">5.1.</span> <span class="nav-text">🔴 立即行动</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%F0%9F%9F%A0-%E5%B0%BD%E5%BF%AB%E5%A4%84%E7%90%86"><span class="nav-number">5.2.</span> <span class="nav-text">🟠 尽快处理</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%F0%9F%9F%A1-%E8%AF%84%E4%BC%B0-%E7%9B%91%E6%8E%A7"><span class="nav-number">5.3.</span> <span class="nav-text">🟡 评估 &amp; 监控</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E3%80%81%E4%B8%80%E4%B8%AA%E8%A7%82%E5%AF%9F%EF%BC%9A%E5%88%86%E6%95%B0%E9%AB%98-%E2%89%A0-%E8%AF%A5%E5%85%88%E4%BF%AE"><span class="nav-number">6.</span> <span class="nav-text">五、一个观察：分数高 ≠ 该先修</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%AD%E3%80%81%E8%AE%A2%E9%98%85%E4%B8%8E%E5%85%B3%E6%B3%A8"><span class="nav-number">7.</span> <span class="nav-text">六、订阅与关注</span></a></li></ol></div>
+      </div>
+      <!--/noindex-->
+
+      <div class="site-overview-wrap sidebar-panel">
+        <div class="site-author motion-element" itemprop="author" itemscope itemtype="http://schema.org/Person">
+    <img class="site-author-image" itemprop="image" alt="Xioku"
+      src="/images/avatar-192.jpg">
+  <p class="site-author-name" itemprop="name">Xioku</p>
+  <div class="site-description" itemprop="description">专注于网络安全、考研专业课与技术学习笔记。</div>
+</div>
+<div class="site-state-wrap motion-element">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+          <a href="/archives/">
+        
+          <span class="site-state-item-count">18</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+            <a href="/categories/">
+          
+        <span class="site-state-item-count">5</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+            <a href="/tags/">
+          
+        <span class="site-state-item-count">43</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+  <div class="links-of-author motion-element">
+      <span class="links-of-author-item">
+        <a href="/atom.xml" title="RSS → &#x2F;atom.xml"><i class="fa fa-rss fa-fw"></i>RSS</a>
+      </span>
+  </div>
+
+
+
+      </div>
+        <div class="back-to-top motion-element">
+          <i class="fa fa-arrow-up"></i>
+          <span>0%</span>
+        </div>
+
+    </div>
+  </aside>
+  <div id="sidebar-dimmer"></div>
+
+
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        
+
+        
+
+<div class="copyright">
+  
+  &copy; 2024 – 
+  <span itemprop="copyrightYear">2026</span>
+  <span class="with-love">
+    <i class="fa fa-heart"></i>
+  </span>
+  <span class="author" itemprop="copyrightHolder">Xioku</span>
+</div>
+  <div class="powered-by">由 <a href="https://hexo.io/" class="theme-link" rel="noopener" target="_blank">Hexo</a> & <a href="https://muse.theme-next.org/" class="theme-link" rel="noopener" target="_blank">NexT.Muse</a> 强力驱动
+  </div>
+
+        
+<div class="busuanzi-count">
+  <script data-pjax async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+    <span class="post-meta-item" id="busuanzi_container_site_uv" style="display: none;">
+      <span class="post-meta-item-icon">
+        <i class="fa fa-user"></i>
+      </span>
+      <span class="site-uv" title="总访客量">
+        <span id="busuanzi_value_site_uv"></span>
+      </span>
+    </span>
+    <span class="post-meta-divider">|</span>
+    <span class="post-meta-item" id="busuanzi_container_site_pv" style="display: none;">
+      <span class="post-meta-item-icon">
+        <i class="fa fa-eye"></i>
+      </span>
+      <span class="site-pv" title="总访问量">
+        <span id="busuanzi_value_site_pv"></span>
+      </span>
+    </span>
+</div>
+
+
+
+
+
+
+
+
+      </div>
+    </footer>
+  </div>
+
+  
+  <script color='0,0,255' opacity='0.5' zIndex='-1' count='99' src="/lib/canvas-nest/canvas-nest-nomobile.min.js"></script>
+  <script src="/lib/anime.min.js"></script>
+  <script src="/lib/pjax/pjax.min.js"></script>
+  <script src="/lib/medium-zoom/medium-zoom.min.js"></script>
+  <script src="/lib/lozad/lozad.min.js"></script>
+  <script src="/lib/velocity/velocity.min.js"></script>
+  <script src="/lib/velocity/velocity.ui.min.js"></script>
+
+<script src="/js/utils.js"></script>
+
+<script src="/js/motion.js"></script>
+
+
+<script src="/js/schemes/muse.js"></script>
+
+
+<script src="/js/next-boot.js"></script>
+
+  <script>
+var pjax = new Pjax({
+  selectors: [
+    'head title',
+    '#page-configurations',
+    '.content-wrap',
+    '.post-toc-wrap',
+    '.languages',
+    '#pjax'
+  ],
+  switches: {
+    '.post-toc-wrap': Pjax.switches.innerHTML
+  },
+  analytics: false,
+  cacheBust: false,
+  scrollTo : !CONFIG.bookmark.enable
+});
+
+window.addEventListener('pjax:success', () => {
+  document.querySelectorAll('script[data-pjax], script#page-configurations, #pjax script').forEach(element => {
+    var code = element.text || element.textContent || element.innerHTML || '';
+    var parent = element.parentNode;
+    parent.removeChild(element);
+    var script = document.createElement('script');
+    if (element.id) {
+      script.id = element.id;
+    }
+    if (element.className) {
+      script.className = element.className;
+    }
+    if (element.type) {
+      script.type = element.type;
+    }
+    if (element.src) {
+      script.src = element.src;
+      // Force synchronous loading of peripheral JS.
+      script.async = false;
+    }
+    if (element.dataset.pjax !== undefined) {
+      script.dataset.pjax = '';
+    }
+    if (code !== '') {
+      script.appendChild(document.createTextNode(code));
+    }
+    parent.appendChild(script);
+  });
+  NexT.boot.refresh();
+  // Define Motion Sequence & Bootstrap Motion.
+  if (CONFIG.motion.enable) {
+    NexT.motion.integrator
+      .init()
+      .add(NexT.motion.middleWares.subMenu)
+      .add(NexT.motion.middleWares.postList)
+      .bootstrap();
+  }
+  NexT.utils.updateSidebarPosition();
+});
+</script>
+
+
+
+
+  
+
+
+
+
+  
+<script src="/js/local-search.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <div id="pjax">
+  
+
+  
+
+    </div>
+<!-- hexo injector body_end start --><nav class="mobile-tabbar" aria-label="页面导航">
+<a href="/" data-tab="home"><i class="fa fa-home"></i><span>首页</span></a>
+<a href="/papers/" data-tab="papers"><i class="fa fa-book"></i><span>真题</span></a>
+<a href="/notes/" data-tab="notes"><i class="fa fa-pencil-alt"></i><span>笔记</span></a>
+<button type="button" data-tab="search"><i class="fa fa-search"></i><span>搜索</span></button>
+<button type="button" data-tab="theme"><i class="fa fa-adjust"></i><span>夜间</span></button>
+</nav>
+<script>
+(function () {
+  function each(sel, fn) {
+    Array.prototype.forEach.call(document.querySelectorAll(sel), fn);
+  }
+
+  /* 阅读时长 */
+  function initReadtime() {
+    var body = document.querySelector('.post-body');
+    var target = document.querySelector('[data-readtime]');
+    if (!body || !target) return;
+    var text = (body.innerText || '').replace(/\s/g, '');
+    var mins = Math.max(1, Math.round(text.length / 400));
+    target.innerHTML = '<i class="far fa-clock"></i> 约 ' + mins + ' 分钟';
+  }
+
+  /* 目录滚动高亮 */
+  var tocIO = null;
+  function initTOC() {
+    var links = document.querySelectorAll('.post-toc .nav-link');
+    if (!links.length) return;
+    var map = {};
+    Array.prototype.forEach.call(links, function (a) {
+      var href = a.getAttribute('href') || '';
+      if (href.charAt(0) === '#') {
+        try { map[decodeURIComponent(href.slice(1))] = a; } catch (e) {}
+      }
+    });
+    var heads = Array.prototype.slice.call(
+      document.querySelectorAll('.post-body h2[id], .post-body h3[id], .post-body h4[id]')
+    );
+    if (!heads.length) return;
+
+    function activate(id) {
+      Array.prototype.forEach.call(document.querySelectorAll('.post-toc .nav-link.active'), function (a) {
+        a.classList.remove('active');
+      });
+      if (map[id]) map[id].classList.add('active');
+    }
+    function pick() {
+      var idx = -1;
+      for (var i = 0; i < heads.length; i++) {
+        if (heads[i].getBoundingClientRect().top <= 100) idx = i;
+        else break;
+      }
+      // 往回找最近的、在目录里存在的标题
+      while (idx >= 0 && !map[heads[idx].id]) idx--;
+      if (idx >= 0) activate(heads[idx].id);
+    }
+
+    if (tocIO) tocIO.disconnect();
+    if ('IntersectionObserver' in window) {
+      tocIO = new IntersectionObserver(pick, { rootMargin: '-80px 0px -70% 0px', threshold: [0, 1] });
+      heads.forEach(function (h) { tocIO.observe(h); });
+    }
+    if (window.__tocScroll) {
+      window.removeEventListener('scroll', window.__tocScroll);
+      document.removeEventListener('scroll', window.__tocScroll, true);
+    }
+    window.__tocScroll = function () {
+      if (!window.__tocRaf) {
+        window.__tocRaf = requestAnimationFrame(function () { window.__tocRaf = null; pick(); });
+      }
+      clearTimeout(window.__tocTimer);
+      window.__tocTimer = setTimeout(pick, 220);
+    };
+    window.addEventListener('scroll', window.__tocScroll, { passive: true });
+    document.addEventListener('scroll', window.__tocScroll, { passive: true, capture: true });
+    window.addEventListener('load', function () { setTimeout(pick, 400); });
+    pick();
+  }
+
+  /* 统一的复制实现：clipboard 失败时回退 */
+  function copyText(text, done) {
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      done();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else {
+      fallback();
+    }
+  }
+
+  /* 代码复制 */
+  function initCopy() {
+    each('.highlight', function (block) {
+      if (block.dataset.copyReady) return;
+      block.dataset.copyReady = '1';
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'code-copy';
+      btn.textContent = '复制';
+      btn.setAttribute('aria-label', '复制代码');
+      btn.addEventListener('click', function () {
+        var codeEl = block.querySelector('td.code pre') || block.querySelector('pre');
+        var text = codeEl ? codeEl.innerText : '';
+        var done = function () {
+          btn.textContent = '已复制';
+          btn.classList.add('done');
+          setTimeout(function () { btn.textContent = '复制'; btn.classList.remove('done'); }, 1600);
+        };
+        copyText(text, done);
+      });
+      block.appendChild(btn);
+    });
+  }
+
+  /* 提取码复制 */
+  function initCodeCopy() {
+    each('.copy-code', function (btn) {
+      if (btn.dataset.copyReady) return;
+      btn.dataset.copyReady = '1';
+      btn.addEventListener('click', function () {
+        var code = btn.getAttribute('data-code') || '';
+        var done = function () {
+          btn.textContent = '已复制';
+          btn.classList.add('done');
+          setTimeout(function () { btn.textContent = '复制'; btn.classList.remove('done'); }, 1600);
+        };
+        copyText(code, done);
+      });
+    });
+  }
+
+  /* 分类配色 */
+  function initCats() {
+    each('a[href*="/categories/"], .category-list-link', function (a) {
+      if (a.dataset.cat) return;
+      var name = (a.textContent || '').replace(/\s+/g, ' ').trim();
+      if (name) a.dataset.cat = name;
+    });
+  }
+
+  /* 移动端底栏 */
+  function initTabbar() {
+    var bar = document.querySelector('.mobile-tabbar');
+    if (!bar) return;
+    var path = location.pathname;
+    var active = 'home';
+    if (path.indexOf('/papers') === 0) active = 'papers';
+    else if (path.indexOf('/notes') === 0) active = 'notes';
+    each('.mobile-tabbar [data-tab]', function (el) {
+      el.classList.toggle('on', el.getAttribute('data-tab') === active);
+    });
+    if (bar.dataset.bound) return;
+    bar.dataset.bound = '1';
+    bar.addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-tab]');
+      if (!btn) return;
+      var tab = btn.getAttribute('data-tab');
+      if (tab === 'search') {
+        e.preventDefault();
+        var trigger = document.querySelector('.popup-trigger');
+        if (trigger) trigger.click();
+      } else if (tab === 'theme') {
+        e.preventDefault();
+        var t = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        if (window.__xiokuApplyTheme) window.__xiokuApplyTheme(t);
+        else document.documentElement.setAttribute('data-theme', t);
+        var menuBtn = document.getElementById('theme-toggle');
+        if (menuBtn) menuBtn.click();
+      }
+    });
+  }
+
+  function initAll() {
+    initReadtime();
+    initTOC();
+    initCopy();
+    initCodeCopy();
+    initCats();
+    initTabbar();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initAll);
+  } else { initAll(); }
+  document.addEventListener('pjax:success', initAll);
+})();
+</script><!-- hexo injector body_end end --></body>
+</html>
+<!-- 已移除点击随机爱心特效（与纸感主题不搭，可从此处恢复） -->
+
+
