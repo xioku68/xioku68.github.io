@@ -4,9 +4,17 @@
   <subtitle>专注于网络安全、考研专业课与技术学习笔记。</subtitle>
   <link href="https://xioku.top/atom.xml" rel="self"/>
   <link href="https://xioku.top/"/>
-  <updated>2026-12-11T11:12:58.836Z</updated>
+  <updated>2026-12-12T03:35:41.757Z</updated>
   <id>https://xioku.top/</id>
   <author><name>Xioku</name></author>
+  <entry>
+    <title>王道《计算机网络》课程：408 网络的免费公开课（附在线播放）</title>
+    <link href="https://xioku.top/2026/12/12/王道计算机网络视频/"/>
+    <id>https://xioku.top/2026/12/12/王道计算机网络视频/</id>
+    <published>2026-12-12T03:45:00.000Z</published>
+    <updated>2026-12-12T03:35:41.757Z</updated>
+    <summary>王道这套《计算机网络》是官方公开的旧版考点讲解，一共 94 个分 P，从体系结构讲到应用层。复习的时候我拿它当第二遍：先看自己的笔记，再用视频补没想明白的地方。</summary>
+  </entry>
   <entry>
     <title>漏洞简报（2026-12-11）：Kubeflow 跨租户越权与 OmniRoute 未认证 RCE</title>
     <link href="https://xioku.top/2026/12/11/漏洞简报/"/>

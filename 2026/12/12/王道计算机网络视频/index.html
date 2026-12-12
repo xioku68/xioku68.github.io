@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=2">
+<meta name="theme-color" content="#222">
+<meta name="generator" content="Hexo 7.1.1">
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+<link rel="stylesheet" href="/lib/font-awesome/css/all.min.css">
+  <link rel="stylesheet" href="/lib/pace/pace-theme-minimal.min.css">
+  <script src="/lib/pace/pace.min.js"></script>
+
+<script id="hexo-configurations">
+    var NexT = window.NexT || {};
+    var CONFIG = {"hostname":"xioku.top","root":"/","scheme":"Muse","version":"7.8.0","exturl":false,"sidebar":{"position":"left","display":"post","padding":18,"offset":12,"onmobile":false},"copycode":{"enable":false,"show_result":false,"style":null},"back2top":{"enable":true,"sidebar":true,"scrollpercent":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"fancybox":false,"mediumzoom":true,"lazyload":true,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"algolia":{"hits":{"per_page":10},"labels":{"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}},"localsearch":{"enable":true,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false},"motion":{"enable":true,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}},"path":"search.xml"};
+  </script>
+
+  <meta name="description" content="王道这套《计算机网络》是官方公开的旧版考点讲解，一共 94 个分 P，从体系结构讲到应用层。复习的时候我拿它当第二遍：先看自己的笔记，再用视频补没想明白的地方。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="王道《计算机网络》课程：408 网络的免费公开课（附在线播放）">
+<meta property="og:url" content="https://xioku.top/2026/12/12/%E7%8E%8B%E9%81%93%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C%E8%A7%86%E9%A2%91/index.html">
+<meta property="og:site_name" content="xiokuの小さな世界">
+<meta property="og:description" content="王道这套《计算机网络》是官方公开的旧版考点讲解，一共 94 个分 P，从体系结构讲到应用层。复习的时候我拿它当第二遍：先看自己的笔记，再用视频补没想明白的地方。">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-12-12T03:45:00.000Z">
+<meta property="article:modified_time" content="2026-12-12T03:35:41.757Z">
+<meta property="article:author" content="Xioku">
+<meta property="article:tag" content="408">
+<meta property="article:tag" content="计算机网络">
+<meta property="article:tag" content="王道">
+<meta property="article:tag" content="视频">
+<meta name="twitter:card" content="summary">
+
+<link rel="canonical" href="https://xioku.top/2026/12/12/%E7%8E%8B%E9%81%93%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C%E8%A7%86%E9%A2%91/">
+
+
+<script id="page-configurations">
+  // https://hexo.io/docs/variables.html
+  CONFIG.page = {
+    sidebar: "",
+    isHome : false,
+    isPost : true,
+    lang   : 'zh-CN'
+  };
+</script>
+
+  <title>王道《计算机网络》课程：408 网络的免费公开课（附在线播放） | xiokuの小さな世界</title>
+  
+
+
+
+
+
+
+  <noscript>
+  <style>
+  .use-motion .brand,
+  .use-motion .menu-item,
+  .sidebar-inner,
+  .use-motion .post-block,
+  .use-motion .pagination,
+  .use-motion .comments,
+  .use-motion .post-header,
+  .use-motion .post-body,
+  .use-motion .collection-header { opacity: initial; }
+
+  .use-motion .site-title,
+  .use-motion .site-subtitle {
+    opacity: initial;
+    top: initial;
+  }
+
+  .use-motion .logo-line-before i { left: initial; }
+  .use-motion .logo-line-after i { right: initial; }
+  </style>
+</noscript>
+
+<!-- hexo injector head_end start --><meta name="color-scheme" content="light dark">
+<script>
+(function () {
+  var KEY = 'xioku-theme';
+  var root = document.documentElement;
+  function apply(t) { root.setAttribute('data-theme', t); }
+  var saved = null;
+  try { saved = localStorage.getItem(KEY); } catch (e) {}
+  var dark = saved ? saved === 'dark' : !!(window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
+  apply(dark ? 'dark' : 'light');
+  window.__xiokuApplyTheme = function (t) {
+    apply(t);
+    try { localStorage.setItem(KEY, t); } catch (e) {}
+  };
+  function bind() {
+    var btn = document.getElementById('theme-toggle');
+    if (!btn || btn.dataset.bound) return;
+    btn.dataset.bound = '1';
+    function label() {
+      var isDark = root.getAttribute('data-theme') === 'dark';
+      btn.innerHTML = '<i class="fa fa-adjust fa-fw"></i>' + (isDark ? '白天' : '夜间');
+      btn.setAttribute('aria-label', isDark ? '切换到浅色' : '切换到深色');
+    }
+    label();
+    btn.addEventListener('click', function (e) {
+      e.preventDefault();
+      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      window.__xiokuApplyTheme(next);
+      label();
+    });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bind);
+  } else { bind(); }
+})();
+</script><!-- hexo injector head_end end --></head>
+
+<body itemscope itemtype="http://schema.org/WebPage">
+  <div class="container use-motion">
+    <div class="headband"></div>
+
+    <header class="header" itemscope itemtype="http://schema.org/WPHeader">
+      <div class="header-inner"><div class="site-brand-container">
+  <div class="site-nav-toggle">
+    <div class="toggle" aria-label="切换导航栏">
+      <span class="toggle-line toggle-line-first"></span>
+      <span class="toggle-line toggle-line-middle"></span>
+      <span class="toggle-line toggle-line-last"></span>
+    </div>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <span class="logo-line-before"><i></i></span>
+      <h1 class="site-title">xiokuの小さな世界</h1>
+      <span class="logo-line-after"><i></i></span>
+    </a>
+      <p class="site-subtitle" itemprop="description">xioku的小破站</p>
+  </div>
+
+  <div class="site-nav-right">
+    <div class="toggle popup-trigger">
+        <i class="fa fa-search fa-fw fa-lg"></i>
+    </div>
+  </div>
+</div>
+
+
+
+
+<nav class="site-nav">
+  <ul id="menu" class="main-menu menu">
+        <li class="menu-item menu-item-home">
+
+    <a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a>
+
+  </li>
+        <li class="menu-item menu-item-about">
+
+    <a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>关于</a>
+
+  </li>
+        <li class="menu-item menu-item-tags">
+
+    <a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a>
+
+  </li>
+        <li class="menu-item menu-item-categories">
+
+    <a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类</a>
+
+  </li>
+        <li class="menu-item menu-item-archives">
+
+    <a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a>
+
+  </li>
+        <li class="menu-item menu-item-papers">
+
+    <a href="/papers/" rel="section"><i class="fa fa-book fa-fw"></i>真题</a>
+
+  </li>
+        <li class="menu-item menu-item-resources">
+
+    <a href="/resources/" rel="section"><i class="fa fa-download fa-fw"></i>资源</a>
+
+  </li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  <div class="search-pop-overlay">
+    <div class="popup search-popup">
+        <div class="search-header">
+  <span class="search-icon">
+    <i class="fa fa-search"></i>
+  </span>
+  <div class="search-input-container">
+    <input autocomplete="off" autocapitalize="off"
+           placeholder="搜索..." spellcheck="false"
+           type="search" class="search-input">
+  </div>
+  <span class="popup-btn-close">
+    <i class="fa fa-times-circle"></i>
+  </span>
+</div>
+<div id="search-result">
+  <div id="no-result">
+    <i class="fa fa-spinner fa-pulse fa-5x fa-fw"></i>
+  </div>
+</div>
+
+    </div>
+  </div>
+
+</div>
+    </header>
+
+    
+
+
+    <main class="main">
+      <div class="main-inner">
+        <div class="content-wrap">
+          
+
+          <div class="content post posts-expand">
+            
+
+    
+  
+  
+  <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://xioku.top/2026/12/12/%E7%8E%8B%E9%81%93%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C%E8%A7%86%E9%A2%91/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar-192.jpg">
+      <meta itemprop="name" content="Xioku">
+      <meta itemprop="description" content="专注于网络安全、考研专业课与技术学习笔记。">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="xiokuの小さな世界">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          王道《计算机网络》课程：408 网络的免费公开课（附在线播放）
+        </h1>
+
+        <div class="post-meta">
+            <span class="post-meta-item">
+              <span class="post-meta-item-icon">
+                <i class="far fa-calendar"></i>
+              </span>
+              <span class="post-meta-item-text">发表于</span>
+              
+
+              <time title="创建时间：2026-12-12 11:45:00 / 修改时间：11:35:41" itemprop="dateCreated datePublished" datetime="2026-12-12T11:45:00+08:00">2026-12-12</time>
+            </span>
+            <span class="post-meta-item">
+              <span class="post-meta-item-icon">
+                <i class="far fa-folder"></i>
+              </span>
+              <span class="post-meta-item-text">分类于</span>
+                <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+                  <a href="/categories/%E8%80%83%E7%A0%94/" itemprop="url" rel="index"><span itemprop="name">考研</span></a>
+                </span>
+            </span>
+
+          
+            <span class="post-meta-item" title="阅读次数" id="busuanzi_container_page_pv" style="display: none;">
+              <span class="post-meta-item-icon">
+                <i class="fa fa-eye"></i>
+              </span>
+              <span class="post-meta-item-text">阅读次数：</span>
+              <span id="busuanzi_value_page_pv"></span>
+            </span>
+
+        <span class="post-meta-item post-readtime" data-readtime="1"><i class="far fa-clock"></i> 约 -- 分钟</span></div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+
+      
+        <p>王道这套《计算机网络》是官方公开的旧版考点讲解，一共 94 个分 P，从体系结构讲到应用层。复习的时候我拿它当第二遍：先看自己的笔记，再用视频补没想明白的地方。</p>
+<span id="more"></span>
+
+<h2 id="用它复习的顺序"><a href="#用它复习的顺序" class="headerlink" title="用它复习的顺序"></a>用它复习的顺序</h2><p>不建议从头到尾顺播，太长，容易变成”看完就忘”。</p>
+<p>先翻一遍自己的笔记（<a href="/2026/07/12/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C/">计算机网络笔记</a>），把不确定的章节记下来，只挑这些 P 看。传输层和网络层值得完整看一遍：拥塞控制那几张图、TCP 状态迁移、路由算法，视频里的推导比笔记直观。数据链路层可以开 1.5 倍速，帧格式、CSMA&#x2F;CD 这些记住结论就够，细节做题时再回头补。</p>
+<p>每看完一章就去做对应的真题，别攒到最后。题目错了再回视频找那一段，比重看一遍效率高。</p>
+<h2 id="配套的东西"><a href="#配套的东西" class="headerlink" title="配套的东西"></a>配套的东西</h2><ul>
+<li><a href="/2026/07/12/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C/">408 &#x2F; 893 计算机网络笔记</a>：六章考点、协议对比和计算题</li>
+<li><a href="/2026/12/06/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C%E8%83%8C%E8%AF%B5%E7%AC%94%E8%AE%B0/">西电 893 计算机网络背诵笔记</a>：123 道简答 + 251 条填空，适合考前</li>
+<li>其他科目的资料在 <a href="/notes/">&#x2F;notes&#x2F;</a></li>
+</ul>
+<h2 id="在线播放"><a href="#在线播放" class="headerlink" title="在线播放"></a>在线播放</h2><p>视频是 B 站的，版权归王道计算机教育，这里只嵌了播放器，没有搬运。播放器里可以切分 P，手机上看着小的话点下面的链接去 B 站。</p>
+<div class="video-embed">
+  <iframe src="//player.bilibili.com/player.html?bvid=BV19E411D78Q&page=1&high_quality=1&danmaku=0"
+          allowfullscreen="allowfullscreen" scrolling="no" frameborder="0"
+          title="王道计算机考研 计算机网络"></iframe>
+</div>
+
+<p class="video-embed-tip">共 94 个分 P，播放器内可切换；看不清可以 <a href="https://www.bilibili.com/video/BV19E411D78Q/" target="_blank" rel="noopener">去 B 站看</a>。</p>
+
+    </div>
+
+    
+    
+    
+
+      <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/408/" rel="tag"># 408</a>
+              <a href="/tags/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C/" rel="tag"># 计算机网络</a>
+              <a href="/tags/%E7%8E%8B%E9%81%93/" rel="tag"># 王道</a>
+              <a href="/tags/%E8%A7%86%E9%A2%91/" rel="tag"># 视频</a>
+          </div>
+
+        
+
+
+        
+    <div class="post-nav">
+      <div class="post-nav-item">
+    <a href="/2026/12/11/%E6%BC%8F%E6%B4%9E%E7%AE%80%E6%8A%A5/" rel="prev" title="漏洞简报（2026-12-11）：Kubeflow 跨租户越权与 OmniRoute 未认证 RCE">
+      <i class="fa fa-chevron-left"></i> 漏洞简报（2026-12-11）：Kubeflow 跨租户越权与 OmniRoute 未认证 RCE
+    </a></div>
+      <div class="post-nav-item"></div>
+    </div>
+      </footer>
+    
+  <div class="post-comments" id="comments"><div class="ct-title">评论</div><script src="https://giscus.app/client.js" data-repo="xioku68/xioku68.github.io" data-repo-id="R_kgDOLM53zw" data-category="Announcements" data-category-id="DIC_kwDOLM53z84DMzVW" data-mapping="pathname" data-strict="0" data-reactions-enabled="1" data-emit-metadata="0" data-input-position="bottom" data-theme="preferred_color_scheme" data-lang="zh-CN" data-loading="lazy" crossorigin="anonymous" async></script></div></article>
+  
+  
+  
+
+
+
+          </div>
+          
+
+<script>
+  window.addEventListener('tabs:register', () => {
+    let { activeClass } = CONFIG.comments;
+    if (CONFIG.comments.storage) {
+      activeClass = localStorage.getItem('comments_active') || activeClass;
+    }
+    if (activeClass) {
+      let activeTab = document.querySelector(`a[href="#comment-${activeClass}"]`);
+      if (activeTab) {
+        activeTab.click();
+      }
+    }
+  });
+  if (CONFIG.comments.storage) {
+    window.addEventListener('tabs:click', event => {
+      if (!event.target.matches('.tabs-comment .tab-content .tab-pane')) return;
+      let commentClass = event.target.classList[1];
+      localStorage.setItem('comments_active', commentClass);
+    });
+  }
+</script>
+
+        </div>
+          
+  
+  <div class="toggle sidebar-toggle">
+    <span class="toggle-line toggle-line-first"></span>
+    <span class="toggle-line toggle-line-middle"></span>
+    <span class="toggle-line toggle-line-last"></span>
+  </div>
+
+  <aside class="sidebar">
+    <div class="sidebar-inner">
+
+      <ul class="sidebar-nav motion-element">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <!--noindex-->
+      <div class="post-toc-wrap sidebar-panel">
+          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%94%A8%E5%AE%83%E5%A4%8D%E4%B9%A0%E7%9A%84%E9%A1%BA%E5%BA%8F"><span class="nav-number">1.</span> <span class="nav-text">用它复习的顺序</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E9%85%8D%E5%A5%97%E7%9A%84%E4%B8%9C%E8%A5%BF"><span class="nav-number">2.</span> <span class="nav-text">配套的东西</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9C%A8%E7%BA%BF%E6%92%AD%E6%94%BE"><span class="nav-number">3.</span> <span class="nav-text">在线播放</span></a></li></ol></div>
+      </div>
+      <!--/noindex-->
+
+      <div class="site-overview-wrap sidebar-panel">
+        <div class="site-author motion-element" itemprop="author" itemscope itemtype="http://schema.org/Person">
+    <img class="site-author-image" itemprop="image" alt="Xioku"
+      src="/images/avatar-192.jpg">
+  <p class="site-author-name" itemprop="name">Xioku</p>
+  <div class="site-description" itemprop="description">专注于网络安全、考研专业课与技术学习笔记。</div>
+</div>
+<div class="site-state-wrap motion-element">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+          <a href="/archives/">
+        
+          <span class="site-state-item-count">19</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+            <a href="/categories/">
+          
+        <span class="site-state-item-count">5</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+            <a href="/tags/">
+          
+        <span class="site-state-item-count">45</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+  <div class="links-of-author motion-element">
+      <span class="links-of-author-item">
+        <a href="/atom.xml" title="RSS → &#x2F;atom.xml"><i class="fa fa-rss fa-fw"></i>RSS</a>
+      </span>
+  </div>
+
+
+
+      </div>
+        <div class="back-to-top motion-element">
+          <i class="fa fa-arrow-up"></i>
+          <span>0%</span>
+        </div>
+
+    </div>
+  </aside>
+  <div id="sidebar-dimmer"></div>
+
+
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        
+
+        
+
+<div class="copyright">
+  
+  &copy; 2024 – 
+  <span itemprop="copyrightYear">2026</span>
+  <span class="with-love">
+    <i class="fa fa-heart"></i>
+  </span>
+  <span class="author" itemprop="copyrightHolder">Xioku</span>
+</div>
+  <div class="powered-by">由 <a href="https://hexo.io/" class="theme-link" rel="noopener" target="_blank">Hexo</a> & <a href="https://muse.theme-next.org/" class="theme-link" rel="noopener" target="_blank">NexT.Muse</a> 强力驱动
+  </div>
+
+        
+<div class="busuanzi-count">
+  <script data-pjax async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+    <span class="post-meta-item" id="busuanzi_container_site_uv" style="display: none;">
+      <span class="post-meta-item-icon">
+        <i class="fa fa-user"></i>
+      </span>
+      <span class="site-uv" title="总访客量">
+        <span id="busuanzi_value_site_uv"></span>
+      </span>
+    </span>
+    <span class="post-meta-divider">|</span>
+    <span class="post-meta-item" id="busuanzi_container_site_pv" style="display: none;">
+      <span class="post-meta-item-icon">
+        <i class="fa fa-eye"></i>
+      </span>
+      <span class="site-pv" title="总访问量">
+        <span id="busuanzi_value_site_pv"></span>
+      </span>
+    </span>
+</div>
+
+
+
+
+
+
+
+
+      </div>
+    </footer>
+  </div>
+
+  
+  <script color='0,0,255' opacity='0.5' zIndex='-1' count='99' src="/lib/canvas-nest/canvas-nest-nomobile.min.js"></script>
+  <script src="/lib/anime.min.js"></script>
+  <script src="/lib/pjax/pjax.min.js"></script>
+  <script src="/lib/medium-zoom/medium-zoom.min.js"></script>
+  <script src="/lib/lozad/lozad.min.js"></script>
+  <script src="/lib/velocity/velocity.min.js"></script>
+  <script src="/lib/velocity/velocity.ui.min.js"></script>
+
+<script src="/js/utils.js"></script>
+
+<script src="/js/motion.js"></script>
+
+
+<script src="/js/schemes/muse.js"></script>
+
+
+<script src="/js/next-boot.js"></script>
+
+  <script>
+var pjax = new Pjax({
+  selectors: [
+    'head title',
+    '#page-configurations',
+    '.content-wrap',
+    '.post-toc-wrap',
+    '.languages',
+    '#pjax'
+  ],
+  switches: {
+    '.post-toc-wrap': Pjax.switches.innerHTML
+  },
+  analytics: false,
+  cacheBust: false,
+  scrollTo : !CONFIG.bookmark.enable
+});
+
+window.addEventListener('pjax:success', () => {
+  document.querySelectorAll('script[data-pjax], script#page-configurations, #pjax script').forEach(element => {
+    var code = element.text || element.textContent || element.innerHTML || '';
+    var parent = element.parentNode;
+    parent.removeChild(element);
+    var script = document.createElement('script');
+    if (element.id) {
+      script.id = element.id;
+    }
+    if (element.className) {
+      script.className = element.className;
+    }
+    if (element.type) {
+      script.type = element.type;
+    }
+    if (element.src) {
+      script.src = element.src;
+      // Force synchronous loading of peripheral JS.
+      script.async = false;
+    }
+    if (element.dataset.pjax !== undefined) {
+      script.dataset.pjax = '';
+    }
+    if (code !== '') {
+      script.appendChild(document.createTextNode(code));
+    }
+    parent.appendChild(script);
+  });
+  NexT.boot.refresh();
+  // Define Motion Sequence & Bootstrap Motion.
+  if (CONFIG.motion.enable) {
+    NexT.motion.integrator
+      .init()
+      .add(NexT.motion.middleWares.subMenu)
+      .add(NexT.motion.middleWares.postList)
+      .bootstrap();
+  }
+  NexT.utils.updateSidebarPosition();
+});
+</script>
+
+
+
+
+  
+
+
+
+
+  
+<script src="/js/local-search.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <div id="pjax">
+  
+
+  
+
+    </div>
+<!-- hexo injector body_end start --><nav class="mobile-tabbar" aria-label="页面导航">
+<a href="/" data-tab="home"><i class="fa fa-home"></i><span>首页</span></a>
+<a href="/papers/" data-tab="papers"><i class="fa fa-book"></i><span>真题</span></a>
+<a href="/notes/" data-tab="notes"><i class="fa fa-pencil-alt"></i><span>笔记</span></a>
+<button type="button" data-tab="search"><i class="fa fa-search"></i><span>搜索</span></button>
+<button type="button" data-tab="theme"><i class="fa fa-adjust"></i><span>夜间</span></button>
+</nav>
+<script>
+(function () {
+  function each(sel, fn) {
+    Array.prototype.forEach.call(document.querySelectorAll(sel), fn);
+  }
+
+  /* 阅读时长 */
+  function initReadtime() {
+    var body = document.querySelector('.post-body');
+    var target = document.querySelector('[data-readtime]');
+    if (!body || !target) return;
+    var text = (body.innerText || '').replace(/\s/g, '');
+    var mins = Math.max(1, Math.round(text.length / 400));
+    target.innerHTML = '<i class="far fa-clock"></i> 约 ' + mins + ' 分钟';
+  }
+
+  /* 目录滚动高亮 */
+  var tocIO = null;
+  function initTOC() {
+    var links = document.querySelectorAll('.post-toc .nav-link');
+    if (!links.length) return;
+    var map = {};
+    Array.prototype.forEach.call(links, function (a) {
+      var href = a.getAttribute('href') || '';
+      if (href.charAt(0) === '#') {
+        try { map[decodeURIComponent(href.slice(1))] = a; } catch (e) {}
+      }
+    });
+    var heads = Array.prototype.slice.call(
+      document.querySelectorAll('.post-body h2[id], .post-body h3[id], .post-body h4[id]')
+    );
+    if (!heads.length) return;
+
+    function activate(id) {
+      Array.prototype.forEach.call(document.querySelectorAll('.post-toc .nav-link.active'), function (a) {
+        a.classList.remove('active');
+      });
+      if (map[id]) map[id].classList.add('active');
+    }
+    function pick() {
+      var idx = -1;
+      for (var i = 0; i < heads.length; i++) {
+        if (heads[i].getBoundingClientRect().top <= 100) idx = i;
+        else break;
+      }
+      // 往回找最近的、在目录里存在的标题
+      while (idx >= 0 && !map[heads[idx].id]) idx--;
+      if (idx >= 0) activate(heads[idx].id);
+    }
+
+    if (tocIO) tocIO.disconnect();
+    if ('IntersectionObserver' in window) {
+      tocIO = new IntersectionObserver(pick, { rootMargin: '-80px 0px -70% 0px', threshold: [0, 1] });
+      heads.forEach(function (h) { tocIO.observe(h); });
+    }
+    if (window.__tocScroll) {
+      window.removeEventListener('scroll', window.__tocScroll);
+      document.removeEventListener('scroll', window.__tocScroll, true);
+    }
+    window.__tocScroll = function () {
+      if (!window.__tocRaf) {
+        window.__tocRaf = requestAnimationFrame(function () { window.__tocRaf = null; pick(); });
+      }
+      clearTimeout(window.__tocTimer);
+      window.__tocTimer = setTimeout(pick, 220);
+    };
+    window.addEventListener('scroll', window.__tocScroll, { passive: true });
+    document.addEventListener('scroll', window.__tocScroll, { passive: true, capture: true });
+    window.addEventListener('load', function () { setTimeout(pick, 400); });
+    pick();
+  }
+
+  /* 统一的复制实现：clipboard 失败时回退 */
+  function copyText(text, done) {
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      done();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else {
+      fallback();
+    }
+  }
+
+  /* 代码复制 */
+  function initCopy() {
+    each('.highlight', function (block) {
+      if (block.dataset.copyReady) return;
+      block.dataset.copyReady = '1';
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'code-copy';
+      btn.textContent = '复制';
+      btn.setAttribute('aria-label', '复制代码');
+      btn.addEventListener('click', function () {
+        var codeEl = block.querySelector('td.code pre') || block.querySelector('pre');
+        var text = codeEl ? codeEl.innerText : '';
+        var done = function () {
+          btn.textContent = '已复制';
+          btn.classList.add('done');
+          setTimeout(function () { btn.textContent = '复制'; btn.classList.remove('done'); }, 1600);
+        };
+        copyText(text, done);
+      });
+      block.appendChild(btn);
+    });
+  }
+
+  /* 提取码复制 */
+  function initCodeCopy() {
+    each('.copy-code', function (btn) {
+      if (btn.dataset.copyReady) return;
+      btn.dataset.copyReady = '1';
+      btn.addEventListener('click', function () {
+        var code = btn.getAttribute('data-code') || '';
+        var done = function () {
+          btn.textContent = '已复制';
+          btn.classList.add('done');
+          setTimeout(function () { btn.textContent = '复制'; btn.classList.remove('done'); }, 1600);
+        };
+        copyText(code, done);
+      });
+    });
+  }
+
+  /* 分类配色 */
+  function initCats() {
+    each('a[href*="/categories/"], .category-list-link', function (a) {
+      if (a.dataset.cat) return;
+      var name = (a.textContent || '').replace(/\s+/g, ' ').trim();
+      if (name) a.dataset.cat = name;
+    });
+  }
+
+  /* 移动端底栏 */
+  function initTabbar() {
+    var bar = document.querySelector('.mobile-tabbar');
+    if (!bar) return;
+    var path = location.pathname;
+    var active = 'home';
+    if (path.indexOf('/papers') === 0) active = 'papers';
+    else if (path.indexOf('/notes') === 0) active = 'notes';
+    each('.mobile-tabbar [data-tab]', function (el) {
+      el.classList.toggle('on', el.getAttribute('data-tab') === active);
+    });
+    if (bar.dataset.bound) return;
+    bar.dataset.bound = '1';
+    bar.addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-tab]');
+      if (!btn) return;
+      var tab = btn.getAttribute('data-tab');
+      if (tab === 'search') {
+        e.preventDefault();
+        var trigger = document.querySelector('.popup-trigger');
+        if (trigger) trigger.click();
+      } else if (tab === 'theme') {
+        e.preventDefault();
+        var t = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        if (window.__xiokuApplyTheme) window.__xiokuApplyTheme(t);
+        else document.documentElement.setAttribute('data-theme', t);
+        var menuBtn = document.getElementById('theme-toggle');
+        if (menuBtn) menuBtn.click();
+      }
+    });
+  }
+
+  function initAll() {
+    initReadtime();
+    initTOC();
+    initCopy();
+    initCodeCopy();
+    initCats();
+    initTabbar();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initAll);
+  } else { initAll(); }
+  document.addEventListener('pjax:success', initAll);
+})();
+</script><!-- hexo injector body_end end --></body>
+</html>
+<!-- 已移除点击随机爱心特效（与纸感主题不搭，可从此处恢复） -->
+
+
