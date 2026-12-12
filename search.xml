@@ -3510,39 +3510,6 @@
       </tags>
   </entry>
   <entry>
-    <title>王道《计算机网络》课程：408 网络的免费公开课（附在线播放）</title>
-    <url>//2026/12/12/%E7%8E%8B%E9%81%93%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C%E8%A7%86%E9%A2%91/</url>
-    <content><![CDATA[<p>王道这套《计算机网络》是官方公开的旧版考点讲解，一共 94 个分 P，从体系结构讲到应用层。复习的时候我拿它当第二遍：先看自己的笔记，再用视频补没想明白的地方。</p>
-<span id="more"></span>
-
-<h2 id="用它复习的顺序"><a href="#用它复习的顺序" class="headerlink" title="用它复习的顺序"></a>用它复习的顺序</h2><p>不建议从头到尾顺播，太长，容易变成”看完就忘”。</p>
-<p>先翻一遍自己的笔记（<a href="/2026/07/12/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C/">计算机网络笔记</a>），把不确定的章节记下来，只挑这些 P 看。传输层和网络层值得完整看一遍：拥塞控制那几张图、TCP 状态迁移、路由算法，视频里的推导比笔记直观。数据链路层可以开 1.5 倍速，帧格式、CSMA&#x2F;CD 这些记住结论就够，细节做题时再回头补。</p>
-<p>每看完一章就去做对应的真题，别攒到最后。题目错了再回视频找那一段，比重看一遍效率高。</p>
-<h2 id="配套的东西"><a href="#配套的东西" class="headerlink" title="配套的东西"></a>配套的东西</h2><ul>
-<li><a href="/2026/07/12/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C/">408 &#x2F; 893 计算机网络笔记</a>：六章考点、协议对比和计算题</li>
-<li><a href="/2026/12/06/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C%E8%83%8C%E8%AF%B5%E7%AC%94%E8%AE%B0/">西电 893 计算机网络背诵笔记</a>：123 道简答 + 251 条填空，适合考前</li>
-<li>其他科目的资料在 <a href="/notes/">&#x2F;notes&#x2F;</a></li>
-</ul>
-<h2 id="在线播放"><a href="#在线播放" class="headerlink" title="在线播放"></a>在线播放</h2><p>视频是 B 站的，版权归王道计算机教育，这里只嵌了播放器，没有搬运。播放器里可以切分 P，手机上看着小的话点下面的链接去 B 站。</p>
-<div class="video-embed">
-  <iframe src="//player.bilibili.com/player.html?bvid=BV19E411D78Q&page=1&high_quality=1&danmaku=0"
-          allowfullscreen="allowfullscreen" scrolling="no" frameborder="0"
-          title="王道计算机考研 计算机网络"></iframe>
-</div>
-
-<p class="video-embed-tip">共 94 个分 P，播放器内可切换；看不清可以 <a href="https://www.bilibili.com/video/BV19E411D78Q/" target="_blank" rel="noopener">去 B 站看</a>。</p>
-]]></content>
-      <categories>
-        <category>考研</category>
-      </categories>
-      <tags>
-        <tag>408</tag>
-        <tag>计算机网络</tag>
-        <tag>王道</tag>
-        <tag>视频</tag>
-      </tags>
-  </entry>
-  <entry>
     <title>408 / 893 数据结构笔记（下）：查找、排序与算法设计</title>
     <url>//2026/07/12/%E6%9F%A5%E6%89%BE-%E6%8E%92%E5%BA%8F-%E7%AE%97%E6%B3%95/</url>
     <content><![CDATA[<p>这份笔记整理查找、排序和相关算法：顺序 &#x2F; 折半 &#x2F; 分块查找，BST、AVL、红黑树、B 树与 B+ 树，散列技术，各类内部排序与外部排序，以及分治、动态规划、贪心与背包问题。</p>
