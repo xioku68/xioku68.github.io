@@ -7,7 +7,7 @@
 <title>填空与简答背诵笔记｜西电 893 计算机网络背诵笔记</title>
 <meta name="description" content="408 计算机网络填空与简答背诵笔记：214 条挖空 + 37 道简答，支持遮答案自测、搜索筛选与进度保存。">
 <meta name="theme-color" content="#14615a">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314615a'/%3E%3Cpath d='M18 22h28M18 32h28M18 42h18' stroke='%23fff' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="icon" href="/img/ip/logo/favicon.svg">
 <style>
 :root{
   --bg:#f6f7f4;
@@ -300,6 +300,15 @@ tbody tr:hover{background:color-mix(in srgb,var(--accent-soft) 40%,transparent)}
   .chap-head{break-after:avoid}
   h2,h3{break-after:avoid}
 }
+
+/* ===== 与主站一致的纸感主题（后置覆盖） ===== */
+html[data-theme="light"]{--bg:#faf7f1;--panel:#fffdf8;--panel2:#fbf8f0;--ink:#24211c;--ink2:#5b554b;--muted:#8b8377;--line:#e8e1d5;--accent:#a13b2b;--accent-soft:rgba(161,59,43,.08);--glass:rgba(250,247,241,.9);--shadow:0 1px 2px rgba(36,33,28,.04), 0 14px 40px -30px rgba(36,33,28,.45);}
+html[data-theme="dark"]{--bg:#17140f;--panel:#1e1a14;--panel2:#1a1611;--ink:#efe8db;--ink2:#cbc2b1;--muted:#948a79;--line:#352e25;--accent:#d9715f;--accent-soft:rgba(217,113,95,.12);--glass:rgba(23,20,15,.9);}
+body{background-image:linear-gradient(0deg, rgba(122,92,44,.045) 1px, transparent 1px)!important;background-size:100% 28px!important;}
+html[data-theme="dark"] body{background-image:linear-gradient(0deg, rgba(255,238,205,.045) 1px, transparent 1px)!important;}
+.brand h1,.chap-head h2,.intro h2{font-family:Georgia,"Songti SC","Noto Serif SC","Source Han Serif SC","SimSun",serif!important;letter-spacing:.04em!important;}
+.chap-head h2,.intro h2{font-weight:400!important;}
+
 </style>
 </head>
 <body>
@@ -1129,11 +1138,11 @@ btnMode.addEventListener('click', () => setMode(root.classList.contains('show'))
 function applyTheme(t){
   root.setAttribute('data-theme', t);
   btnTheme.textContent = t === 'dark' ? '☀' : '☾';
-  try { localStorage.setItem('cn-bible-theme', t); } catch(e){}
+  try { localStorage.setItem('xioku-theme', t); } catch(e){}
 }
 let theme = 'light';
 try {
-  theme = localStorage.getItem('cn-bible-theme') ||
+  theme = localStorage.getItem('xioku-theme') ||
     (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
 } catch(e){}
 applyTheme(theme);
