@@ -20,7 +20,7 @@
     <link href="https://xioku.top/2026/12/07/数据结构实验室/"/>
     <id>https://xioku.top/2026/12/07/数据结构实验室/</id>
     <published>2026-12-07T06:10:00.000Z</published>
-    <updated>2026-12-11T11:12:58.525Z</updated>
+    <updated>2026-12-24T17:25:03.449Z</updated>
     <summary>指针、递归、平衡旋转这些东西，看书能看懂，合上书就想象不出来。所以做了这个实验室：每一步同步给出 C 代码、数据结构、变量和调用栈，把「这一行代码到底改了什么」摊开来看。</summary>
   </entry>
   <entry>

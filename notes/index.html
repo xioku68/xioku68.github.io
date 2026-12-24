@@ -31,13 +31,21 @@
   .card p{margin:0;color:var(--muted);font-size:13.5px}
   footer{margin-top:36px;color:var(--muted);font-size:12.5px}
   footer a{color:var(--accent);text-decoration:none}
+  .ip-notes-head{display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .ip-notes-cat{width:128px;height:auto;flex:none;margin:-8px 0 10px}
+  @media (max-width:560px){ .ip-notes-cat{width:92px} }
 </style>
 </head>
 <body>
 <div class="wrap">
   <a class="home" href="/">← 返回博客</a>
-  <h1>笔记</h1>
-  <p class="lead">把复习时整理的资料做成了可以直接翻、可以直接背、也可以动手玩的网页。</p>
+  <div class="ip-notes-head">
+    <div>
+      <h1>笔记</h1>
+      <p class="lead">把复习时整理的资料做成了可以直接翻、可以直接背、也可以动手玩的网页。</p>
+    </div>
+    <img class="ip-notes-cat" src="/img/ip/mascot/state-reading.png" alt="小栖在看书" width="128" height="128" loading="lazy">
+  </div>
   <div class="cards">
     <a class="card" href="/papers/crypto/">
       <h2>密码学知识点清单</h2>

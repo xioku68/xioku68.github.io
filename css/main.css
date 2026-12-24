@@ -1196,7 +1196,7 @@ pre .javascript .function {
 }
 .links-of-author a::before,
 .links-of-author span.exturl::before {
-  background: #e5edd5;
+  background: #ffa654;
   border-radius: 50%;
   content: ' ';
   display: inline-block;
@@ -3515,4 +3515,129 @@ html[data-theme="dark"] .ds-embed-tip {
     margin: 14px 0 8px;
     border-radius: 8px;
   }
+}
+/* ---------- Xioku IP：首页主视觉 ---------- */
+.ip-hero {
+  position: relative;
+  margin: 22px 0 0;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  background: #f8f7f3 url("/img/ip/hero-light.webp") center/cover no-repeat;
+  min-height: 440px;
+  display: flex;
+  align-items: center;
+  box-shadow: 0 1px 2px rgba(24,36,64,0.05), 0 24px 50px -36px rgba(24,36,64,0.55);
+}
+html[data-theme="dark"] .ip-hero {
+  background-color: #1b232a;
+  background-image: url("/img/ip/hero-dark.webp");
+}
+.ip-hero-copy {
+  padding: 40px 42px;
+  max-width: 54%;
+}
+.ip-hero-kicker {
+  font-size: 11px;
+  letter-spacing: 0.26em;
+  color: #345b70;
+  margin-bottom: 14px;
+}
+.ip-hero h1 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 36px;
+  line-height: 1.4;
+  color: #161b20;
+  margin: 0 0 12px;
+  letter-spacing: 0.04em;
+}
+.ip-hero p {
+  font-size: 13.5px;
+  color: #3d4b54;
+  line-height: 1.85;
+  margin: 0 0 18px;
+}
+html[data-theme="dark"] .ip-hero-kicker {
+  color: #a9ccd8;
+}
+html[data-theme="dark"] .ip-hero h1 {
+  color: #f8f7f3;
+}
+html[data-theme="dark"] .ip-hero p {
+  color: #c7d2d6;
+}
+.ip-hero-btn {
+  display: inline-block;
+  font-size: 13px;
+  color: #fff;
+  background: #345b70;
+  padding: 9px 18px;
+  border-radius: 999px;
+  text-decoration: none;
+}
+html[data-theme="dark"] .ip-hero-btn {
+  background: #a9ccd8;
+  color: #16232b;
+}
+@media (max-width: 767px) {
+  .ip-hero {
+    background-image: url("/img/ip/mobile-light.webp");
+    min-height: 0;
+    aspect-ratio: 941/1672;
+    align-items: flex-start;
+    background-position: top center;
+  }
+  html[data-theme="dark"] .ip-hero {
+    background-image: url("/img/ip/mobile-dark.webp");
+  }
+  .ip-hero-copy {
+    max-width: 100%;
+    padding: 26px 22px;
+  }
+  .ip-hero h1 {
+    font-size: 28px;
+  }
+}
+/* ---------- Xioku IP：正文纸面纹理 ---------- */
+.posts-expand .post-block {
+  background-image: url("/img/ip/reading-texture-light.svg") !important;
+  background-size: 160px 160px !important;
+}
+html[data-theme="dark"] .posts-expand .post-block {
+  background-image: url("/img/ip/reading-texture-dark.svg") !important;
+  background-size: 160px 160px !important;
+}
+/* ---------- Xioku IP：状态插图 ---------- */
+#no-result::before {
+  content: "";
+  width: 96px;
+  height: 96px;
+  background: url("/img/ip/mascot/state-thinking.png") center/contain no-repeat;
+}
+.post-body .ip-mascot {
+  text-align: center;
+  margin: 10px 0 18px;
+}
+.post-body .ip-mascot img {
+  border: 0;
+  border-radius: 0;
+  width: 180px;
+  max-width: 56%;
+  height: auto;
+}
+/* 夜间页脚提示（只在暗色模式显示） */
+.ip-night {
+  display: none;
+}
+html[data-theme="dark"] .ip-night {
+  display: block;
+  width: 240px;
+  margin: 0 auto 10px;
+  padding-top: 80px;
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.8;
+  color: var(--muted);
+  background: url("/img/ip/mascot/state-sleeping.png") center top/76px auto no-repeat;
 }
