@@ -1,0 +1,33 @@
+:root { --xnav-height: 58px; }
+.xnav, .xnav * { box-sizing: border-box; }
+.xnav { position: sticky; top: 0; z-index: 70; background: #faf7f1; color: #24211c; border-bottom: 1px solid #e8e1d5; font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif; }
+.xnav-row { height: var(--xnav-height); max-width: 1180px; margin: 0 auto; padding: 0 22px; display: flex; align-items: center; gap: 24px; }
+.xnav .xnav-brand { flex: none; color: inherit; font-family: Georgia, "Songti SC", serif; font-size: 17px; white-space: nowrap; text-decoration: none; border: 0; }
+.xnav-desktop { display: flex; justify-content: flex-end; align-items: center; flex-wrap: nowrap; gap: 18px; margin-left: auto; }
+.xnav nav a { color: inherit; text-decoration: none; border: 0; white-space: nowrap; padding: 7px 0; }
+.xnav nav a:hover, .xnav nav a[aria-current] { color: #a13b2b; }
+.xnav nav a[aria-current] { box-shadow: inset 0 -2px #a13b2b; }
+.xnav-mobile { display: none; position: relative; margin-left: auto; }
+.xnav-mobile summary { cursor: pointer; padding: 6px 10px; border: 1px solid #e8e1d5; border-radius: 5px; list-style: none; }
+.xnav-mobile summary::-webkit-details-marker { display: none; }
+.xnav-mobile nav { position: absolute; right: 0; top: calc(100% + 8px); display: grid; min-width: 150px; padding: 8px 14px; background: #fffdf8; border: 1px solid #e8e1d5; border-radius: 6px; box-shadow: 0 12px 30px #0002; }
+.xnav-mobile nav a { display: block; padding: 9px 2px; }
+.xnav a:focus-visible, .xnav summary:focus-visible { outline: 2px solid #345b70; outline-offset: 3px; }
+html[data-theme="dark"] .xnav { background: #1c2029; color: #e8e2d6; border-color: #2a2f39; }
+html[data-theme="dark"] .xnav-mobile nav { background: #1c2029; border-color: #2a2f39; }
+html[data-theme="dark"] .xnav nav a:hover, html[data-theme="dark"] .xnav nav a[aria-current] { color: #eab8a4; }
+html.xnav-embedded .xnav { display: none; }
+html.xnav-embedded { --xnav-height: 0px; }
+html { scroll-padding-top: calc(var(--xnav-height) + 14px); }
+html:has(body[data-xnav-page="network"]) { scroll-padding-top: calc(var(--xnav-height) + 190px); }
+html:has(body[data-xnav-page="papers"]) { scroll-padding-top: calc(var(--xnav-height) + 90px); }
+body[data-xnav-page="papers"] .site-head { top: var(--xnav-height); }
+body[data-xnav-page="papers"] .progress { top: calc(var(--xnav-height) + 58px); }
+body[data-xnav-page="papers"] .toc { top: calc(var(--xnav-height) + 86px); }
+body[data-xnav-page="crypto"] .side, body[data-xnav-page="crypto"] .progress, body[data-xnav-page="crypto"] .mobile-bar { top: var(--xnav-height); }
+body[data-xnav-page="network"] .topbar { top: var(--xnav-height); }
+body[data-xnav-page="network"] .sidebar { top: calc(var(--xnav-height) + 136px); max-height: calc(100vh - var(--xnav-height) - 150px); }
+body[data-xnav-page="lab"] .catalog-layout aside { top: calc(var(--xnav-height) + 100px); }
+@media (max-width: 960px) { body[data-xnav-page="network"] .sidebar { top: auto; max-height: none; } }
+@media (max-width: 900px) { .xnav-row { padding: 0 16px; } .xnav-desktop { display: none; } .xnav-mobile { display: block; } }
+@media print { .xnav { display: none !important; } html { --xnav-height: 0px; } }
