@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>流密码 · Xioku Notes</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/styles/notes.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/auto-render.min.js"></script>
+
+<script defer src="assets/scripts/search-index.js"></script>
+<script defer src="assets/scripts/notes.js"></script>
+<link rel="stylesheet" href="/css/site-navigation.css"><script defer src="/js/site-navigation.js"></script></head>
+<body data-xnav-page="crypto"><header class="xnav" aria-label="全站导航"><div class="xnav-row"><a class="xnav-brand" href="/">xiokuの小さな世界</a><nav class="xnav-desktop" aria-label="主导航"><a href="/">首页</a><a href="/about/">关于</a><a href="/tags/">标签</a><a href="/categories/">分类</a><a href="/archives/">归档</a><a href="/papers/">真题</a><a href="/resources/">资源</a><a href="/notes/" aria-current="page">笔记</a></nav><details class="xnav-mobile"><summary>导航菜单</summary><nav aria-label="主导航"><a href="/">首页</a><a href="/about/">关于</a><a href="/tags/">标签</a><a href="/categories/">分类</a><a href="/archives/">归档</a><a href="/papers/">真题</a><a href="/resources/">资源</a><a href="/notes/" aria-current="page">笔记</a></nav></details></div></header>
+<header class="topbar">
+  <a class="brand" href="index.html" aria-label="返回专题首页"><span class="brand-mark">X</span><span>Xioku<span class="brand-notes"> Notes</span></span></a>
+  <div class="top-location"><span>893 复习笔记</span><span class="sep">/</span><b>密码学</b></div>
+  <button class="search-trigger" id="search-trigger" type="button"><span class="search-icon"></span> 搜索笔记 <kbd>Ctrl K</kbd></button>
+  <button class="top-act" id="source-toggle" type="button" aria-expanded="true">原稿对照</button>
+  <button class="mobile-menu" id="menu-toggle" type="button" aria-expanded="false">目录</button>
+</header>
+<div class="reading-progress" id="reading-progress"></div>
+<div class="layout" id="top">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-inner">
+<a class="side-course" href="index.html"><span class="course-tag">893</span><span><b>密码学</b><small>流密码</small></span></a><label class="chapter-select-label" for="chapter-picker">切换章节</label><select id="chapter-picker" class="chapter-picker"><option value="index.html">专题首页</option><option value="chapter-01.html">01 · 密码学基础</option><option value="chapter-02.html" selected>02 · 流密码</option><option value="chapter-03.html">03 · 分组密码</option><option value="chapter-04.html">04 · 公钥密码</option><option value="chapter-05.html">05 · 密钥管理</option><option value="chapter-06.html">06 · 哈希与消息认证</option><option value="chapter-07.html">07 · 数字签名</option><option value="chapter-08.html">08 · 安全协议</option><option value="exercises.html">复习题与证明</option><option value="conclusions.html">个人结论与易错点</option><option value="quick.html">考前速查</option><option value="roadmap.html">密码大观 · 学习导图</option><option value="proofs.html">密码证明题 · 专项</option></select><div class="study-supplement-links"><a href="roadmap.html">密码大观 · 学习导图</a><a href="proofs.html">密码证明题 · 专项</a></div><nav aria-label="章节目录" class="chapter-nav"><a href="#overview" class="nav-item active">章节导读</a><div class="nav-group">本章知识点</div><a href="#s21" class="nav-item"><span>2.1</span> 流密码模型与两类同步方式</a><a href="#s22" class="nav-item"><span>2.2</span> 线性反馈移位寄存器</a><a href="#s23" class="nav-item"><span>2.3</span> m 序列的性质</a><a href="#s24" class="nav-item"><span>2.4</span> m 序列的破译</a><a href="#s25" class="nav-item"><span>2.5</span> 非线性序列生成器</a><a href="#s26" class="nav-item"><span>2.6</span> 现代流密码</a><div class="nav-group">复习索引</div><a href="#quick" class="nav-item">本章速查</a><a href="#sources" class="nav-item">原始批注 · 8 页</a></nav><div class="sidebar-end"><a href="index.html">← 专题首页</a><br><small>本地离线 · 保留 PDF 原稿</small></div>
+    </div>
+  </aside>
+  <main class="main-content">
+    <article class="paper">
+<section id="overview" class="overview note-section" data-pages="4" data-title="章节导读"><div class="breadcrumb"><a href="index.html">密码学</a><span> / </span><span>流密码</span></div><div class="chapter-eyebrow"><span class="chapter-number">02</span><span class="line"></span><span>流密码</span></div><h1>流密码</h1><div class="en-title">STREAM CIPHERS</div><p class="lead">从逐位异或与同步方式出发，掌握 LFSR、<span class="inline-formula" data-math-original="m">\(m\)</span> 序列及非线性组合生成器。</p><div class="syllabus"><span class="mini-label">复习重点</span><span>同步/自同步流密码、LFSR、<span class="inline-formula" data-math-original="m">\(m\)</span> 序列、线性复杂度、非线性生成器。</span></div><div class="chapter-route"><a href="#s21"><span>重点</span><b>流密码模型与两类同步方式</b><small>对应原稿 P4、P57</small></a><a href="#s24"><span>关联</span><b>m 序列的破译</b><small>对应原稿 P6</small></a><a href="#s26"><span>关联</span><b>现代流密码</b><small>对应原稿 P10、P25</small></a></div><div class="note-caption"><span>阅读建议</span> 建议先看正文，再对照右侧手写页。“手写笔记对照”说明当时的记法，“理解补充”梳理原理，“考研时注意”帮助分清易错条件。</div></section><section id="s21" class="note-section" data-pages="4,57" data-title="2.1 流密码模型与两类同步方式"><header class="section-head"><span class="section-no">2.1</span><div><h2>流密码模型与两类同步方式</h2><p>知识点清单 2.1 · 整理笔记</p></div><button type="button" class="source-link" data-page="4">原稿 P4、P57</button></header><div class="study-body"><ul>
+<li><span class="note-tag essential">必背</span> <strong>二元加法流密码</strong>：明文 <span class="inline-formula" data-math-original="x=x₀x₁…">\(x=x_{0}x_{1}\dots \)</span>，密钥流 <span class="inline-formula" data-math-original="z=z₀z₁…">\(z=z_{0}z_{1}\dots \)</span>，密文 <span class="inline-formula" data-math-original="y=y₀y₁…">\(y=y_{0}y_{1}\dots \)</span>，都在 <span class="inline-formula" data-math-original="GF(2)">\(\mathrm{GF} (2)\)</span> 上。加密 <span class="inline-formula" data-math-original="y_i = x_i⊕z_i">\(y_{i} = x_{i}\oplus z_{i}\)</span>，解密 <span class="inline-formula" data-math-original="x_i = y_i⊕z_i">\(x_{i} = y_{i}\oplus z_{i}\)</span>。</li>
+<li><span class="note-tag essential">必背</span> 模型 = <strong>密钥流生成器 + 加解密器</strong>。生成器以短种子密钥 <span class="inline-formula" data-math-original="k">\(k\)</span> 与初始状态驱动，输出密钥流；加解密只是逐位异或。</li>
+<li>生成器一般由两部分构成：<strong>驱动部分</strong>（如 LFSR，保证长周期与好的统计特性）+ <strong>非线性组合/过滤部分</strong>（保证线性复杂度与不可预测性）。</li>
+<li><span class="note-tag essential">必背</span> 两类流密码的区别（高频简答）：</li>
+</ul>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th>同步流密码</th>
+<th>自同步流密码</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>密钥流取决于</td>
+<td>只取决于种子密钥与状态，<strong>与明文/密文无关</strong></td>
+<td>取决于<strong>前若干位密文</strong>（反馈）</td>
+</tr>
+<tr>
+<td>错误传播</td>
+<td>无（1 bit 错只错 1 bit）</td>
+<td>有（影响后续有限位，<span class="inline-formula" data-math-original="n">\(n\)</span> 级约 <span class="inline-formula" data-math-original="n">\(n\)</span> bit）</td>
+</tr>
+<tr>
+<td>失步</td>
+<td>极敏感，丢 1 bit 之后全乱码，需重新同步</td>
+<td>能<strong>自恢复同步</strong></td>
+</tr>
+<tr>
+<td>预处理</td>
+<td>可预先生成密钥流</td>
+<td>不能</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>流密码优点：速度快、硬件门数少功耗低、无数据扩展、时延小，适合实时流式与资源受限环境。</li>
+<li><span class="note-tag caution-tag">易错</span> 流密码的软肋：密钥流一旦重复使用即等价于"两次一密"（<span class="inline-formula" data-math-original="c₁⊕c₂=m₁⊕m₂">\(c_{1}\oplus c_{2}=m_{1}\oplus m_{2}\)</span>）；线性复杂度低就易被破；不提供完整性与认证。</li>
+</ul>
+</div><div class="flowline"><div><b>短密钥 / 初态</b><small>种子</small></div><span>→</span><div><b>密钥流生成器</b><small>输出序列 <span class="inline-formula" data-math-original="z">\(z\)</span></small></div><span>→</span><div class="flow-green"><b>逐位异或</b><small><span class="inline-formula" data-math-original="P ⊕ z">\(P \oplus  z\)</span></small></div><span>→</span><div><b>密文 <span class="inline-formula" data-math-original="C">\(C\)</span></b><small>接收方复现 <span class="inline-formula" data-math-original="z">\(z\)</span></small></div></div></section><section id="s22" class="note-section" data-pages="4,5" data-title="2.2 线性反馈移位寄存器（LFSR）"><header class="section-head"><span class="section-no">2.2</span><div><h2>线性反馈移位寄存器（LFSR）</h2><p>知识点清单 2.2 · 整理笔记</p></div><button type="button" class="source-link" data-page="4">原稿 P4–5</button></header><div class="study-body"><ul>
+<li><span class="inline-formula" data-math-original="n">\(n\)</span> 级反馈移位寄存器 <span class="inline-formula" data-math-original="= n">\(= n\)</span> 个二元存储器 + 一个反馈函数 <span class="inline-formula" data-math-original="f(a₁,…,a_n)">\(f(a_{1},\dots ,a_{n})\)</span>；状态数最多 <span class="inline-formula" data-math-original="2ⁿ">\(2^{n}\)</span> 个。</li>
+<li><span class="note-tag essential">必背</span> <span class="inline-formula" data-math-original="n">\(n\)</span> 级<strong>线性</strong>反馈移位寄存器的反馈函数：<span class="inline-formula" data-math-original="f = c₁a_n ⊕ c₂a_{n−1} ⊕ … ⊕ c_n a₁">\(f = c_{1}a_{n} \oplus  c_{2}a_{n-1} \oplus  \dots  \oplus  c_{n} a_{1}\)</span>，输出序列满足递推</li>
+</ul>
+<div class="formula">\[a_{k+n}=c_1a_{k+n-1}\oplus c_2a_{k+n-2}\oplus\cdots\oplus c_na_k\]</div>
+<ul>
+<li><span class="note-tag essential">必背</span> <strong>非零周期 <span class="inline-formula" data-math-original="≤ 2ⁿ−1">\(\le  2^{n}-1\)</span></strong>：全 0 状态一旦出现就永远为 0，必须排除，故最长周期为 <span class="inline-formula" data-math-original="2ⁿ−1">\(2^{n}-1\)</span>。</li>
+<li><span class="note-tag essential">必背</span> <strong>特征多项式</strong>：<span class="inline-formula" data-math-original="p(x) = 1 + c₁x + c₂x² + … + c_n xⁿ">\(p(x) = 1 + c_{1}x + c_{2}x^{2} + \dots  + c_{n} x^{n}\)</span>（<span class="inline-formula" data-math-original="c_n=1">\(c_{n}=1\)</span>），完全决定输出序列的性质。</li>
+<li><span class="note-tag essential">必背</span> <strong><span class="inline-formula" data-math-original="m">\(m\)</span> 序列</strong>：由 <span class="inline-formula" data-math-original="n">\(n\)</span> 级 LFSR 产生、周期达到最大值 <span class="inline-formula" data-math-original="2ⁿ−1">\(2^{n}-1\)</span> 的序列。</li>
+<li><span class="note-tag essential">必背</span> <strong><span class="inline-formula" data-math-original="m">\(m\)</span> 序列产生的充要条件</strong>：非零初态且特征多项式 <span class="inline-formula" data-math-original="p(x)">\(p(x)\)</span> 是本原多项式（不可约，且其根是 <span class="inline-formula" data-math-original="GF(2^n)">\(\mathrm{GF} (2^{n})\)</span> 的本原元）。</li>
+<li><span class="note-tag essential">必背</span> <strong>线性复杂度</strong>：生成该序列所需最短 LFSR 的级数；该最短 LFSR 的特征多项式称<strong>极小特征多项式</strong>。<span class="inline-formula" data-math-original="n">\(n\)</span> 级 <span class="inline-formula" data-math-original="m">\(m\)</span> 序列的线性复杂度 <span class="inline-formula" data-math-original="= n">\(= n\)</span>。</li>
+<li><span class="note-tag exam">考点</span> 伪随机性要求：截获一段推不出后面。周期序列不可能是真随机，只要求"短于周期的一段不泄露更多信息"，故称<strong>伪随机序列</strong>。</li>
+<li><span class="note-tag caution-tag">易错</span> <span class="inline-formula" data-math-original="m">\(m\)</span> 序列只解决了"周期 + 统计特性"，它的<strong>线性复杂度只有 <span class="inline-formula" data-math-original="n">\(n\)</span></strong>——这正是它不能直接当密钥流的原因。</li>
+</ul>
+</div><aside class="callout caution"><b>考研时注意 <span class="inline-formula" data-math-original="P57 · m">\(P57 \cdot  m\)</span> 序列条件</b><p>最大周期需同时满足：特征多项式为本原多项式；初始状态非全 0。仅说多项式本原不够。</p></aside><p class="crosslink"><a href="exercises.html#q-stream">同步与 m 序列练习 →</a></p><p class="crosslink supplement-crosslink"><a href="proofs.html#proof-fsr">反馈寄存器专项计算题 →</a></p></section><section id="s23" class="note-section" data-pages="5,57" data-title="2.3 m 序列的性质（考点密集）"><header class="section-head"><span class="section-no">2.3</span><div><h2><span class="inline-formula" data-math-original="m">\(m\)</span> 序列的性质（考点密集）</h2><p>知识点清单 2.3 · 整理笔记</p></div><button type="button" class="source-link" data-page="5">原稿 P5、P57</button></header><div class="study-body"><ul>
+<li><span class="note-tag essential">必背</span> <strong>Golomb 三条随机性公设</strong>：①一周期内 0 与 1 的个数相差至多 1；②长为 <span class="inline-formula" data-math-original="i">\(i\)</span> 的游程占游程总数的 <span class="inline-formula" data-math-original="1/2^i">\(\frac{1}{2^i}\)</span>，且等长的 0、1 游程个数相等；③异相自相关函数为常数。</li>
+<li><span class="note-tag essential">必背</span> <span class="inline-formula" data-math-original="n">\(n\)</span> 长 <span class="inline-formula" data-math-original="m">\(m\)</span> 序列的具体性质：
+<ol>
+<li>一周期内 <strong>1 出现 <span class="inline-formula" data-math-original="2ⁿ⁻¹">\(2^{n-1}\)</span> 次，0 出现 <span class="inline-formula" data-math-original="2ⁿ⁻¹−1">\(2^{n-1}-1\)</span> 次</strong>；</li>
+<li>一周期总游程数 <span class="inline-formula" data-math-original="2ⁿ⁻¹">\(2^{n-1}\)</span>；对 <span class="inline-formula" data-math-original="1≤i≤n−2">\(1\le i\le n-2\)</span>，长为 <span class="inline-formula" data-math-original="i">\(i\)</span> 的游程有 <span class="inline-formula" data-math-original="2^(n−i−1)">\(2^{n-i-1}\)</span> 个且 <span class="inline-formula" data-math-original="0/1">\(0/1\)</span> 各半；另有长为 <span class="inline-formula" data-math-original="n−1">\(n-1\)</span> 的 0 游程 1 个、长为 <span class="inline-formula" data-math-original="n">\(n\)</span> 的 1 游程 1 个；</li>
+<li>自相关函数 <span class="inline-formula" data-math-original="R(0)=1">\(R(0)=1\)</span>，<span class="inline-formula" data-math-original="R(τ) = −1/(2ⁿ−1)">\(R(\tau)=-\frac{1}{2^n-1}\)</span>（<span class="inline-formula" data-math-original="1≤τ≤2ⁿ−2">\(1\le \tau \le 2^{n}-2\)</span>）。</li>
+</ol>
+</li>
+<li>自相关函数定义：<span class="inline-formula" data-math-original="R(τ) = (1/T)·Σ(−1)^(a_k⊕a_{k+τ})">\(R(\tau)=\frac1T\sum_{k=0}^{T-1}(-1)^{a_k\oplus a_{k+\tau}}\)</span>。</li>
+<li><span class="note-tag exam">考点</span> 例：5 级 LFSR 初态 <span class="inline-formula" data-math-original="(1,0,0,1,1)">\((1,0,0,1,1)\)</span> 输出序列周期为 <span class="inline-formula" data-math-original="31 = 2⁵−1">\(31 = 2^{5}-1\)</span>，是 <span class="inline-formula" data-math-original="m">\(m\)</span> 序列。</li>
+</ul>
+</div><p class="crosslink supplement-crosslink"><a href="proofs.html#proof-short">少两位明密文对：候选分析 →</a></p></section><section id="s24" class="note-section" data-pages="6" data-title="2.4 m 序列的破译（2n bit 定生死）"><header class="section-head"><span class="section-no">2.4</span><div><h2><span class="inline-formula" data-math-original="m">\(m\)</span> 序列的破译（2n bit 定生死）</h2><p>知识点清单 2.4 · 整理笔记</p></div><button type="button" class="source-link" data-page="6">原稿 P6</button></header><div class="study-body"><ul>
+<li><span class="note-tag essential">必背</span> 已知 <strong>2n bit</strong> 明密文对（线性复杂度确为 <span class="inline-formula" data-math-original="n">\(n\)</span> 且满足相应条件时） → 由 <span class="inline-formula" data-math-original="z=x⊕y">\(z=x\oplus y\)</span> 得 2n bit 密钥流 → 用前 <span class="inline-formula" data-math-original="n+1">\(n+1\)</span> 个状态建线性方程组 → 解出 <span class="inline-formula" data-math-original="c₁…c_n →">\(c_{1}\dots c_{n} \to \)</span> 重构 LFSR → 后续明文全部可解。</li>
+<li>要点：<span class="inline-formula" data-math-original="n">\(n\)</span> 级 LFSR 只有 <span class="inline-formula" data-math-original="n">\(n\)</span> 个未知系数，<span class="inline-formula" data-math-original="n">\(n\)</span> 个线性无关方程即可确定；故<strong>单纯 LFSR 绝对不能直接用作密钥流生成器</strong>。</li>
+<li><span class="note-tag exam">考点</span> 破译思路本身就是一道证明题：为什么 LFSR 不安全？因为线性复杂度 <span class="inline-formula" data-math-original="= n">\(= n\)</span>，而攻击者只需 2n bit 就能求出这 <span class="inline-formula" data-math-original="n">\(n\)</span> 个系数。</li>
+</ul>
+</div><p class="crosslink supplement-crosslink"><a href="proofs.html#proof-lfsr">三级 LFSR 手算证明 →</a></p></section><section id="s25" class="note-section" data-pages="8,9,10" data-title="2.5 非线性序列生成器（四种必记）"><header class="section-head"><span class="section-no">2.5</span><div><h2>非线性序列生成器（四种必记）</h2><p>知识点清单 2.5 · 整理笔记</p></div><button type="button" class="source-link" data-page="8">原稿 P8–10</button></header><div class="study-body"><div class="table-scroll"><table>
+<thead>
+<tr>
+<th>生成器</th>
+<th>结构</th>
+<th>周期 / 线性复杂度</th>
+<th>弱点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Geffe</td>
+<td>3 个 LFSR，LFSR2 当选择器：<span class="inline-formula" data-math-original="a₂=1">\(a_{2}=1\)</span> 输出 <span class="inline-formula" data-math-original="a₁">\(a_{1}\)</span>，否则输出 <span class="inline-formula" data-math-original="a₃">\(a_{3}\)</span></td>
+<td><span class="inline-formula" data-math-original="T=∏(2^{n_i}−1)">\(T=\prod (2^{n_{i}}-1)\)</span>；<span class="inline-formula" data-math-original="LC = n₁n₂+n₂n₃+n₁n₃">\(\mathrm{LC} = n_{1}n_{2}+n_{2}n_{3}+n_{1}n_{3}\)</span></td>
+<td><strong>相关攻击</strong>：输出与 <span class="inline-formula" data-math-original="a₁">\(a_{1}\)</span>、<span class="inline-formula" data-math-original="a₃">\(a_{3}\)</span> 的符合率均为 <span class="inline-formula" data-math-original="3/4">\(3/4\)</span></td>
+</tr>
+<tr>
+<td>J-K 触发器</td>
+<td>输出依赖前一位 <span class="inline-formula" data-math-original="c_{k−1}">\(c_{k-1}\)</span>：<span class="inline-formula" data-math-original="c_k=(a_kb_k+1)c_{k−1}⊕a_k">\(c_k=(a_k b_k+1)c_{k-1}\oplus a_k\)</span></td>
+<td><span class="inline-formula" data-math-original="(2^m−1)(2^n−1)">\((2^{m}-1)(2^{n}-1)\)</span>（<span class="inline-formula" data-math-original="gcd(m,n)=1">\(\gcd (m,n)=1\)</span> 时）</td>
+<td>由相邻两位可反推 <span class="inline-formula" data-math-original="a_k">\(a_{k}\)</span> 或 <span class="inline-formula" data-math-original="b_k">\(b_{k}\)</span> 之一</td>
+</tr>
+<tr>
+<td>Pless</td>
+<td>8 个 <span class="inline-formula" data-math-original="LFSR + 4">\(\mathrm{LFSR} + 4\)</span> 个 J-K + 模 4 计数器选通</td>
+<td>高</td>
+<td>结构复杂，仍属组合类</td>
+</tr>
+<tr>
+<td>钟控</td>
+<td>一个 LFSR 的输出控制另一个 LFSR 的时钟</td>
+<td>高（停走/交替步进/缩减等变形）</td>
+<td>控制序列泄露则退化</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><span class="note-tag essential">必背</span> <strong>Geffe 序列</strong>：<span class="inline-formula" data-math-original="b_k = a⁽¹⁾_k·a⁽²⁾_k ⊕ (1⊕a⁽²⁾_k)·a⁽³⁾_k">\(b_{k} = a^{(1)}_{k}\cdot a^{(2)}_{k} \oplus  (1\oplus a^{(2)}_{k})\cdot a^{(3)}_{k}\)</span>；三个 LFSR 级数两两互素且特征多项式为本原多项式时，周期 <span class="inline-formula" data-math-original="= ∏(2^{n_i}−1)">\(= \prod (2^{n_{i}}-1)\)</span>，线性复杂度 <span class="inline-formula" data-math-original="= n₁n₂+n₂n₃+n₁n₃">\(= n_{1}n_{2}+n_{2}n_{3}+n_{1}n_{3}\)</span>。</li>
+<li><span class="note-tag essential">必背</span> 设计原则（"不可预测性"的 6 条）：长周期、高线性复杂度、良好统计性能、足够的混乱、足够的扩散、能抵抗各类攻击。</li>
+<li>提高输出序列线性复杂度的思路：先用多个 LFSR 极大化周期，再用非线性函数组合。</li>
+<li><span class="note-tag caution-tag">易错</span> 组合生成的周期上限是各驱动序列周期之<strong>积</strong>（不是和），且要求级数两两互素才能达到。</li>
+</ul>
+</div><div class="formula">\[z_k=a_{1,k}a_{2,k}\oplus(1\oplus a_{2,k})a_{3,k}\]</div></section><section id="s26" class="note-section" data-pages="10,25" data-title="2.6 现代流密码（了解）"><header class="section-head"><span class="section-no">2.6</span><div><h2>现代流密码（了解）</h2><p>知识点清单 2.6 · 扩展阅读</p></div><button type="button" class="source-link" data-page="10">原稿 P10、P25</button></header><div class="study-body"><ul>
+<li>国际标准：<strong>RC4</strong>（软件快，已发现偏差）、<strong>A5</strong>（GSM 用，3 个稀疏 LFSR 共 64 级，密钥太短）、<strong>SEAL</strong>（软件友好）、<strong>CRYPTO1</strong>（MIFARE 卡，已破）。</li>
+<li>欧洲 eSTREAM 计划（2004–2008）征集流密码，代表 HC-128、Grain 系列。</li>
+<li><span class="note-tag exam">考点</span> <strong>祖冲之（ZUC）</strong>：我国设计，2011 年被批准为 LTE（4G）国际标准；属"LFSR + 比特重组 + 非线性 <span class="inline-formula" data-math-original="F">\(F\)</span> 函数"结构。</li>
+<li>现代趋势：多数场景已用<strong>分组密码 + CTR/OFB 模式</strong>来替代专用流密码，AES-CTR 就是最常用的"流密码"。</li>
+</ul>
+</div></section><section id="quick" class="note-section" data-pages="4,5,6,7,8,9,10,25" data-title="速查 复习入口"><header class="section-head"><span class="section-no">速查</span><div><h2>复习入口</h2><p>Recall &amp; review</p></div><button type="button" class="source-link" data-page="4">原稿 P4–10、P25</button></header><ul class="check-list"><li><a href="#s21">流密码模型与两类同步方式</a></li><li><a href="#s22">线性反馈移位寄存器</a></li><li><a href="#s23">m 序列的性质</a></li><li><a href="#s24">m 序列的破译</a></li><li><a href="#s25">非线性序列生成器</a></li><li><a href="#s26">现代流密码</a></li></ul><p class="crosslink"><a href="exercises.html#q-stream">同步与 m 序列 →</a>　·　<a href="quick.html#overview">考前速查 →</a></p></section><section id="sources" class="note-section" data-pages="4,5,6,7,8,9,10,25" data-title="原始批注"><header class="section-head"><span class="section-no">原稿</span><div><h2>原始笔记</h2><p>密码学笔记_已批注.<span class="inline-formula" data-math-original="pdf · 8">\(pdf \cdot  8\)</span> 页对照</p></div></header><p>以下保留手写批注中的笔迹、图表和标记。每张图底部标注 PDF 文件页码，点击即可放大或翻页；其他关联手写页也可通过正文旁的入口查看。</p><div class="source-gallery" id="source-gallery" data-pages="4,5,6,7,8,9,10,25"></div><div class="source-method"><b>整理依据</b><ul><li>《密码学笔记_已批注.pdf》：图件按 PDF 文件实际页码编号。</li><li>《密码学知识点清单.md》：术语、原理及复习要点的重构来源。</li><li>末尾新增 P50–63：题意转写、个人结论与理解补充与易错提醒；不是官方标准答案。</li></ul><p>手写稿中的简写、遗漏条件和容易混淆之处，我在正文中单独展开。部分知识点与手写页按相近主题对应，不一定逐字出现在该页。</p></div></section>
+<div class="chapter-pagination"><a href="chapter-01.html"><small>上一页</small><b>← 密码学基础</b></a><a href="chapter-03.html"><small>下一页</small><b>分组密码 →</b></a></div><footer class="paper-footer"><span>Xioku Notes · 893 密码学复习本</span><a href="#top">返回顶部 ↑</a></footer>
+    </article>
+  </main>
+  <aside class="reference-panel" id="reference-panel">
+    <div class="reference-inner">
+      <div class="ref-header"><h2>原稿对照</h2><button id="hide-source" type="button" title="隐藏原稿对照">×</button></div>
+      <span class="ref-sub">随正文定位 · 点击放大</span>
+      <div id="ref-heading" class="ref-heading">章节导读</div>
+      <div id="ref-pages" class="ref-pages"></div>
+      <div class="ref-note"><strong>阅读提示</strong><div><i class="key original-key"></i>手写笔记对照</div><div><i class="key supple-key"></i>理解补充</div><div><i class="key caution-key"></i>考研时注意</div></div>
+      <a href="#sources" class="all-pages">查看本页原稿 (8 页) →</a>
+    </div>
+  </aside>
+</div>
+<dialog id="image-dialog" class="image-dialog">
+  <div class="dialog-toolbar"><b id="image-title">原稿</b><div><button type="button" id="previous-image" title="上一个原稿">←</button><button type="button" id="next-image" title="下一个原稿">→</button><button type="button" id="close-image" title="关闭">×</button></div></div>
+  <div class="image-scroll"><img id="dialog-img" alt=""></div>
+  <div class="dialog-bottom"><a id="open-pdf" href="../密码学笔记_已批注.pdf" target="_blank" rel="noopener">打开原始 PDF</a><span>滚动查看 · Esc 关闭</span></div>
+</dialog>
+<dialog id="search-dialog" class="search-dialog"><div class="search-field"><span class="search-icon"></span><input type="search" id="search-input" autocomplete="off" placeholder="输入知识点、题目或术语，例如 RSA、CBC、P60" aria-label="搜索笔记"><button id="close-search" type="button" aria-label="关闭搜索">×</button></div><div class="search-results" id="search-results"><p>输入关键词搜索笔记内容。</p></div></dialog>
+<noscript><div class="noscript">JavaScript 已禁用：正文与图片仍可阅读，但搜索、公式渲染和原稿对照不可用。</div></noscript>
+</body>
+</html>

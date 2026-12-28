@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>数字签名 · Xioku Notes</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/styles/notes.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/auto-render.min.js"></script>
+
+<script defer src="assets/scripts/search-index.js"></script>
+<script defer src="assets/scripts/notes.js"></script>
+<link rel="stylesheet" href="/css/site-navigation.css"><script defer src="/js/site-navigation.js"></script></head>
+<body data-xnav-page="crypto"><header class="xnav" aria-label="全站导航"><div class="xnav-row"><a class="xnav-brand" href="/">xiokuの小さな世界</a><nav class="xnav-desktop" aria-label="主导航"><a href="/">首页</a><a href="/about/">关于</a><a href="/tags/">标签</a><a href="/categories/">分类</a><a href="/archives/">归档</a><a href="/papers/">真题</a><a href="/resources/">资源</a><a href="/notes/" aria-current="page">笔记</a></nav><details class="xnav-mobile"><summary>导航菜单</summary><nav aria-label="主导航"><a href="/">首页</a><a href="/about/">关于</a><a href="/tags/">标签</a><a href="/categories/">分类</a><a href="/archives/">归档</a><a href="/papers/">真题</a><a href="/resources/">资源</a><a href="/notes/" aria-current="page">笔记</a></nav></details></div></header>
+<header class="topbar">
+  <a class="brand" href="index.html" aria-label="返回专题首页"><span class="brand-mark">X</span><span>Xioku<span class="brand-notes"> Notes</span></span></a>
+  <div class="top-location"><span>893 复习笔记</span><span class="sep">/</span><b>密码学</b></div>
+  <button class="search-trigger" id="search-trigger" type="button"><span class="search-icon"></span> 搜索笔记 <kbd>Ctrl K</kbd></button>
+  <button class="top-act" id="source-toggle" type="button" aria-expanded="true">原稿对照</button>
+  <button class="mobile-menu" id="menu-toggle" type="button" aria-expanded="false">目录</button>
+</header>
+<div class="reading-progress" id="reading-progress"></div>
+<div class="layout" id="top">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-inner">
+<a class="side-course" href="index.html"><span class="course-tag">893</span><span><b>密码学</b><small>数字签名</small></span></a><label class="chapter-select-label" for="chapter-picker">切换章节</label><select id="chapter-picker" class="chapter-picker"><option value="index.html">专题首页</option><option value="chapter-01.html">01 · 密码学基础</option><option value="chapter-02.html">02 · 流密码</option><option value="chapter-03.html">03 · 分组密码</option><option value="chapter-04.html">04 · 公钥密码</option><option value="chapter-05.html">05 · 密钥管理</option><option value="chapter-06.html">06 · 哈希与消息认证</option><option value="chapter-07.html" selected>07 · 数字签名</option><option value="chapter-08.html">08 · 安全协议</option><option value="exercises.html">复习题与证明</option><option value="conclusions.html">个人结论与易错点</option><option value="quick.html">考前速查</option><option value="roadmap.html">密码大观 · 学习导图</option><option value="proofs.html">密码证明题 · 专项</option></select><div class="study-supplement-links"><a href="roadmap.html">密码大观 · 学习导图</a><a href="proofs.html">密码证明题 · 专项</a></div><nav aria-label="章节目录" class="chapter-nav"><a href="#overview" class="nav-item active">章节导读</a><div class="nav-group">本章知识点</div><a href="#s71" class="nav-item"><span>7.1</span> 基本概念与应满足的条件</a><a href="#s72" class="nav-item"><span>7.2</span> RSA 签名</a><a href="#s73" class="nav-item"><span>7.3</span> ElGamal 签名</a><a href="#s74" class="nav-item"><span>7.4</span> Schnorr 签名</a><a href="#s75" class="nav-item"><span>7.5</span> DSA 签名</a><a href="#s76" class="nav-item"><span>7.6</span> 四种签名体制对比</a><a href="#s77" class="nav-item"><span>7.7</span> 其他签名</a><div class="nav-group">复习索引</div><a href="#quick" class="nav-item">本章速查</a><a href="#sources" class="nav-item">原始批注 · 3 页</a></nav><div class="sidebar-end"><a href="index.html">← 专题首页</a><br><small>本地离线 · 保留 PDF 原稿</small></div>
+    </div>
+  </aside>
+  <main class="main-content">
+    <article class="paper">
+<section id="overview" class="overview note-section" data-pages="49" data-title="章节导读"><div class="breadcrumb"><a href="index.html">密码学</a><span> / </span><span>数字签名</span></div><div class="chapter-eyebrow"><span class="chapter-number">07</span><span class="line"></span><span>数字签名</span></div><h1>数字签名</h1><div class="en-title">DIGITAL SIGNATURES</div><p class="lead">用签名绑定消息与签名者身份，掌握 RSA、ElGamal、Schnorr、DSA 的公式与随机数风险。</p><div class="syllabus"><span class="mini-label">复习重点</span><span>签名与验证、不可伪造、随机数、签名方案比较。</span></div><div class="chapter-route"><a href="#s71"><span>重点</span><b>基本概念与应满足的条件</b><small>对应原稿 P49、P62</small></a><a href="#s74"><span>关联</span><b>Schnorr 签名</b><small>对应原稿 P49、P61</small></a><a href="#s77"><span>关联</span><b>其他签名</b><small>对应原稿 P62</small></a></div><div class="note-caption"><span>阅读建议</span> 建议先看正文，再对照右侧手写页。“手写笔记对照”说明当时的记法，“理解补充”梳理原理，“考研时注意”帮助分清易错条件。</div></section><section id="s71" class="note-section" data-pages="49,62" data-title="7.1 基本概念与应满足的条件"><header class="section-head"><span class="section-no">7.1</span><div><h2>基本概念与应满足的条件</h2><p>知识点清单 6.1 · 整理笔记</p></div><button type="button" class="source-link" data-page="49">原稿 P49、P62</button></header><div class="study-body"><ul>
+<li>方案：签名者用私钥对消息（的摘要）签名 <span class="inline-formula" data-math-original="s=Sig_SK(H(m))">\(s=\mathrm{Sig}_{\mathrm{SK}}(H(m))\)</span>；验证者用公钥检验 <span class="inline-formula" data-math-original="Ver_PK(m,s)=1/0">\(\mathrm{Ver}_{\mathrm{PK}}(m,s)=1/0\)</span>。</li>
+<li><span class="note-tag essential">必背</span> 应满足的条件：①签名与消息绑定，消息一改签名即失效；②只能用签名者私有信息生成；③签名与验证都可行；④伪造在计算上不可行；⑤<strong>可公开验证</strong>（第三方可仲裁）。</li>
+<li><span class="note-tag essential">必背</span> 应具有的性质：<strong>完整性</strong>（签名与消息不可分割）、<strong>身份唯一性</strong>（不可伪造）、<strong>不可否认性</strong>（公开可验证）。</li>
+<li><span class="note-tag essential">必背</span> 与手写签名的区别：手写签名与内容无关、可复制、难自动验证；数字签名是消息的<strong>函数</strong>、副本绑定同一消息、可公开自动验证。</li>
+<li><span class="note-tag essential">必背</span> 与 MAC 的区别：MAC 对称、双方可生成、无第三方不可否认；签名非对称、仅私钥方能生成、公开可验证、可抗抵赖。</li>
+<li><span class="note-tag essential">必背</span> 常用标准签名体制会按规范内部哈希或编码消息，提高效率并避免裸 RSA 的代数伪造；不是任意签名都必须外部哈希。</li>
+<li><span class="note-tag exam">考点</span> 不哈希的 RSA 签名可被<strong>存在性伪造</strong>：任选 <span class="inline-formula" data-math-original="s">\(s\)</span>，令 <span class="inline-formula" data-math-original="m=s^e mod n">\(m=s^{e} \bmod  n\)</span>，则 <span class="inline-formula" data-math-original="(m,s)">\((m,s)\)</span> 就是合法签名；故必须签"有意义消息的哈希"或加填充。</li>
+<li>重放：签名本身不保证新鲜性，可重发旧签名；对策是时戳、nonce、序号、挑战—应答。</li>
+<li>结合加密：常用<strong>先签名后加密</strong>同时保证认证与机密性；先加密后签名可能遭转发攻击。</li>
+</ul>
+</div><div class="flowline"><div><b>消息 <span class="inline-formula" data-math-original="M">\(M\)</span></b><small>签名者</small></div><span>→</span><div><b>签名算法</b><small>私钥 SK</small></div><span>→</span><div class="flow-green"><b>消息与签名</b><small><span class="inline-formula" data-math-original="M, s">\(M, s\)</span></small></div><span>→</span><div><b>验证算法</b><small>公钥 PK</small></div><span>→</span><div><b>验证结果</b><small>通过 / 拒绝</small></div></div><p class="crosslink supplement-crosslink"><a href="roadmap.html#how-auth">签名与 MAC 如何分工？ →</a></p></section><section id="s72" class="note-section" data-pages="49,61" data-title="7.2 RSA 签名"><header class="section-head"><span class="section-no">7.2</span><div><h2>RSA 签名</h2><p>知识点清单 6.2 · 整理笔记</p></div><button type="button" class="source-link" data-page="49">原稿 P49、P61</button></header><div class="study-body"><ul>
+<li><span class="note-tag essential">必背</span> 签名：<strong><span class="inline-formula" data-math-original="s = H(m)^d mod n">\(s = H(m)^{d} \bmod  n\)</span></strong>；验证：<strong><span class="inline-formula" data-math-original="s^e mod n ≟ H(m)">\(s^{e} \bmod  n \stackrel{?}{=} H(m)\)</span></strong>。</li>
+<li>正确性：<span class="inline-formula" data-math-original="s^e = (H(m)^d)^e = H(m)^(ed) ≡ H(m) (mod n)">\(s^{e} = (H(m)^{d})^{e} = H(m)^{ed} \equiv  H(m) \pmod{n}\)</span>（要求 <span class="inline-formula" data-math-original="H(m)&lt;n">\(H(m)&lt;n\)</span>）。</li>
+<li><span class="note-tag essential">必背</span> 安全性：伪造等价于解 RSA 问题或找哈希碰撞。</li>
+<li><span class="note-tag essential">必背</span> 不用哈希的<strong>乘法同态伪造</strong>：<span class="inline-formula" data-math-original="s₁=m₁^d">\(s_{1}=m_{1}^{d}\)</span>、<span class="inline-formula" data-math-original="s₂=m₂^d">\(s_{2}=m_{2}^{d}\)</span>，则 <span class="inline-formula" data-math-original="s₁s₂=(m₁m₂)^d">\(s_{1}s_{2}=(m_{1}m_{2})^{d}\)</span> 就是 <span class="inline-formula" data-math-original="m₁m₂">\(m_{1}m_{2}\)</span> 的合法签名——加哈希或填充即可阻断。</li>
+<li>特点：裸 RSA 或 PKCS#1 v1.5 签名确定性；PSS 通常随机化、长度<span class="inline-formula" data-math-original="=|n|">\(=|n|\)</span>、验证快（<span class="inline-formula" data-math-original="e">\(e\)</span> 取 65537）。</li>
+<li><span class="note-tag caution-tag">易错</span> 同一密钥不宜既加密又签名（防交叉攻击）；实用必须用 <strong>PKCS#1 v1.5 或 PSS</strong> 填充，不能裸 RSA。</li>
+</ul>
+</div><div class="formula">\[\text{raw RSA: } s=h^d\pmod n,\quad s^e\equiv h\pmod n\]</div><aside class="callout caution"><b>教材公式与部署</b><p>该式为数学原理；实用签名用安全编码，例如 RSA-PSS，验签必须使用可信公钥。</p></aside></section><section id="s73" class="note-section" data-pages="49,60" data-title="7.3 ElGamal 签名"><header class="section-head"><span class="section-no">7.3</span><div><h2>ElGamal 签名</h2><p>知识点清单 6.3 · 整理笔记</p></div><button type="button" class="source-link" data-page="49">原稿 P49、P60</button></header><div class="study-body"><ul>
+<li>密钥：<span class="inline-formula" data-math-original="p">\(p\)</span>、本原元 <span class="inline-formula" data-math-original="g">\(g\)</span>、私钥 <span class="inline-formula" data-math-original="x">\(x\)</span>，公钥 <strong><span class="inline-formula" data-math-original="y = g^x mod p">\(y = g^{x} \bmod  p\)</span></strong>。</li>
+<li><span class="note-tag essential">必背</span> 签名：选随机 <span class="inline-formula" data-math-original="k">\(k\)</span>（<span class="inline-formula" data-math-original="gcd(k,p−1)=1">\(\gcd (k,p-1)=1\)</span>），<strong><span class="inline-formula" data-math-original="r = g^k mod p">\(r = g^{k} \bmod  p\)</span></strong>，<strong><span class="inline-formula" data-math-original="s = (H(m) − x·r)·k⁻¹ mod (p−1)">\(s = (H(m) - x\cdot r)\cdot k^{-1} \bmod  (p-1)\)</span></strong>；签名为 <span class="inline-formula" data-math-original="(r,s)">\((r,s)\)</span>。</li>
+<li><span class="note-tag essential">必背</span> 验证：<strong><span class="inline-formula" data-math-original="y^r·r^s ≡ g^(H(m)) (mod p)">\(y^{r}\cdot r^{s} \equiv  g^{H(m)} \pmod{p}\)</span></strong>。</li>
+<li>正确性：<span class="inline-formula" data-math-original="y^r r^s = g^(xr)·g^(k(H−xr)/k) = g^(xr+H−xr) = g^H">\(y^{r} r^{s} = g^{xr}\cdot g^{k(H-xr)/k} = g^{xr+H-xr} = g^{H}\)</span>。</li>
+<li><span class="note-tag essential">必背</span> <span class="inline-formula" data-math-original="k">\(k\)</span> 重用风险：两次签名同 <span class="inline-formula" data-math-original="k">\(k\)</span>，由 <span class="inline-formula" data-math-original="k(s₁−s₂)≡h₁−h₂ (mod p−1)">\(k(s_{1}-s_{2})\equiv h_{1}-h_{2} \pmod{p-1}\)</span> 求 <span class="inline-formula" data-math-original="k">\(k\)</span>，再联立 <span class="inline-formula" data-math-original="rx≡h₁−s₁k (mod p−1)">\(rx\equiv h_{1}-s_{1}k \pmod{p-1}\)</span> 求私钥候选；逆元不一定存在，需解线性同余并验证候选。</li>
+<li><span class="inline-formula" data-math-original="k">\(k\)</span> 要求：每次随机、保密、与 <span class="inline-formula" data-math-original="p−1">\(p-1\)</span> 互素；<span class="inline-formula" data-math-original="k">\(k\)</span> 泄露等于私钥泄露。</li>
+<li>特点：<strong>非确定性签名</strong>（同消息不同 <span class="inline-formula" data-math-original="k">\(k\)</span> 得不同 <span class="inline-formula" data-math-original="(r,s)">\((r,s)\)</span>）、签名长度 2|p|、计算量较大。</li>
+</ul>
+</div><div class="formula">\[r=g^k\bmod p,\quad s=k^{-1}(h-xr)\bmod(p-1)\]</div><p class="crosslink"><a href="exercises.html#q-sign">ElGamal 随机数重用证明 →</a></p></section><section id="s74" class="note-section" data-pages="49,61" data-title="7.4 Schnorr 签名"><header class="section-head"><span class="section-no">7.4</span><div><h2>Schnorr 签名</h2><p>知识点清单 6.4 · 整理笔记</p></div><button type="button" class="source-link" data-page="49">原稿 P49、P61</button></header><div class="study-body"><ul>
+<li>参数：<span class="inline-formula" data-math-original="p">\(p\)</span> 素数、<strong><span class="inline-formula" data-math-original="q">\(q\)</span> 素数且 <span class="inline-formula" data-math-original="q | p−1">\(q \mid  p-1\)</span></strong>、<strong><span class="inline-formula" data-math-original="g">\(g\)</span> 的阶为 <span class="inline-formula" data-math-original="q">\(q\)</span></strong>（<span class="inline-formula" data-math-original="g^q≡1">\(g^{q}\equiv 1\)</span>，<span class="inline-formula" data-math-original="g≠1">\(g\ne 1\)</span>）；私钥 <span class="inline-formula" data-math-original="x(1&lt;x&lt;q)">\(x(1&lt;x&lt;q)\)</span>，公钥 <strong><span class="inline-formula" data-math-original="y = g^x mod p">\(y = g^{x} \bmod  p\)</span></strong>。</li>
+<li><span class="note-tag essential">必背</span> 签名：选 <span class="inline-formula" data-math-original="k">\(k\)</span>；<strong><span class="inline-formula" data-math-original="r = g^k mod p">\(r = g^{k} \bmod  p\)</span></strong>；<strong><span class="inline-formula" data-math-original="e = H(r‖m)">\(e = H(r\Vert m)\)</span></strong>；<strong><span class="inline-formula" data-math-original="s = (k + x·e) mod q">\(s = (k + x\cdot e) \bmod  q\)</span></strong>；签名为 <strong><span class="inline-formula" data-math-original="(e, s)">\((e, s)\)</span></strong>。</li>
+<li><span class="note-tag essential">必背</span> 验证：算 <strong><span class="inline-formula" data-math-original="r′ = g^s·y^(−e) mod p">\(r' = g^{s}\cdot y^{-e} \bmod  p\)</span></strong>，检验 <strong><span class="inline-formula" data-math-original="e = H(r′‖m)">\(e = H(r'\Vert m)\)</span></strong>。</li>
+<li>正确性：<span class="inline-formula" data-math-original="g^s·y^(−e) = g^(k+xe)·g^(−xe) = g^k = r">\(g^{s}\cdot y^{-e} = g^{k+xe}\cdot g^{-xe} = g^{k} = r\)</span>，故 <span class="inline-formula" data-math-original="r′=r">\(r'=r\)</span>。</li>
+<li><span class="note-tag essential">必背</span> 优点：签名<strong>短</strong>（<span class="inline-formula" data-math-original="e">\(e\)</span>、<span class="inline-formula" data-math-original="s">\(s\)</span> 各约 160 位，共 320 位，远小于 ElGamal 的 2|p|）；<strong><span class="inline-formula" data-math-original="r">\(r\)</span> 可预计算</strong>，在线签名只需 1 次模乘和加法，速度快，适合智能卡。</li>
+<li>与 ElGamal 区别：Schnorr 把离散对数放到 <strong><span class="inline-formula" data-math-original="q">\(q\)</span> 阶子群</strong>（<span class="inline-formula" data-math-original="q">\(q\)</span>≪<span class="inline-formula" data-math-original="p">\(p\)</span>），其安全强度由所选子群阶与参数决定。</li>
+</ul>
+</div><div class="formula">\[e=H(r\Vert m),\quad s=k+xe\pmod q,\quad r\prime=g^s y^{-e}\pmod p\]</div></section><section id="s75" class="note-section" data-pages="49,61" data-title="7.5 DSA 签名"><header class="section-head"><span class="section-no">7.5</span><div><h2>DSA 签名</h2><p>知识点清单 6.5 · 整理笔记</p></div><button type="button" class="source-link" data-page="49">原稿 P49、P61</button></header><div class="study-body"><ul>
+<li>背景：1991 年 NIST 提出 DSS，1994 年成为 FIPS 186；是 ElGamal 变体 + Schnorr 短签名思想，<strong>只用于签名</strong>。</li>
+<li>参数：<span class="inline-formula" data-math-original="p">\(p\)</span>（512~1024 位，现 2048/3072）、<span class="inline-formula" data-math-original="q">\(q\)</span>（160 位，现 <span class="inline-formula" data-math-original="224/256">\(224/256\)</span>）且 <span class="inline-formula" data-math-original="q | p−1">\(q \mid  p-1\)</span>；<strong><span class="inline-formula" data-math-original="g = j^((p−1)/q) mod p">\(g = j^{(p-1)/q} \bmod  p\)</span></strong>（阶为 <span class="inline-formula" data-math-original="q">\(q\)</span>）；私钥 <span class="inline-formula" data-math-original="x">\(x\)</span>，公钥 <strong><span class="inline-formula" data-math-original="y = g^x mod p">\(y = g^{x} \bmod  p\)</span></strong>。</li>
+<li><span class="note-tag essential">必背</span> 签名：选 <span class="inline-formula" data-math-original="k">\(k\)</span>；<strong><span class="inline-formula" data-math-original="r = (g^k mod p) mod q">\(r = (g^{k} \bmod  p) \bmod  q\)</span></strong>；<strong><span class="inline-formula" data-math-original="s = k⁻¹(H(m) + x·r) mod q">\(s = k^{-1}(H(m) + x\cdot r) \bmod  q\)</span></strong>；签名 <span class="inline-formula" data-math-original="(r,s)">\((r,s)\)</span>。</li>
+<li><span class="note-tag essential">必背</span> 验证：若 <span class="inline-formula" data-math-original="0&lt;r,s&lt;q">\(0&lt;r,s&lt;q\)</span>，算 <strong><span class="inline-formula" data-math-original="w=s⁻¹ mod q">\(w=s^{-1} \bmod  q\)</span></strong>，<strong><span class="inline-formula" data-math-original="u₁=H(m)w mod q">\(u_{1}=H(m)w \bmod  q\)</span></strong>，<strong><span class="inline-formula" data-math-original="u₂=r·w mod q">\(u_{2}=r\cdot w \bmod  q\)</span></strong>，<strong><span class="inline-formula" data-math-original="v = ((g^u₁·y^u₂) mod p) mod q">\(v = ((g^{u_{1}}\cdot y^{u_{2}}) \bmod  p) \bmod  q\)</span></strong>，检验 <strong><span class="inline-formula" data-math-original="v ≟ r">\(v \stackrel{?}{=} r\)</span></strong>。</li>
+<li>正确性：<span class="inline-formula" data-math-original="u₁+xu₂ = (H+xr)s⁻¹ ≡ k (mod q)">\(u_{1}+xu_{2} = (H+xr)s^{-1} \equiv  k \pmod{q}\)</span>，故 <span class="inline-formula" data-math-original="g^u₁y^u₂ = g^k mod p">\(g^{u_{1}}y^{u_{2}} = g^{k} \bmod  p\)</span>，再 <span class="inline-formula" data-math-original="mod q">\(\bmod  q\)</span> 即 <span class="inline-formula" data-math-original="r">\(r\)</span>。</li>
+<li><span class="note-tag essential">必背</span> <span class="inline-formula" data-math-original="k">\(k\)</span> 安全：<span class="inline-formula" data-math-original="k">\(k\)</span> 泄露 <span class="inline-formula" data-math-original="→ x=(sk−H)r⁻¹ mod q">\(\to  x=(sk-H)r^{-1} \bmod  q\)</span>；<span class="inline-formula" data-math-original="k">\(k\)</span> 重用 → 两式联立解出 <span class="inline-formula" data-math-original="k">\(k\)</span> 与 <span class="inline-formula" data-math-original="x">\(x\)</span>。这题几乎每年都考。</li>
+<li>优化：<span class="inline-formula" data-math-original="r">\(r\)</span> 与消息无关，可预计算 <span class="inline-formula" data-math-original="g^k">\(g^{k}\)</span> 与 <span class="inline-formula" data-math-original="k⁻¹">\(k^{-1}\)</span>；验证需两次模幂。</li>
+</ul>
+</div><div class="formula">\[r=(g^k\bmod p)\bmod q,\quad s=k^{-1}(z+xr)\bmod q\]</div><p class="crosslink"><a href="exercises.html#q-sign">DSA 随机数重用证明 →</a></p></section><section id="s76" class="note-section" data-pages="49,60,61" data-title="7.6 四种签名体制对比"><header class="section-head"><span class="section-no">7.6</span><div><h2>四种签名体制对比</h2><p>知识点清单 6.6 · 整理笔记</p></div><button type="button" class="source-link" data-page="49">原稿 P49、P60–61</button></header><div class="study-body"><div class="table-scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th>RSA 签名（教材裸公式）</th>
+<th>ElGamal 签名</th>
+<th>Schnorr 签名</th>
+<th>DSA</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>数学基础</td>
+<td>大整数分解</td>
+<td>离散对数（模 <span class="inline-formula" data-math-original="p">\(p\)</span>）</td>
+<td>离散对数（<span class="inline-formula" data-math-original="q">\(q\)</span> 阶子群）</td>
+<td>离散对数（<span class="inline-formula" data-math-original="q">\(q\)</span> 阶子群）</td>
+</tr>
+<tr>
+<td>签名内容</td>
+<td><span class="inline-formula" data-math-original="s=H(m)^d mod n">\(s=H(m)^{d} \bmod  n\)</span></td>
+<td><span class="inline-formula" data-math-original="(r,s)">\((r,s)\)</span></td>
+<td><span class="inline-formula" data-math-original="(e,s)">\((e,s)\)</span></td>
+<td><span class="inline-formula" data-math-original="(r,s)">\((r,s)\)</span></td>
+</tr>
+<tr>
+<td>是否随机</td>
+<td>否（确定）</td>
+<td>是（随机 <span class="inline-formula" data-math-original="k">\(k\)</span>）</td>
+<td>是（随机 <span class="inline-formula" data-math-original="k">\(k\)</span>）</td>
+<td>是（随机 <span class="inline-formula" data-math-original="k">\(k\)</span>）</td>
+</tr>
+<tr>
+<td>签名长度</td>
+<td>约 |n|</td>
+<td>约 2|p|</td>
+<td>约 2|q|（短）</td>
+<td>约 2|q|</td>
+</tr>
+<tr>
+<td>验证运算</td>
+<td>1 次模幂</td>
+<td>2 次模幂</td>
+<td>1~2 次模幂</td>
+<td>2 次模幂</td>
+</tr>
+<tr>
+<td>主要风险</td>
+<td>同态伪造、填充</td>
+<td><span class="inline-formula" data-math-original="k">\(k\)</span> 重用</td>
+<td><span class="inline-formula" data-math-original="k">\(k\)</span> 重用</td>
+<td><span class="inline-formula" data-math-original="k">\(k\)</span> 重用、<span class="inline-formula" data-math-original="k">\(k\)</span> 泄露</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><span class="note-tag exam">考点</span> ElGamal、Schnorr、DSA 共同的风险是随机数 <span class="inline-formula" data-math-original="k">\(k\)</span>：<strong>必须每次新取、保密、不可预测</strong>。这也解释为什么签名系统必须配 CSPRNG。</li>
+</ul>
+</div></section><section id="s77" class="note-section" data-pages="62" data-title="7.7 其他签名（了解）"><header class="section-head"><span class="section-no">7.7</span><div><h2>其他签名（了解）</h2><p>知识点清单 6.7 · 扩展阅读</p></div><button type="button" class="source-link" data-page="62">原稿 P62</button></header><div class="study-body"><ul>
+<li><strong>盲签名（Chaum 1983）</strong>：签名者不知道所签内容。RSA 版：<span class="inline-formula" data-math-original="A">\(A\)</span> 选盲因子 <span class="inline-formula" data-math-original="k">\(k\)</span>，送 <span class="inline-formula" data-math-original="t=mk^e">\(t=mk^{e}\)</span> 给 <span class="inline-formula" data-math-original="B">\(B\)</span>，<span class="inline-formula" data-math-original="B">\(B\)</span> 返回 <span class="inline-formula" data-math-original="t^d">\(t^{d}\)</span>，<span class="inline-formula" data-math-original="A">\(A\)</span> 算出 <span class="inline-formula" data-math-original="s=t^d/k=m^d">\(s=t^d/k=m^d\)</span>。三性质：不可见性、不可追踪性、不可否认性。用于电子现金/电子投票。</li>
+<li><strong>群签名</strong>：群成员可代表群签名，验证者只知是群内某人，争议时管理员可定位；用于投标、匿名举报。</li>
+<li><strong>不可否认签名</strong>：验证必须签名者配合，可控制验证范围。</li>
+<li>其他：代理签名、环签名、多重签名；标准如 GOST（俄）、ESIGN（NTT）。</li>
+</ul>
+</div></section><section id="quick" class="note-section" data-pages="49,61,62" data-title="速查 复习入口"><header class="section-head"><span class="section-no">速查</span><div><h2>复习入口</h2><p>Recall &amp; review</p></div><button type="button" class="source-link" data-page="49">原稿 P49、P61–62</button></header><ul class="check-list"><li><a href="#s71">基本概念与应满足的条件</a></li><li><a href="#s72">RSA 签名</a></li><li><a href="#s73">ElGamal 签名</a></li><li><a href="#s74">Schnorr 签名</a></li><li><a href="#s75">DSA 签名</a></li><li><a href="#s76">四种签名体制对比</a></li><li><a href="#s77">其他签名</a></li></ul><p class="crosslink"><a href="exercises.html#q-sign">签名随机数证明 →</a>　·　<a href="quick.html#overview">考前速查 →</a></p></section><section id="sources" class="note-section" data-pages="49,61,62" data-title="原始批注"><header class="section-head"><span class="section-no">原稿</span><div><h2>原始笔记</h2><p>密码学笔记_已批注.<span class="inline-formula" data-math-original="pdf · 3">\(pdf \cdot  3\)</span> 页对照</p></div></header><p>以下保留手写批注中的笔迹、图表和标记。每张图底部标注 PDF 文件页码，点击即可放大或翻页；其他关联手写页也可通过正文旁的入口查看。</p><div class="source-gallery" id="source-gallery" data-pages="49,61,62"></div><div class="source-method"><b>整理依据</b><ul><li>《密码学笔记_已批注.pdf》：图件按 PDF 文件实际页码编号。</li><li>《密码学知识点清单.md》：术语、原理及复习要点的重构来源。</li><li>末尾新增 P50–63：题意转写、个人结论与理解补充与易错提醒；不是官方标准答案。</li></ul><p>手写稿中的简写、遗漏条件和容易混淆之处，我在正文中单独展开。部分知识点与手写页按相近主题对应，不一定逐字出现在该页。</p></div></section>
+<div class="chapter-pagination"><a href="chapter-06.html"><small>上一页</small><b>← 哈希与消息认证</b></a><a href="chapter-08.html"><small>下一页</small><b>安全协议 →</b></a></div><footer class="paper-footer"><span>Xioku Notes · 893 密码学复习本</span><a href="#top">返回顶部 ↑</a></footer>
+    </article>
+  </main>
+  <aside class="reference-panel" id="reference-panel">
+    <div class="reference-inner">
+      <div class="ref-header"><h2>原稿对照</h2><button id="hide-source" type="button" title="隐藏原稿对照">×</button></div>
+      <span class="ref-sub">随正文定位 · 点击放大</span>
+      <div id="ref-heading" class="ref-heading">章节导读</div>
+      <div id="ref-pages" class="ref-pages"></div>
+      <div class="ref-note"><strong>阅读提示</strong><div><i class="key original-key"></i>手写笔记对照</div><div><i class="key supple-key"></i>理解补充</div><div><i class="key caution-key"></i>考研时注意</div></div>
+      <a href="#sources" class="all-pages">查看本页原稿 (3 页) →</a>
+    </div>
+  </aside>
+</div>
+<dialog id="image-dialog" class="image-dialog">
+  <div class="dialog-toolbar"><b id="image-title">原稿</b><div><button type="button" id="previous-image" title="上一个原稿">←</button><button type="button" id="next-image" title="下一个原稿">→</button><button type="button" id="close-image" title="关闭">×</button></div></div>
+  <div class="image-scroll"><img id="dialog-img" alt=""></div>
+  <div class="dialog-bottom"><a id="open-pdf" href="../密码学笔记_已批注.pdf" target="_blank" rel="noopener">打开原始 PDF</a><span>滚动查看 · Esc 关闭</span></div>
+</dialog>
+<dialog id="search-dialog" class="search-dialog"><div class="search-field"><span class="search-icon"></span><input type="search" id="search-input" autocomplete="off" placeholder="输入知识点、题目或术语，例如 RSA、CBC、P60" aria-label="搜索笔记"><button id="close-search" type="button" aria-label="关闭搜索">×</button></div><div class="search-results" id="search-results"><p>输入关键词搜索笔记内容。</p></div></dialog>
+<noscript><div class="noscript">JavaScript 已禁用：正文与图片仍可阅读，但搜索、公式渲染和原稿对照不可用。</div></noscript>
+</body>
+</html>

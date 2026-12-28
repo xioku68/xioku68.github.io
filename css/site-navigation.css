@@ -24,10 +24,15 @@ html:has(body[data-xnav-page="papers"]) { scroll-padding-top: calc(var(--xnav-he
 body[data-xnav-page="papers"] .site-head { top: var(--xnav-height); }
 body[data-xnav-page="papers"] .progress { top: calc(var(--xnav-height) + 58px); }
 body[data-xnav-page="papers"] .toc { top: calc(var(--xnav-height) + 86px); }
-body[data-xnav-page="crypto"] .side, body[data-xnav-page="crypto"] .progress, body[data-xnav-page="crypto"] .mobile-bar { top: var(--xnav-height); }
+/* 密码学复习本：全站导航之下再固定笔记顶栏，左右栏与进度条随之定位。 */
+html:has(body[data-xnav-page="crypto"]) { scroll-padding-top: calc(var(--xnav-height) + var(--header)); }
+body[data-xnav-page="crypto"] .topbar { top: var(--xnav-height); }
+body[data-xnav-page="crypto"] .sidebar, body[data-xnav-page="crypto"] .reference-panel { top: calc(var(--xnav-height) + var(--header)); height: calc(100vh - var(--xnav-height) - var(--header)); }
+body[data-xnav-page="crypto"] .reading-progress { top: calc(var(--xnav-height) + var(--header) - 2px); }
 body[data-xnav-page="network"] .topbar { top: var(--xnav-height); }
 body[data-xnav-page="network"] .sidebar { top: calc(var(--xnav-height) + 136px); max-height: calc(100vh - var(--xnav-height) - 150px); }
 body[data-xnav-page="lab"] .catalog-layout aside { top: calc(var(--xnav-height) + 100px); }
 @media (max-width: 960px) { body[data-xnav-page="network"] .sidebar { top: auto; max-height: none; } }
 @media (max-width: 900px) { .xnav-row { padding: 0 16px; } .xnav-desktop { display: none; } .xnav-mobile { display: block; } }
+@media (max-width: 720px) { body[data-xnav-page="crypto"] .sidebar, body[data-xnav-page="crypto"] .reference-panel { height: calc(100dvh - var(--xnav-height) - var(--header)); } }
 @media print { .xnav { display: none !important; } html { --xnav-height: 0px; } }

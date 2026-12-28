@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>考前速查 · Xioku Notes</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/styles/notes.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/auto-render.min.js"></script>
+
+<script defer src="assets/scripts/search-index.js"></script>
+<script defer src="assets/scripts/notes.js"></script>
+<link rel="stylesheet" href="/css/site-navigation.css"><script defer src="/js/site-navigation.js"></script></head>
+<body data-xnav-page="crypto"><header class="xnav" aria-label="全站导航"><div class="xnav-row"><a class="xnav-brand" href="/">xiokuの小さな世界</a><nav class="xnav-desktop" aria-label="主导航"><a href="/">首页</a><a href="/about/">关于</a><a href="/tags/">标签</a><a href="/categories/">分类</a><a href="/archives/">归档</a><a href="/papers/">真题</a><a href="/resources/">资源</a><a href="/notes/" aria-current="page">笔记</a></nav><details class="xnav-mobile"><summary>导航菜单</summary><nav aria-label="主导航"><a href="/">首页</a><a href="/about/">关于</a><a href="/tags/">标签</a><a href="/categories/">分类</a><a href="/archives/">归档</a><a href="/papers/">真题</a><a href="/resources/">资源</a><a href="/notes/" aria-current="page">笔记</a></nav></details></div></header>
+<header class="topbar">
+  <a class="brand" href="index.html" aria-label="返回专题首页"><span class="brand-mark">X</span><span>Xioku<span class="brand-notes"> Notes</span></span></a>
+  <div class="top-location"><span>893 复习笔记</span><span class="sep">/</span><b>密码学</b></div>
+  <button class="search-trigger" id="search-trigger" type="button"><span class="search-icon"></span> 搜索笔记 <kbd>Ctrl K</kbd></button>
+  <button class="top-act" id="source-toggle" type="button" aria-expanded="true">原稿对照</button>
+  <button class="mobile-menu" id="menu-toggle" type="button" aria-expanded="false">目录</button>
+</header>
+<div class="reading-progress" id="reading-progress"></div>
+<div class="layout" id="top">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-inner">
+<a class="side-course" href="index.html"><span class="course-tag">893</span><span><b>密码学</b><small>考前速查</small></span></a><label class="chapter-select-label" for="chapter-picker">切换章节</label><select id="chapter-picker" class="chapter-picker"><option value="index.html">专题首页</option><option value="chapter-01.html">01 · 密码学基础</option><option value="chapter-02.html">02 · 流密码</option><option value="chapter-03.html">03 · 分组密码</option><option value="chapter-04.html">04 · 公钥密码</option><option value="chapter-05.html">05 · 密钥管理</option><option value="chapter-06.html">06 · 哈希与消息认证</option><option value="chapter-07.html">07 · 数字签名</option><option value="chapter-08.html">08 · 安全协议</option><option value="exercises.html">复习题与证明</option><option value="conclusions.html">个人结论与易错点</option><option value="quick.html" selected>考前速查</option><option value="roadmap.html">密码大观 · 学习导图</option><option value="proofs.html">密码证明题 · 专项</option></select><div class="study-supplement-links"><a href="roadmap.html">密码大观 · 学习导图</a><a href="proofs.html">密码证明题 · 专项</a></div><nav aria-label="章节目录" class="chapter-nav"><a href="#overview" class="nav-item active">章节导读</a><div class="nav-group">本章知识点</div><a href="#s111" class="nav-item"><span>速查 1</span> 关键数字表</a><a href="#s112" class="nav-item"><span>速查 2</span> 公式墙</a><a href="#s113" class="nav-item"><span>速查 3</span> 二十组易混对照</a><a href="#s114" class="nav-item"><span>速查 4</span> 简答题的得分点写法</a><a href="#s115" class="nav-item"><span>速查 5</span> 复习路线与考纲优先级</a><a href="#sources" class="nav-item">原始批注 · 14 页</a></nav><div class="sidebar-end"><a href="index.html">← 专题首页</a><br><small>本地离线 · 保留 PDF 原稿</small></div>
+    </div>
+  </aside>
+  <main class="main-content">
+    <article class="paper">
+<section id="overview" class="overview note-section" data-pages="50" data-title="章节导读"><div class="breadcrumb"><a href="index.html">密码学</a><span> / </span><span>考前速查</span></div><div class="chapter-eyebrow"><span class="chapter-number">速查</span><span class="line"></span><span>考前速查</span></div><h1>考前速查</h1><div class="en-title">QUICK REFERENCE</div><p class="lead">把关键数字、公式墙、易混概念与答题方法集中到一页。</p><div class="syllabus"><span class="mini-label">复习重点</span><span>公式、对照表、考前复习路线。</span></div><div class="chapter-route"><a href="#s111"><span>重点</span><b>关键数字表</b><small>对应原稿 P57–62</small></a><a href="#s113"><span>关联</span><b>二十组易混对照</b><small>对应原稿 P57–63</small></a><a href="#s115"><span>关联</span><b>复习路线与考纲优先级</b><small>对应原稿 P63</small></a></div><div class="note-caption"><span>阅读建议</span> 建议先看正文，再对照右侧手写页。“手写笔记对照”说明当时的记法，“理解补充”梳理原理，“考研时注意”帮助分清易错条件。</div></section><section id="s111" class="note-section" data-pages="57,58,59,60,61,62" data-title="速查 1 关键数字表（默写用）"><header class="section-head"><span class="section-no">速查 1</span><div><h2>关键数字表（默写用）</h2><p>知识点清单 8.1 · 整理笔记</p></div><button type="button" class="source-link" data-page="57">原稿 P57–62</button></header><div class="study-body"><div class="table-scroll"><table>
+<thead>
+<tr>
+<th>算法/方案</th>
+<th>分组·输出</th>
+<th>密钥</th>
+<th>轮数/其他</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="inline-formula" data-math-original="n">\(n\)</span> 级 LFSR</td>
+<td>周期 <span class="inline-formula" data-math-original="≤ 2ⁿ−1">\(\le  2^{n}-1\)</span></td>
+<td>特征多项式 <span class="inline-formula" data-math-original="n">\(n\)</span> 次</td>
+<td><span class="inline-formula" data-math-original="m">\(m\)</span> 序列 = 本原多项式 + 非零初态，线性复杂度 <span class="inline-formula" data-math-original="n">\(n\)</span></td>
+</tr>
+<tr>
+<td>DES</td>
+<td>64 位</td>
+<td>64 位（有效 <strong>56</strong>）</td>
+<td>16 轮；子密钥 <strong>48</strong> 位；8 个 <span class="inline-formula" data-math-original="S">\(S\)</span> 盒（6→4）</td>
+</tr>
+<tr>
+<td>3DES</td>
+<td>64 位</td>
+<td>112（两密钥）/168（三密钥）</td>
+<td>EDE；<span class="inline-formula" data-math-original="k₁=k₂">\(k_{1}=k_{2}\)</span> 时退化为 DES</td>
+</tr>
+<tr>
+<td>IDEA</td>
+<td>64 位</td>
+<td>128 位</td>
+<td>8 轮；52 个 16 位子密钥</td>
+</tr>
+<tr>
+<td>AES</td>
+<td>128 位</td>
+<td>128/192/256</td>
+<td>10/12/14 轮；<span class="inline-formula" data-math-original="S">\(S\)</span> 盒 8→8</td>
+</tr>
+<tr>
+<td>SM4</td>
+<td>128 位</td>
+<td>128 位</td>
+<td>32 轮</td>
+</tr>
+<tr>
+<td>MD5</td>
+<td>输出 <strong>128</strong> 位</td>
+<td>—</td>
+<td>分组 512 位，MD 结构</td>
+</tr>
+<tr>
+<td>SHA-1</td>
+<td>输出 <strong>160</strong> 位</td>
+<td>—</td>
+<td>分组 512 位</td>
+</tr>
+<tr>
+<td>SHA-256</td>
+<td>输出 <strong>256</strong> 位</td>
+<td>—</td>
+<td>分组 512 位</td>
+</tr>
+<tr>
+<td>SHA-3</td>
+<td>224/256/384/512 位</td>
+<td>—</td>
+<td>Sponge，<span class="inline-formula" data-math-original="b=r+c">\(b=r+c\)</span></td>
+</tr>
+<tr>
+<td>HMAC</td>
+<td>同底层哈希</td>
+<td><span class="inline-formula" data-math-original="ipad=0x36">\(\mathrm{ipad}=\mathtt{0x36}\)</span>，<span class="inline-formula" data-math-original="opad=0x5C">\(\mathrm{opad}=\mathtt{0x5C}\)</span></td>
+<td>可预计算内/外层状态</td>
+</tr>
+<tr>
+<td>RSA</td>
+<td>—</td>
+<td><span class="inline-formula" data-math-original="n≥1024">\(n\ge 1024\)</span>；<span class="inline-formula" data-math-original="e=65537">\(e=65537\)</span></td>
+<td>分解 <span class="inline-formula" data-math-original="n">\(n\)</span> 是唯一已知攻破途径</td>
+</tr>
+<tr>
+<td>Rabin</td>
+<td>—</td>
+<td><span class="inline-formula" data-math-original="n=pq">\(n=pq\)</span>，<span class="inline-formula" data-math-original="p≡q≡3 mod 4">\(p\equiv q\equiv 3 \bmod  4\)</span></td>
+<td>解密出 <strong>4 个根</strong></td>
+</tr>
+<tr>
+<td>ElGamal</td>
+<td>—</td>
+<td><span class="inline-formula" data-math-original="p">\(p\)</span>、<span class="inline-formula" data-math-original="g">\(g\)</span>、<span class="inline-formula" data-math-original="x">\(x\)</span></td>
+<td>密文 2 倍膨胀，概率加密</td>
+</tr>
+<tr>
+<td>DSA</td>
+<td>—</td>
+<td>p 512–1024，q 160</td>
+<td>签名 <span class="inline-formula" data-math-original="(r,s)">\((r,s)\)</span></td>
+</tr>
+<tr>
+<td>ECC</td>
+<td>—</td>
+<td>160 位 <span class="inline-formula" data-math-original="≈ RSA 1024">\(\approx  \mathrm{RSA} 1024\)</span></td>
+<td>ECDLP，点运算</td>
+</tr>
+</tbody>
+</table></div>
+</div></section><section id="s112" class="note-section" data-pages="50,51,52,53,54,55,56,57,58,59,60,61" data-title="速查 2 公式墙"><header class="section-head"><span class="section-no">速查 2</span><div><h2>公式墙</h2><p>知识点清单 8.2 · 整理笔记</p></div><button type="button" class="source-link" data-page="50">原稿 P50–61</button></header><div class="formula-wall"><div class="wall-item"><h3>一次一密</h3><div class="formula">\[c=m\oplus k,\qquad m=c\oplus k\]</div></div><div class="wall-item"><h3>移位密码与仿射密码</h3><div class="formula">\[E_k(i)=(i+k)\bmod q,\qquad E_{k_1,k_0}(i)=(k_1i+k_0)\bmod q\]</div></div><div class="wall-item"><h3>维吉尼亚密码</h3><div class="formula">\[c_i=(m_i+k_i)\bmod q\]</div></div><div class="wall-item"><h3>LFSR</h3><div class="formula">\[\begin{aligned}a_{k+n}&amp;=c_1a_{k+n-1}\oplus\dots\oplus c_na_k\\p(x)&amp;=1+c_1x+\dots+c_nx^n\end{aligned}\]</div><p class="fineprint">特征多项式采用连接多项式约定。</p></div><div class="wall-item"><h3>Feistel</h3><div class="formula">\[\begin{aligned}L_i&amp;=R_{i-1}\\R_i&amp;=L_{i-1}\oplus F(R_{i-1},K_i)\end{aligned}\]</div><p class="fineprint">解密时轮密钥逆序。</p></div><div class="wall-item"><h3>DES 轮函数</h3><div class="formula">\[f(R,K)=P\bigl(S(E(R)\oplus K)\bigr)\]</div></div><div class="wall-item"><h3>CBC</h3><div class="formula">\[C_i=E_K(P_i\oplus C_{i-1}),\qquad C_0=\mathrm{IV}\]</div></div><div class="wall-item"><h3>CFB</h3><div class="formula">\[C_i=P_i\oplus\operatorname{MSB}_r(E_K(C_{i-1}))\]</div><p class="fineprint">完整分组反馈时可用上式；短段反馈需考虑移位寄存器。</p></div><div class="wall-item"><h3>OFB</h3><div class="formula">\[O_i=E_K(O_{i-1}),\qquad C_i=P_i\oplus O_i\]</div></div><div class="wall-item"><h3>CTR</h3><div class="formula">\[C_i=P_i\oplus E_K(T_i)\]</div><p class="fineprint">同一密钥下计数器块不能重复。</p></div><div class="wall-item"><h3>AES 列混淆</h3><div class="formula">\[\mathbf b=C\mathbf a,\qquad C=\begin{bmatrix}02&amp;03&amp;01&amp;01\\01&amp;02&amp;03&amp;01\\01&amp;01&amp;02&amp;03\\03&amp;01&amp;01&amp;02\end{bmatrix}\]</div><p class="fineprint">列多项式模 \(x^4+1\)；字节乘法在 \(\mathrm{GF}(2^8)\) 中，模 \(x^8+x^4+x^3+x+1\)。</p></div><div class="wall-item"><h3>RSA</h3><div class="formula">\[c=m^e\bmod n,\quad m=c^d\bmod n,\quad ed\equiv1\pmod{\varphi(n)}\]</div></div><div class="wall-item"><h3>RSA-CRT</h3><div class="formula">\[m=m_q+hq,\qquad h=q^{-1}(m_p-m_q)\bmod p\]</div></div><div class="wall-item"><h3>Rabin</h3><div class="formula">\[c=m^2\bmod n,\qquad m_p=c^{(p+1)/4}\bmod p\]</div></div><div class="wall-item"><h3>ElGamal 加密</h3><div class="formula">\[(C_1,C_2)=(g^k,my^k)\pmod p,\qquad m=C_2(C_1^x)^{-1}\bmod p\]</div></div><div class="wall-item"><h3>DH</h3><div class="formula">\[K=(g^b)^a=(g^a)^b=g^{ab}\pmod p\]</div></div><div class="wall-item"><h3>ECC 点加与倍点</h3><div class="formula">\[\begin{aligned}\lambda_{P+Q}&amp;=\frac{y_2-y_1}{x_2-x_1},\quad\lambda_{2P}=\frac{3x_1^2+a}{2y_1}\\x_3&amp;=\lambda^2-x_1-x_2\\y_3&amp;=\lambda(x_1-x_3)-y_1\end{aligned}\]</div><p class="fineprint">所有运算在有限域内，分母表示乘法逆元。</p></div><div class="wall-item"><h3>EC-ElGamal</h3><div class="formula">\[C_1=kG,\quad C_2=P_m+kQ,\quad P_m=C_2-dC_1\]</div></div><div class="wall-item"><h3>Schnorr 验证</h3><div class="formula">\[r^{\prime}=g^s y^{-e}\bmod p,\qquad e\stackrel{?}{=}H(r^{\prime}\Vert m)\]</div><p class="fineprint">使用第 7.4 节符号约定。</p></div><div class="wall-item"><h3>DSA</h3><div class="formula">\[\begin{aligned}r&amp;=(g^k\bmod p)\bmod q\\s&amp;=k^{-1}(H(m)+xr)\bmod q\\v&amp;=((g^{u_1}y^{u_2})\bmod p)\bmod q\stackrel{?}{=}r\end{aligned}\]</div></div><div class="wall-item"><h3>HMAC</h3><div class="formula">\[\operatorname{HMAC}_K(M)=H\bigl((K^+\oplus\mathrm{opad})\Vert H((K^+\oplus\mathrm{ipad})\Vert M)\bigr)\]</div></div><div class="wall-item"><h3>生日攻击</h3><div class="formula">\[2^{m/2}\]</div><p class="fineprint"><span class="inline-formula" data-math-original="m">\(m\)</span> 为输出位数（理想碰撞攻击量级）。</p></div></div></section><section id="s113" class="note-section" data-pages="57,58,59,60,61,62,63" data-title="速查 3 二十组易混对照"><header class="section-head"><span class="section-no">速查 3</span><div><h2>二十组易混对照</h2><p>知识点清单 8.3 · 整理笔记</p></div><button type="button" class="source-link" data-page="57">原稿 P57–63</button></header><div class="study-body"><div class="table-scroll"><table>
+<thead>
+<tr>
+<th>左边</th>
+<th>右边</th>
+<th>一句话区分</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>无条件安全</td>
+<td>计算安全</td>
+<td>前者不看算力（一次一密），后者依赖困难假设</td>
+</tr>
+<tr>
+<td>被动攻击</td>
+<td>主动攻击</td>
+<td>前者只窃听、难检测；后者会改、难预防</td>
+</tr>
+<tr>
+<td>扩散 Diffusion</td>
+<td>混淆 Confusion</td>
+<td>扩散糊住"明文—密文"关系；混淆糊住"密钥—密文"关系</td>
+</tr>
+<tr>
+<td>Feistel</td>
+<td>SPN</td>
+<td>Feistel 每轮只动一半且加解密相似；SPN 每轮动整个状态但要逆变换</td>
+</tr>
+<tr>
+<td>2DES</td>
+<td>3DES-EDE</td>
+<td>2DES 被中途相遇降到 <span class="inline-formula" data-math-original="2⁵⁷">\(2^{57}\)</span>；EDE 防止简单 2DES 中间相遇；有效强度不等于标称密钥总长度</td>
+</tr>
+<tr>
+<td>CBC 错误传播</td>
+<td>CFB / OFB</td>
+<td>CBC 2 块；CFB 多段且自同步；OFB 只错对应位却怕失步</td>
+</tr>
+<tr>
+<td>单向函数</td>
+<td>陷门单向函数</td>
+<td>后者"知道陷门就能求逆"，才是公钥密码的基础</td>
+</tr>
+<tr>
+<td>CDH</td>
+<td>DDH</td>
+<td>前者算 <span class="inline-formula" data-math-original="g^(ab)">\(g^{ab}\)</span>，后者判断它像不像随机</td>
+</tr>
+<tr>
+<td>RSA 加密</td>
+<td>RSA 签名</td>
+<td>加密用对方公钥、签名用自己私钥；顺序正好相反</td>
+</tr>
+<tr>
+<td>Rabin</td>
+<td>RSA</td>
+<td>Rabin 可证明等价于分解；RSA 只是"相信"等价</td>
+</tr>
+<tr>
+<td>ElGamal 加密</td>
+<td>ElGamal 签名</td>
+<td>加密要随机 <span class="inline-formula" data-math-original="k">\(k\)</span> 与 <span class="inline-formula" data-math-original="y^k">\(y^{k}\)</span>；签名要随机 <span class="inline-formula" data-math-original="k">\(k\)</span> 与 <span class="inline-formula" data-math-original="k⁻¹">\(k^{-1}\)</span></td>
+</tr>
+<tr>
+<td>MAC</td>
+<td>数字签名</td>
+<td>MAC 双方共钥、可否认；签名公私钥、不可否认</td>
+</tr>
+<tr>
+<td>抗弱碰撞</td>
+<td>抗强碰撞</td>
+<td>前者给定 <span class="inline-formula" data-math-original="x₁">\(x_{1}\)</span> 找 <span class="inline-formula" data-math-original="x₂">\(x_{2}\)</span>；后者自由找任意碰撞，通用碰撞攻击成本更低</td>
+</tr>
+<tr>
+<td>HMAC</td>
+<td>CBC-MAC</td>
+<td>HMAC 用 ipad/opad 双哈希；CBC-MAC 取 CBC 末块</td>
+</tr>
+<tr>
+<td>消息新鲜性</td>
+<td>主体活现性</td>
+<td>前者管"消息是不是新的"，后者管"对方是不是真在线"</td>
+</tr>
+<tr>
+<td>身份证实</td>
+<td>身份识别</td>
+<td>前者一对一验证"我是谁"，后者一对多检索"你是谁"</td>
+</tr>
+<tr>
+<td>链路加密</td>
+<td>端到端加密</td>
+<td>前者逐段解密、保护路由；后者中间不解密、路由明文</td>
+</tr>
+<tr>
+<td>Kerberos AS</td>
+<td>TGS</td>
+<td>AS 发 TGT（证明你是谁），TGS 发服务票据（换服务密钥）</td>
+</tr>
+<tr>
+<td>IPsec AH</td>
+<td>ESP</td>
+<td>AH 只认证不加密；ESP 加密 + 可选认证</td>
+</tr>
+<tr>
+<td>传输模式</td>
+<td>隧道模式</td>
+<td>前者保护载荷（端到端），后者保护整个 IP 包（网关到网关）</td>
+</tr>
+</tbody>
+</table></div>
+</div><p class="crosslink supplement-crosslink"><a href="roadmap.html#how-auth">用问题导图理解易混概念 →</a></p></section><section id="s114" class="note-section" data-pages="59,60,61,62" data-title="速查 4 简答题的得分点写法"><header class="section-head"><span class="section-no">速查 4</span><div><h2>简答题的得分点写法</h2><p>知识点清单 8.4 · 整理笔记</p></div><button type="button" class="source-link" data-page="59">原稿 P59–62</button></header><div class="study-body"><ul>
+<li><span class="note-tag essential">必背</span> 固定结构：<strong>一句话定义 + 3~5 个关键词（分点）+ 一句对比或优缺点 + 一句结论</strong>。阅卷按点给分，不必逐字背。</li>
+<li>举例（Feistel）：①定义：分组密码的迭代结构，把分组分成左右两半；②迭代：<span class="inline-formula" data-math-original="L_i=R_{i−1}">\(L_{i}=R_{i-1}\)</span>，<span class="inline-formula" data-math-original="R_i=L_{i−1}⊕F(R_{i−1},K_i)">\(R_{i}=L_{i-1}\oplus F(R_{i-1},K_{i})\)</span>；③解密：同一算法、子密钥逆序；④关键优势：<strong>轮函数不必可逆</strong>，加解密相似、省硬件；⑤结论：DES 采用该结构。</li>
+<li>举例（CBC）：①定义/公式：<span class="inline-formula" data-math-original="C_i=E_K(P_i⊕C_{i−1})">\(C_{i}=E_{K}(P_{i}\oplus C_{i-1})\)</span>，<span class="inline-formula" data-math-original="C₀=IV">\(C_{0}=\mathrm{IV}\)</span>；②特点：隐蔽统计特性、2 块错误传播、自同步；③并行性：加密不可、解密可；④IV 要求：随机不可预测。</li>
+<li><span class="note-tag exam">考点</span> 问"为什么/优缺点"时，一定分条 + 用"因为…所以…"连接，避免只写结论。</li>
+<li><span class="note-tag caution-tag">易错</span> 答题时把"加密/解密"、"公钥/私钥"、"选择明文/已知明文"写反，是失分重灾区——写完回读一遍角色。</li>
+</ul>
+</div></section><section id="s115" class="note-section" data-pages="63" data-title="速查 5 复习路线与考纲优先级"><header class="section-head"><span class="section-no">速查 5</span><div><h2>复习路线与考纲优先级</h2><p>知识点清单 8.5 · 整理笔记</p></div><button type="button" class="source-link" data-page="63">原稿 P63</button></header><div class="study-body"><ul>
+<li><span class="note-tag essential">必背</span> 按考纲六模块的复习顺序（也是本清单的章节顺序）：
+<ol>
+<li>基础概念 + 古典密码（送分，先把术语写对）；</li>
+<li>流密码（LFSR、<span class="inline-formula" data-math-original="m">\(m\)</span> 序列、同步/自同步）——概念题为主；</li>
+<li>分组密码（DES/AES/五模式）——重点复习（个人复习建议，非官方分值），简答 + 计算都可能出；</li>
+<li>公钥密码（RSA 必会算，DH/ElGamal/ECC 会写流程）；</li>
+<li>哈希与 MAC（性质、生日攻击、HMAC 结构）；</li>
+<li>数字签名（RSA/DSA/Schnorr/ElGamal 四套流程）；</li>
+<li>安全协议（Kerberos、X.509/PKI、SSL/TLS、IPsec）。</li>
+</ol>
+</li>
+<li><span class="note-tag exam">考点</span> 计算题要单独练的四类：<strong>LFSR 递推与周期、RSA 加解密与求逆元、椭圆曲线点运算、生日攻击复杂度</strong>。</li>
+<li><span class="note-tag exam">考点</span> 考纲明确要求但容易漏的：信息论安全（一次一密）、CBC-MAC、IPsec 与 IKE、X.509 与 PKI、传输层安全。</li>
+<li>课件超出考纲、了解即可（不必深挖）：差分/线性密码分析的具体算法、SAFER+、IDEA 细节、背包与 NTRU、Shamir 门限秘密分割、后量子算法。</li>
+<li>本清单中标注<span class="note-tag essential">必背</span> 的条目建议能默写关键词；<span class="note-tag exam">考点</span> 条目至少能认出并说一句；其余条目读懂即可。</li>
+</ul>
+</div></section><section id="sources" class="note-section" data-pages="50,51,52,53,54,55,56,57,58,59,60,61,62,63" data-title="原始批注"><header class="section-head"><span class="section-no">原稿</span><div><h2>原始笔记</h2><p>密码学笔记_已批注.<span class="inline-formula" data-math-original="pdf · 14">\(pdf \cdot  14\)</span> 页对照</p></div></header><p>以下保留手写批注中的笔迹、图表和标记。每张图底部标注 PDF 文件页码，点击即可放大或翻页；其他关联手写页也可通过正文旁的入口查看。</p><div class="source-gallery" id="source-gallery" data-pages="50,51,52,53,54,55,56,57,58,59,60,61,62,63"></div><div class="source-method"><b>整理依据</b><ul><li>《密码学笔记_已批注.pdf》：图件按 PDF 文件实际页码编号。</li><li>《密码学知识点清单.md》：术语、原理及复习要点的重构来源。</li><li>末尾新增 P50–63：题意转写、个人结论与理解补充与易错提醒；不是官方标准答案。</li></ul><p>手写稿中的简写、遗漏条件和容易混淆之处，我在正文中单独展开。部分知识点与手写页按相近主题对应，不一定逐字出现在该页。</p></div></section>
+<div class="chapter-pagination"><a href="conclusions.html"><small>上一页</small><b>← 个人结论与易错点</b></a><a href="index.html"><small>专题首页</small><b>全部章节 →</b></a></div><footer class="paper-footer"><span>Xioku Notes · 893 密码学复习本</span><a href="#top">返回顶部 ↑</a></footer>
+    </article>
+  </main>
+  <aside class="reference-panel" id="reference-panel">
+    <div class="reference-inner">
+      <div class="ref-header"><h2>原稿对照</h2><button id="hide-source" type="button" title="隐藏原稿对照">×</button></div>
+      <span class="ref-sub">随正文定位 · 点击放大</span>
+      <div id="ref-heading" class="ref-heading">章节导读</div>
+      <div id="ref-pages" class="ref-pages"></div>
+      <div class="ref-note"><strong>阅读提示</strong><div><i class="key original-key"></i>手写笔记对照</div><div><i class="key supple-key"></i>理解补充</div><div><i class="key caution-key"></i>考研时注意</div></div>
+      <a href="#sources" class="all-pages">查看本页原稿 (14 页) →</a>
+    </div>
+  </aside>
+</div>
+<dialog id="image-dialog" class="image-dialog">
+  <div class="dialog-toolbar"><b id="image-title">原稿</b><div><button type="button" id="previous-image" title="上一个原稿">←</button><button type="button" id="next-image" title="下一个原稿">→</button><button type="button" id="close-image" title="关闭">×</button></div></div>
+  <div class="image-scroll"><img id="dialog-img" alt=""></div>
+  <div class="dialog-bottom"><a id="open-pdf" href="../密码学笔记_已批注.pdf" target="_blank" rel="noopener">打开原始 PDF</a><span>滚动查看 · Esc 关闭</span></div>
+</dialog>
+<dialog id="search-dialog" class="search-dialog"><div class="search-field"><span class="search-icon"></span><input type="search" id="search-input" autocomplete="off" placeholder="输入知识点、题目或术语，例如 RSA、CBC、P60" aria-label="搜索笔记"><button id="close-search" type="button" aria-label="关闭搜索">×</button></div><div class="search-results" id="search-results"><p>输入关键词搜索笔记内容。</p></div></dialog>
+<noscript><div class="noscript">JavaScript 已禁用：正文与图片仍可阅读，但搜索、公式渲染和原稿对照不可用。</div></noscript>
+</body>
+</html>

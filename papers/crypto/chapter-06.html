@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>哈希与消息认证 · Xioku Notes</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/styles/notes.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/auto-render.min.js"></script>
+
+<script defer src="assets/scripts/search-index.js"></script>
+<script defer src="assets/scripts/notes.js"></script>
+<link rel="stylesheet" href="/css/site-navigation.css"><script defer src="/js/site-navigation.js"></script></head>
+<body data-xnav-page="crypto"><header class="xnav" aria-label="全站导航"><div class="xnav-row"><a class="xnav-brand" href="/">xiokuの小さな世界</a><nav class="xnav-desktop" aria-label="主导航"><a href="/">首页</a><a href="/about/">关于</a><a href="/tags/">标签</a><a href="/categories/">分类</a><a href="/archives/">归档</a><a href="/papers/">真题</a><a href="/resources/">资源</a><a href="/notes/" aria-current="page">笔记</a></nav><details class="xnav-mobile"><summary>导航菜单</summary><nav aria-label="主导航"><a href="/">首页</a><a href="/about/">关于</a><a href="/tags/">标签</a><a href="/categories/">分类</a><a href="/archives/">归档</a><a href="/papers/">真题</a><a href="/resources/">资源</a><a href="/notes/" aria-current="page">笔记</a></nav></details></div></header>
+<header class="topbar">
+  <a class="brand" href="index.html" aria-label="返回专题首页"><span class="brand-mark">X</span><span>Xioku<span class="brand-notes"> Notes</span></span></a>
+  <div class="top-location"><span>893 复习笔记</span><span class="sep">/</span><b>密码学</b></div>
+  <button class="search-trigger" id="search-trigger" type="button"><span class="search-icon"></span> 搜索笔记 <kbd>Ctrl K</kbd></button>
+  <button class="top-act" id="source-toggle" type="button" aria-expanded="true">原稿对照</button>
+  <button class="mobile-menu" id="menu-toggle" type="button" aria-expanded="false">目录</button>
+</header>
+<div class="reading-progress" id="reading-progress"></div>
+<div class="layout" id="top">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-inner">
+<a class="side-course" href="index.html"><span class="course-tag">893</span><span><b>密码学</b><small>哈希与消息认证</small></span></a><label class="chapter-select-label" for="chapter-picker">切换章节</label><select id="chapter-picker" class="chapter-picker"><option value="index.html">专题首页</option><option value="chapter-01.html">01 · 密码学基础</option><option value="chapter-02.html">02 · 流密码</option><option value="chapter-03.html">03 · 分组密码</option><option value="chapter-04.html">04 · 公钥密码</option><option value="chapter-05.html">05 · 密钥管理</option><option value="chapter-06.html" selected>06 · 哈希与消息认证</option><option value="chapter-07.html">07 · 数字签名</option><option value="chapter-08.html">08 · 安全协议</option><option value="exercises.html">复习题与证明</option><option value="conclusions.html">个人结论与易错点</option><option value="quick.html">考前速查</option><option value="roadmap.html">密码大观 · 学习导图</option><option value="proofs.html">密码证明题 · 专项</option></select><div class="study-supplement-links"><a href="roadmap.html">密码大观 · 学习导图</a><a href="proofs.html">密码证明题 · 专项</a></div><nav aria-label="章节目录" class="chapter-nav"><a href="#overview" class="nav-item active">章节导读</a><div class="nav-group">本章知识点</div><a href="#s61" class="nav-item"><span>6.1</span> 定义与安全性质</a><a href="#s62" class="nav-item"><span>6.2</span> 生日攻击</a><a href="#s63" class="nav-item"><span>6.3</span> 迭代结构与长度扩展攻击</a><a href="#s64" class="nav-item"><span>6.4</span> MD5 与 SHA 系列</a><a href="#s65" class="nav-item"><span>6.5</span> 消息认证码</a><a href="#s66" class="nav-item"><span>6.6</span> MAC、哈希、加密、签名的分工</a><div class="nav-group">复习索引</div><a href="#quick" class="nav-item">本章速查</a><a href="#sources" class="nav-item">原始批注 · 6 页</a></nav><div class="sidebar-end"><a href="index.html">← 专题首页</a><br><small>本地离线 · 保留 PDF 原稿</small></div>
+    </div>
+  </aside>
+  <main class="main-content">
+    <article class="paper">
+<section id="overview" class="overview note-section" data-pages="43" data-title="章节导读"><div class="breadcrumb"><a href="index.html">密码学</a><span> / </span><span>哈希与消息认证</span></div><div class="chapter-eyebrow"><span class="chapter-number">06</span><span class="line"></span><span>哈希与消息认证</span></div><h1>哈希与消息认证</h1><div class="en-title">HASH &amp; MESSAGE AUTHENTICATION</div><p class="lead">区分原像、第二原像与碰撞，理解迭代杂凑及 MAC、HMAC 的用途。</p><div class="syllabus"><span class="mini-label">复习重点</span><span>Hash 三性质、生日攻击、MD5/SHA、CBC-MAC、HMAC。</span></div><div class="chapter-route"><a href="#s61"><span>重点</span><b>定义与安全性质</b><small>对应原稿 P43–44、P58</small></a><a href="#s64"><span>关联</span><b>MD5 与 SHA 系列</b><small>对应原稿 P45–47</small></a><a href="#s66"><span>关联</span><b>MAC、哈希、加密、签名的分工</b><small>对应原稿 P43、P48、P52–53</small></a></div><div class="note-caption"><span>阅读建议</span> 建议先看正文，再对照右侧手写页。“手写笔记对照”说明当时的记法，“理解补充”梳理原理，“考研时注意”帮助分清易错条件。</div></section><section id="s61" class="note-section" data-pages="43,44,58" data-title="6.1 定义与安全性质"><header class="section-head"><span class="section-no">6.1</span><div><h2>定义与安全性质</h2><p>知识点清单 5.1 · 整理笔记</p></div><button type="button" class="source-link" data-page="43">原稿 P43–44、P58</button></header><div class="study-body"><ul>
+<li>定义：哈希函数 <span class="inline-formula" data-math-original="H:{0,1}* → {0,1}ⁿ">\(H:\{0,1\}^{*}\to\{0,1\}^n\)</span>，把任意长度消息 <span class="inline-formula" data-math-original="M">\(M\)</span> 压缩成固定 <span class="inline-formula" data-math-original="n">\(n\)</span> 位摘要 <span class="inline-formula" data-math-original="h=H(M)">\(h=H(M)\)</span>。</li>
+<li><span class="note-tag essential">必背</span> 三条设计目标：易计算、压缩（任意长→定长）、单向 + 抗碰撞。</li>
+<li><span class="note-tag essential">必背</span> 三个安全性质（理想 <span class="inline-formula" data-math-original="n">\(n\)</span> 位哈希的通用攻击复杂度不同）：
+<ul>
+<li><strong>单向性（原像抵抗）</strong>：给定 <span class="inline-formula" data-math-original="h">\(h\)</span> 找 <span class="inline-formula" data-math-original="M">\(M\)</span> 使 <span class="inline-formula" data-math-original="H(M)=h">\(H(M)=h\)</span> 不可行，复杂度约 <strong><span class="inline-formula" data-math-original="2ⁿ">\(2^{n}\)</span></strong>；</li>
+<li><strong>抗弱碰撞（第二原像抵抗）</strong>：给定 <span class="inline-formula" data-math-original="M₁">\(M_{1}\)</span> 找 <span class="inline-formula" data-math-original="M₂≠M₁">\(M_{2}\ne M_{1}\)</span> 使 <span class="inline-formula" data-math-original="H(M₁)=H(M₂)">\(H(M_{1})=H(M_{2})\)</span> 不可行，约 <strong><span class="inline-formula" data-math-original="2ⁿ">\(2^{n}\)</span></strong>；</li>
+<li><strong>抗强碰撞</strong>：找任意 <span class="inline-formula" data-math-original="M₁≠M₂">\(M_{1}\ne M_{2}\)</span> 碰撞不可行，约 <strong><span class="inline-formula" data-math-original="2^(n/2)">\(2^{n/2}\)</span></strong>（生日攻击）——它是要求攻击者不能自由寻找任意一对碰撞的性质，通用碰撞攻击成本反而更低。</li>
+</ul>
+</li>
+<li><span class="note-tag essential">必背</span> <strong>雪崩效应</strong>：输入改 1 bit，输出约一半比特改变；输出长度一般 不少于 128 位（常见现代摘要为 256 位以上）。</li>
+<li><span class="note-tag caution-tag">易错</span> 碰撞<strong>必然存在</strong>（输入无限、输出 <span class="inline-formula" data-math-original="2ⁿ">\(2^{n}\)</span>，鸽巢原理），安全要求只是"找不到"，不是"不存在"。</li>
+<li><span class="note-tag exam">考点</span> 设计禁忌：可加性 <span class="inline-formula" data-math-original="H(x₁)+H(x₂)=H(x₁+x₂)">\(H(x_{1})+H(x_{2})=H(x_{1}+x_{2})\)</span>、线性 <span class="inline-formula" data-math-original="aH(x)=H(ax)">\(aH(x)=H(ax)\)</span>、局部置换、连续性、输出过短——都能被用来构造原像或碰撞。</li>
+<li><span class="note-tag essential">必背</span> 三种使用方式（考纲"使用方式"就是这三个）：
+<ol>
+<li><strong>公平提交</strong>：先送 <span class="inline-formula" data-math-original="H(x,r)">\(H(x,r)\)</span> 承诺，事后再送 <span class="inline-formula" data-math-original="(x,r)">\((x,r)\)</span> 验证，承诺后不能改口；</li>
+<li><strong>简易身份识别</strong>：<span class="inline-formula" data-math-original="B">\(B\)</span> 发随机 <span class="inline-formula" data-math-original="x₁">\(x_{1}\)</span>，<span class="inline-formula" data-math-original="A">\(A\)</span> 回 <span class="inline-formula" data-math-original="H(x₁,password)">\(H(x_1,\text{password})\)</span>，每次随机防重放；</li>
+<li><strong>数字签名辅助</strong>：签名 <span class="inline-formula" data-math-original="H(m)">\(H(m)\)</span> 而不是 <span class="inline-formula" data-math-original="m">\(m\)</span> 本身。</li>
+</ol>
+</li>
+<li><span class="note-tag essential">必背</span> 报文保护的三种经典组合：
+<ol>
+<li><span class="inline-formula" data-math-original="M‖H(M)">\(M\Vert H(M)\)</span>：只检错，<strong>无密钥、可被整体替换</strong>；</li>
+<li><span class="inline-formula" data-math-original="M‖E_K[H(M)]">\(M\Vert E_K[H(M)]\)</span>：教材中的认证构造示意，不保密，实际应采用标准 MAC；</li>
+<li><span class="inline-formula" data-math-original="E_K[M‖H(M)]">\(E_{K}[M\Vert H(M)]\)</span>：教材中的整体加密示意；是否达到认证完整性取决于构造，实际用 AEAD 或可靠 EtM。</li>
+</ol>
+</li>
+<li><span class="note-tag caution-tag">易错</span> 哈希<strong>不提供机密性</strong>；无密钥哈希抗不住主动篡改，需要 MAC 或签名。</li>
+</ul>
+</div><div class="formula">\[H:\{0,1\}^*\to\{0,1\}^n\]</div><p class="crosslink"><a href="conclusions.html#c-mac">哈希、MAC 与加密的组合 →</a></p></section><section id="s62" class="note-section" data-pages="44" data-title="6.2 生日攻击"><header class="section-head"><span class="section-no">6.2</span><div><h2>生日攻击</h2><p>知识点清单 5.2 · 整理笔记</p></div><button type="button" class="source-link" data-page="44">原稿 P44</button></header><div class="study-body"><ul>
+<li><span class="note-tag essential">必背</span> 生日悖论：365 天中 23 人就有约 50.7% 概率至少两人同生日；<span class="inline-formula" data-math-original="n">\(n\)</span> 人碰撞概率 <span class="inline-formula" data-math-original="≈ 1−e^(−n²/(2N))">\(\approx  1-e^{-n^{2}/(2N)}\)</span>，<span class="inline-formula" data-math-original="n≈1.177√N">\(n\approx1.177\sqrt N\)</span> 时约 <span class="inline-formula" data-math-original="1/2">\(1/2\)</span>。</li>
+<li><span class="note-tag essential">必背</span> <strong>第 <span class="inline-formula" data-math-original="I">\(I\)</span> 类生日攻击（目标固定）</strong>：给定哈希值 <span class="inline-formula" data-math-original="h">\(h\)</span> 找 <span class="inline-formula" data-math-original="M">\(M\)</span> 使 <span class="inline-formula" data-math-original="H(M)=h">\(H(M)=h\)</span>，平均约 <strong><span class="inline-formula" data-math-original="2ⁿ">\(2^{n}\)</span></strong> 次（本质是原像攻击）。</li>
+<li><span class="note-tag essential">必背</span> <strong>第 II 类生日攻击（碰撞）</strong>：找任意 <span class="inline-formula" data-math-original="M₁≠M₂">\(M_{1}\ne M_{2}\)</span> 使 <span class="inline-formula" data-math-original="H(M₁)=H(M₂)">\(H(M_{1})=H(M_{2})\)</span>，约 <strong><span class="inline-formula" data-math-original="2^(n/2)">\(2^{n/2}\)</span></strong> 次即可。</li>
+<li><span class="note-tag essential">必背</span> 关键数字：<span class="inline-formula" data-math-original="m=128 →">\(m=128 \to \)</span> 理想碰撞 <span class="inline-formula" data-math-original="2⁶⁴">\(2^{64}\)</span>；<span class="inline-formula" data-math-original="m=160 → 2⁸⁰">\(m=160 \to  2^{80}\)</span>；<span class="inline-formula" data-math-original="m=256 → 2¹²⁸">\(m=256 \to  2^{128}\)</span>；<span class="inline-formula" data-math-original="m=64 → 2³²">\(m=64 \to  2^{32}\)</span>。</li>
+<li><span class="note-tag essential">必背</span> 结论：哈希在理想条件下的碰撞安全位数是输出位数的<strong>一半</strong>——128 位哈希只相当于 64 位安全强度，已不够；这就是 SHA-256 成为门槛的原因。</li>
+</ul>
+</div><div class="formula">\[P_{\rm collision}\approx1-e^{-q(q-1)/(2\cdot2^n)}\]</div></section><section id="s63" class="note-section" data-pages="44,45" data-title="6.3 迭代结构与长度扩展攻击"><header class="section-head"><span class="section-no">6.3</span><div><h2>迭代结构与长度扩展攻击</h2><p>知识点清单 5.3 · 整理笔记</p></div><button type="button" class="source-link" data-page="44">原稿 P44–45</button></header><div class="study-body"><ul>
+<li><span class="note-tag essential">必背</span> <strong>Merkle-Damgård 结构</strong>：填充 <span class="inline-formula" data-math-original="M‖1‖0^k‖len(M)">\(M\Vert 1\Vert 0^{k}\Vert \operatorname{len} (M)\)</span> 到块长整数倍；<span class="inline-formula" data-math-original="h₀=IV">\(h_{0}=\mathrm{IV}\)</span>，逐块 <span class="inline-formula" data-math-original="h_i = f(h_{i−1}, M_i)">\(h_{i} = f(h_{i-1}, M_{i})\)</span>，输出 <span class="inline-formula" data-math-original="h_L">\(h_{L}\)</span>。</li>
+<li>填充规则：MD5/SHA-1/SHA-256 补到 <strong><span class="inline-formula" data-math-original="448 mod 512">\(448 \bmod  512\)</span></strong> 后加 <strong>64 位</strong>长度；SHA-512 补到 <strong><span class="inline-formula" data-math-original="896 mod 1024">\(896 \bmod  1024\)</span></strong> 后加 <strong>128 位</strong>长度。</li>
+<li>压缩函数 <span class="inline-formula" data-math-original="f">\(f\)</span>：定长输入 → 更短定长输出；若 <span class="inline-formula" data-math-original="f">\(f\)</span> 抗碰撞且填充无歧义，则整体 <span class="inline-formula" data-math-original="H">\(H\)</span> 抗碰撞。</li>
+<li><span class="note-tag essential">必背</span> <strong>长度扩展攻击</strong>：已知 <span class="inline-formula" data-math-original="H(M)">\(H(M)\)</span> 与 <span class="inline-formula" data-math-original="len(M)">\(\operatorname{len} (M)\)</span>，<strong>无需密钥</strong>即可算出 <span class="inline-formula" data-math-original="H(M‖pad‖X)=f(H(M),X′)">\(H(M\Vert \mathrm{pad}\Vert X)=f(H(M),X')\)</span>；对 MD5、SHA-1、SHA-256、SHA-512 等暴露完整内部状态的结构有效；截断摘要变体不能直接套用。</li>
+<li><span class="note-tag essential">必背</span> 防御：<strong>HMAC</strong>（密钥参与内外两层）、SHA-3（Sponge 结构，天然免疫）、绝不把 <span class="inline-formula" data-math-original="H(M)">\(H(M)\)</span> 直接当 MAC 用。</li>
+</ul>
+</div><div class="flowline"><div><b>消息 <span class="inline-formula" data-math-original="M">\(M\)</span></b><small>按规则填充</small></div><span>→</span><div><b>消息块</b><small><span class="inline-formula" data-math-original="M₁ … Mₙ">\(M_{1} \dots  M_{n}\)</span></small></div><span>→</span><div class="flow-green"><b>迭代压缩</b><small><span class="inline-formula" data-math-original="hᵢ = f(hᵢ₋₁,Mᵢ)">\(h_{i} = f(h_{i-1},M_{i})\)</span></small></div><span>→</span><div><b>摘要 <span class="inline-formula" data-math-original="h">\(h\)</span></b><small>固定长度</small></div></div></section><section id="s64" class="note-section" data-pages="45,46,47" data-title="6.4 MD5 与 SHA 系列"><header class="section-head"><span class="section-no">6.4</span><div><h2>MD5 与 SHA 系列</h2><p>知识点清单 5.4 · 整理笔记</p></div><button type="button" class="source-link" data-page="45">原稿 P45–47</button></header><div class="study-body"><div class="table-scroll"><table>
+<thead>
+<tr>
+<th>算法</th>
+<th>输出</th>
+<th>分组</th>
+<th>轮/步</th>
+<th>结构</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MD5</td>
+<td>128 位</td>
+<td>512 位</td>
+<td>4 轮×16 步</td>
+<td>MD，小端</td>
+</tr>
+<tr>
+<td>SHA-1</td>
+<td>160 位</td>
+<td>512 位</td>
+<td>80 步（<span class="inline-formula" data-math-original="4×20">\(4\times 20\)</span>）</td>
+<td>MD，大端</td>
+</tr>
+<tr>
+<td>SHA-256</td>
+<td>256 位</td>
+<td>512 位</td>
+<td>64 轮</td>
+<td>MD，大端</td>
+</tr>
+<tr>
+<td>SHA-512</td>
+<td>512 位</td>
+<td>1024 位</td>
+<td>80 轮</td>
+<td>MD，大端</td>
+</tr>
+<tr>
+<td>SHA-3</td>
+<td>224/256/384/512</td>
+<td>—</td>
+<td>—</td>
+<td><strong>Sponge（Keccak）</strong></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>MD5：4 个 32 位寄存器 <span class="inline-formula" data-math-original="A,B,C,D">\(A,B,C,D\)</span>（初值 0x67452301 等），每步 <span class="inline-formula" data-math-original="a = b + ((a + F(b,c,d) + X[k] + T[i])">\(a = b + ((a + F(b,c,d) + X[k] + T[i])\)</span> 循环左移 <span class="inline-formula" data-math-original="s">\(s\)</span> 位)，<span class="inline-formula" data-math-original="F">\(F\)</span> 依次取与/或/异或/选择，T[i] 取 <span class="inline-formula" data-math-original="2³²·|sin i|">\(2^{32}\cdot |\sin  i|\)</span> 的整数部分。</li>
+<li><span class="note-tag exam">考点</span> MD5 已在 2004 年被王小云团队攻破（可实用地构造碰撞），<strong>不能用于签名与证书</strong>；SHA-1 于 2017 年被 SHAttered 实际碰撞，也应淘汰。</li>
+<li>SHA-2 目前仍安全；SHA-3 用 Sponge（吸收 + 挤压），<strong>天然抗长度扩展</strong>，与 SHA-2 并存。</li>
+</ul>
+</div></section><section id="s65" class="note-section" data-pages="43,48,52,53" data-title="6.5 消息认证码：CBC-MAC 与 HMAC"><header class="section-head"><span class="section-no">6.5</span><div><h2>消息认证码：CBC-MAC 与 HMAC</h2><p>知识点清单 5.5 · 整理笔记</p></div><button type="button" class="source-link" data-page="43">原稿 P43、P48、P52–53</button></header><div class="study-body"><ul>
+<li>定义：收发双方共享密钥 <span class="inline-formula" data-math-original="K">\(K\)</span>，<span class="inline-formula" data-math-original="MAC = C_K(M)">\(\mathrm{MAC} = C_{K}(M)\)</span> 为定长标签；接收方用同一 <span class="inline-formula" data-math-original="K">\(K\)</span> 重算比对。</li>
+<li><span class="note-tag essential">必背</span> MAC 的三个作用：<strong>完整性、数据源认证、防篡改防伪造</strong>，配合序号/时戳可防重放；<strong>不提供机密性</strong>。</li>
+<li>MAC 一般无逆函数（单向），知道 <span class="inline-formula" data-math-original="K">\(K\)</span> 也只能由 <span class="inline-formula" data-math-original="M">\(M\)</span> 算 <span class="inline-formula" data-math-original="C">\(C\)</span>；但<strong>双方都能生成，故不能抗抵赖</strong>。</li>
+<li><span class="note-tag essential">必背</span> <strong>CBC-MAC（DAA）</strong>：<span class="inline-formula" data-math-original="IV=0">\(\mathrm{IV}=0\)</span>，<span class="inline-formula" data-math-original="C₀=0">\(C_{0}=0\)</span>，<span class="inline-formula" data-math-original="C_i=E_K(M_i⊕C_{i−1})">\(C_{i}=E_{K}(M_{i}\oplus C_{i-1})\)</span>，<strong>MAC 取最后一块 <span class="inline-formula" data-math-original="C_n">\(C_{n}\)</span></strong>（DAA 常取前 32 位）。</li>
+<li><span class="note-tag essential">必背</span> CBC-MAC 缺陷：只对<strong>固定长度</strong>消息安全。变长时有长度扩展——已知单块 <span class="inline-formula" data-math-original="M">\(M\)</span> 的 <span class="inline-formula" data-math-original="MAC t=E_K(M)">\(\mathrm{MAC} t=E_{K}(M)\)</span>，则 <span class="inline-formula" data-math-original="M‖(t⊕M)">\(M\Vert (t\oplus M)\)</span> 的 CBC-MAC 仍为 <span class="inline-formula" data-math-original="t">\(t\)</span>。</li>
+<li>改进：消息前加长度、采用标准 <strong>CMAC/OMAC</strong>（最后一块使用派生子密钥与相应填充）、或限定固定长度。</li>
+<li><span class="note-tag essential">必背</span> <strong>HMAC 结构</strong>：</li>
+</ul>
+<div class="formula">\[\operatorname{HMAC}_K(M)=H((K^+\oplus opad)\Vert H((K^+\oplus ipad)\Vert M))\]</div>
+<p>其中 <span class="inline-formula" data-math-original="ipad=0x36">\(\mathrm{ipad}=\mathtt{0x36}\)</span> 重复、<span class="inline-formula" data-math-original="opad=0x5C">\(\mathrm{opad}=\mathtt{0x5C}\)</span> 重复，<span class="inline-formula" data-math-original="K⁺">\(K^{+}\)</span> 为 <span class="inline-formula" data-math-original="K">\(K\)</span> 补零或哈希到分组长度。</p>
+<ul>
+<li><span class="note-tag exam">考点</span> HMAC 安全性：以 <span class="inline-formula" data-math-original="H">\(H\)</span> 的压缩函数为伪随机函数（PRF），并非直接依赖 <span class="inline-formula" data-math-original="H">\(H\)</span> 的普通抗碰撞性；底层压缩函数和密钥处理仍须满足相应安全假设。用于 TLS、IPsec、SSH。</li>
+<li><span class="note-tag caution-tag">易错</span> HMAC 是<strong>两次哈希</strong>；CBC-MAC 基于分组密码且要求定长；两者都不提供不可否认性。</li>
+</ul>
+</div><p class="crosslink"><a href="conclusions.html#c-mac">P52–53 消息认证与加密顺序图 →</a></p><p class="crosslink supplement-crosslink"><a href="roadmap.html#how-auth">从认证需求理解 MAC 的起源 →</a></p></section><section id="s66" class="note-section" data-pages="43,48,52,53" data-title="6.6 MAC、哈希、加密、签名的分工"><header class="section-head"><span class="section-no">6.6</span><div><h2>MAC、哈希、加密、签名的分工</h2><p>知识点清单 5.6 · 整理笔记</p></div><button type="button" class="source-link" data-page="43">原稿 P43、P48、P52–53</button></header><div class="study-body"><div class="table-scroll"><table>
+<thead>
+<tr>
+<th>需求</th>
+<th>该用什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>只检错（防传输错误）</td>
+<td>哈希/CRC（无密钥）</td>
+</tr>
+<tr>
+<td>防篡改 + 防冒充，且双方共享密钥</td>
+<td><strong>MAC</strong>（HMAC/CBC-MAC）</td>
+</tr>
+<tr>
+<td>公开验证 + 不可否认</td>
+<td><strong>数字签名</strong></td>
+</tr>
+<tr>
+<td>保密</td>
+<td>加密（对称或公钥）</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>与加密的关系：加密给机密性但<strong>不保证完整性</strong>（CBC/CTR 都可被篡改），故常用 <strong>先加密再 MAC</strong>（Encrypt-then-MAC）。</li>
+<li>与签名的关系：MAC 对称、可否认；签名非对称、可公开验证、不可否认。</li>
+</ul>
+</div></section><section id="quick" class="note-section" data-pages="43,44,45,46,47,48" data-title="速查 复习入口"><header class="section-head"><span class="section-no">速查</span><div><h2>复习入口</h2><p>Recall &amp; review</p></div><button type="button" class="source-link" data-page="43">原稿 P43–48</button></header><ul class="check-list"><li><a href="#s61">定义与安全性质</a></li><li><a href="#s62">生日攻击</a></li><li><a href="#s63">迭代结构与长度扩展攻击</a></li><li><a href="#s64">MD5 与 SHA 系列</a></li><li><a href="#s65">消息认证码</a></li><li><a href="#s66">MAC、哈希、加密、签名的分工</a></li></ul><p class="crosslink"><a href="exercises.html#q-hash">Hash 与混合加密 →</a>　·　<a href="quick.html#overview">考前速查 →</a></p></section><section id="sources" class="note-section" data-pages="43,44,45,46,47,48" data-title="原始批注"><header class="section-head"><span class="section-no">原稿</span><div><h2>原始笔记</h2><p>密码学笔记_已批注.<span class="inline-formula" data-math-original="pdf · 6">\(pdf \cdot  6\)</span> 页对照</p></div></header><p>以下保留手写批注中的笔迹、图表和标记。每张图底部标注 PDF 文件页码，点击即可放大或翻页；其他关联手写页也可通过正文旁的入口查看。</p><div class="source-gallery" id="source-gallery" data-pages="43,44,45,46,47,48"></div><div class="source-method"><b>整理依据</b><ul><li>《密码学笔记_已批注.pdf》：图件按 PDF 文件实际页码编号。</li><li>《密码学知识点清单.md》：术语、原理及复习要点的重构来源。</li><li>末尾新增 P50–63：题意转写、个人结论与理解补充与易错提醒；不是官方标准答案。</li></ul><p>手写稿中的简写、遗漏条件和容易混淆之处，我在正文中单独展开。部分知识点与手写页按相近主题对应，不一定逐字出现在该页。</p></div></section>
+<div class="chapter-pagination"><a href="chapter-05.html"><small>上一页</small><b>← 密钥管理</b></a><a href="chapter-07.html"><small>下一页</small><b>数字签名 →</b></a></div><footer class="paper-footer"><span>Xioku Notes · 893 密码学复习本</span><a href="#top">返回顶部 ↑</a></footer>
+    </article>
+  </main>
+  <aside class="reference-panel" id="reference-panel">
+    <div class="reference-inner">
+      <div class="ref-header"><h2>原稿对照</h2><button id="hide-source" type="button" title="隐藏原稿对照">×</button></div>
+      <span class="ref-sub">随正文定位 · 点击放大</span>
+      <div id="ref-heading" class="ref-heading">章节导读</div>
+      <div id="ref-pages" class="ref-pages"></div>
+      <div class="ref-note"><strong>阅读提示</strong><div><i class="key original-key"></i>手写笔记对照</div><div><i class="key supple-key"></i>理解补充</div><div><i class="key caution-key"></i>考研时注意</div></div>
+      <a href="#sources" class="all-pages">查看本页原稿 (6 页) →</a>
+    </div>
+  </aside>
+</div>
+<dialog id="image-dialog" class="image-dialog">
+  <div class="dialog-toolbar"><b id="image-title">原稿</b><div><button type="button" id="previous-image" title="上一个原稿">←</button><button type="button" id="next-image" title="下一个原稿">→</button><button type="button" id="close-image" title="关闭">×</button></div></div>
+  <div class="image-scroll"><img id="dialog-img" alt=""></div>
+  <div class="dialog-bottom"><a id="open-pdf" href="../密码学笔记_已批注.pdf" target="_blank" rel="noopener">打开原始 PDF</a><span>滚动查看 · Esc 关闭</span></div>
+</dialog>
+<dialog id="search-dialog" class="search-dialog"><div class="search-field"><span class="search-icon"></span><input type="search" id="search-input" autocomplete="off" placeholder="输入知识点、题目或术语，例如 RSA、CBC、P60" aria-label="搜索笔记"><button id="close-search" type="button" aria-label="关闭搜索">×</button></div><div class="search-results" id="search-results"><p>输入关键词搜索笔记内容。</p></div></dialog>
+<noscript><div class="noscript">JavaScript 已禁用：正文与图片仍可阅读，但搜索、公式渲染和原稿对照不可用。</div></noscript>
+</body>
+</html>

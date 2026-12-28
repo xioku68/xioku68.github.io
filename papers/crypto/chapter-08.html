@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>安全协议 · Xioku Notes</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/styles/notes.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/auto-render.min.js"></script>
+
+<script defer src="assets/scripts/search-index.js"></script>
+<script defer src="assets/scripts/notes.js"></script>
+<link rel="stylesheet" href="/css/site-navigation.css"><script defer src="/js/site-navigation.js"></script></head>
+<body data-xnav-page="crypto"><header class="xnav" aria-label="全站导航"><div class="xnav-row"><a class="xnav-brand" href="/">xiokuの小さな世界</a><nav class="xnav-desktop" aria-label="主导航"><a href="/">首页</a><a href="/about/">关于</a><a href="/tags/">标签</a><a href="/categories/">分类</a><a href="/archives/">归档</a><a href="/papers/">真题</a><a href="/resources/">资源</a><a href="/notes/" aria-current="page">笔记</a></nav><details class="xnav-mobile"><summary>导航菜单</summary><nav aria-label="主导航"><a href="/">首页</a><a href="/about/">关于</a><a href="/tags/">标签</a><a href="/categories/">分类</a><a href="/archives/">归档</a><a href="/papers/">真题</a><a href="/resources/">资源</a><a href="/notes/" aria-current="page">笔记</a></nav></details></div></header>
+<header class="topbar">
+  <a class="brand" href="index.html" aria-label="返回专题首页"><span class="brand-mark">X</span><span>Xioku<span class="brand-notes"> Notes</span></span></a>
+  <div class="top-location"><span>893 复习笔记</span><span class="sep">/</span><b>密码学</b></div>
+  <button class="search-trigger" id="search-trigger" type="button"><span class="search-icon"></span> 搜索笔记 <kbd>Ctrl K</kbd></button>
+  <button class="top-act" id="source-toggle" type="button" aria-expanded="true">原稿对照</button>
+  <button class="mobile-menu" id="menu-toggle" type="button" aria-expanded="false">目录</button>
+</header>
+<div class="reading-progress" id="reading-progress"></div>
+<div class="layout" id="top">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-inner">
+<a class="side-course" href="index.html"><span class="course-tag">893</span><span><b>密码学</b><small>安全协议</small></span></a><label class="chapter-select-label" for="chapter-picker">切换章节</label><select id="chapter-picker" class="chapter-picker"><option value="index.html">专题首页</option><option value="chapter-01.html">01 · 密码学基础</option><option value="chapter-02.html">02 · 流密码</option><option value="chapter-03.html">03 · 分组密码</option><option value="chapter-04.html">04 · 公钥密码</option><option value="chapter-05.html">05 · 密钥管理</option><option value="chapter-06.html">06 · 哈希与消息认证</option><option value="chapter-07.html">07 · 数字签名</option><option value="chapter-08.html" selected>08 · 安全协议</option><option value="exercises.html">复习题与证明</option><option value="conclusions.html">个人结论与易错点</option><option value="quick.html">考前速查</option><option value="roadmap.html">密码大观 · 学习导图</option><option value="proofs.html">密码证明题 · 专项</option></select><div class="study-supplement-links"><a href="roadmap.html">密码大观 · 学习导图</a><a href="proofs.html">密码证明题 · 专项</a></div><nav aria-label="章节目录" class="chapter-nav"><a href="#overview" class="nav-item active">章节导读</a><div class="nav-group">本章知识点</div><a href="#s81" class="nav-item"><span>8.1</span> Kerberos</a><a href="#s82" class="nav-item"><span>8.2</span> X.509 证书与 PKI</a><a href="#s83" class="nav-item"><span>8.3</span> SSL / TLS</a><a href="#s84" class="nav-item"><span>8.4</span> IPsec 与 IKE</a><a href="#s85" class="nav-item"><span>8.5</span> 协议分层与用途对照</a><div class="nav-group">复习索引</div><a href="#quick" class="nav-item">本章速查</a><a href="#sources" class="nav-item">原始批注 · 5 页</a></nav><div class="sidebar-end"><a href="index.html">← 专题首页</a><br><small>本地离线 · 保留 PDF 原稿</small></div>
+    </div>
+  </aside>
+  <main class="main-content">
+    <article class="paper">
+<section id="overview" class="overview note-section" data-pages="54" data-title="章节导读"><div class="breadcrumb"><a href="index.html">密码学</a><span> / </span><span>安全协议</span></div><div class="chapter-eyebrow"><span class="chapter-number">08</span><span class="line"></span><span>安全协议</span></div><h1>安全协议</h1><div class="en-title">SECURITY PROTOCOLS</div><p class="lead">将密码学组件放进工程系统，厘清 Kerberos、PKI、SSL/TLS、IPsec 与 IKE。</p><div class="syllabus"><span class="mini-label">复习重点</span><span>身份认证、证书、传输层安全、网络层安全。</span></div><div class="chapter-route"><a href="#s81"><span>重点</span><b>Kerberos</b><small>对应原稿 P56</small></a><a href="#s83"><span>关联</span><b>SSL / TLS</b><small>对应原稿 P54–55</small></a><a href="#s85"><span>关联</span><b>协议分层与用途对照</b><small>对应原稿 P63</small></a></div><div class="note-caption"><span>阅读建议</span> 建议先看正文，再对照右侧手写页。“手写笔记对照”说明当时的记法，“理解补充”梳理原理，“考研时注意”帮助分清易错条件。</div></section><section id="s81" class="note-section" data-pages="56" data-title="8.1 Kerberos"><header class="section-head"><span class="section-no">8.1</span><div><h2>Kerberos</h2><p>知识点清单 7.7 · 整理笔记</p></div><button type="button" class="source-link" data-page="56">原稿 P56</button></header><div class="study-body"><ul>
+<li>组成：<strong>KDC（含 AS 认证服务器 + TGS 票据授权服务器）</strong>、票据 Ticket、认证符 Authenticator、会话密钥；基于对称密码。</li>
+<li><span class="note-tag essential">必背</span> 六步流程（记"两轮交换 + 双向认证"）：
+<ol class="protocol-math"><li><strong>客户端请求 TGT</strong><div class="formula">\[C\to\mathrm{AS}:\quad ID_C\Vert ID_{TGS}\Vert TS_1\]</div></li><li><strong>AS 发放 TGT</strong><div class="formula">\[\mathrm{AS}\to C:\quad E_{K_C}[K_{C,TGS}\Vert ID_{TGS}\Vert TS_2\Vert \mathrm{lifetime}\Vert Ticket_{TGS}]\]</div><div class="formula">\[Ticket_{TGS}=E_{K_{TGS}}[K_{C,TGS}\Vert ID_C\Vert AD_C\Vert ID_{TGS}\Vert TS_2\Vert\mathrm{lifetime}]\]</div></li><li><strong>客户端申请服务票据</strong><div class="formula">\[C\to\mathrm{TGS}:\quad ID_V\Vert Ticket_{TGS}\Vert Auth_C\]</div><div class="formula">\[Auth_C=E_{K_{C,TGS}}[ID_C\Vert AD_C\Vert TS_3]\]</div></li><li><strong>TGS 发放服务票据</strong><div class="formula">\[\mathrm{TGS}\to C:\quad E_{K_{C,TGS}}[K_{C,V}\Vert ID_V\Vert TS_4\Vert Ticket_V]\]</div><div class="formula">\[Ticket_V=E_{K_V}[K_{C,V}\Vert ID_C\Vert AD_C\Vert ID_V\Vert TS_4\Vert\mathrm{lifetime}]\]</div></li><li><strong>客户端向服务器认证</strong><div class="formula">\[C\to V:\quad Ticket_V\Vert Auth_C^{\prime}\]</div><div class="formula">\[Auth_C^{\prime}=E_{K_{C,V}}[ID_C\Vert AD_C\Vert TS_5]\]</div></li><li><strong>服务器返回认证（可选）</strong><div class="formula">\[V\to C:\quad E_{K_{C,V}}[TS_5+1]\]</div></li></ol>
+</li>
+<li><span class="note-tag essential">必背</span> 两条防重放机制：<strong>票据可复用（有效期内）</strong>、<strong>认证符一次性（靠时间戳）</strong>。</li>
+<li><span class="note-tag essential">必背</span> 特点：单点登录（SSO）、全对称密钥、支持双向认证；缺点：<strong>要求时钟同步</strong>、KDC 单点故障、AS-REP 可离线口令猜测、跨域信任复杂。</li>
+</ul>
+</div><div class="flowline"><div><b>客户端 <span class="inline-formula" data-math-original="C">\(C\)</span></b><small>请求 TGT</small></div><span>→</span><div><b>AS</b><small>身份认证</small></div><span>→</span><div class="flow-green"><b>TGS</b><small>服务票据</small></div><span>→</span><div><b>应用服务器 <span class="inline-formula" data-math-original="V">\(V\)</span></b><small>票据与认证符</small></div></div><aside class="callout original"><b>手写笔记对照 P56 · 三个阶段</b><p>AS 取得 TGT → TGS 取得服务票据 → V 使用服务。这里整理传统 Kerberos V4 的六条消息，现代版本的字段与流程可能不同。</p></aside></section><section id="s82" class="note-section" data-pages="55" data-title="8.2 X.509 证书与 PKI"><header class="section-head"><span class="section-no">8.2</span><div><h2>X.509 证书与 PKI</h2><p>知识点清单 7.8 · 整理笔记</p></div><button type="button" class="source-link" data-page="55">原稿 P55</button></header><div class="study-body"><ul>
+<li><span class="note-tag essential">必背</span> 数字证书：由各方共同信任的 <strong>CA 签发</strong>，把<strong>用户身份与公钥绑定</strong>；作用类似身份证，可公开分发、离线验证。</li>
+<li><span class="note-tag essential">必背</span> X.509 证书字段：<strong>版本、序列号、签名算法标识、颁发者、有效期、主体、主体公钥信息</strong>、颁发者唯一标识、主体唯一标识、扩展、<strong>CA 签名</strong>。</li>
+<li><span class="note-tag essential">必背</span> 证书验证路径：用签发者公钥验签 → 逐级向上直到<strong>信任根</strong> → 每级查有效期、用途、策略、CRL/OCSP 撤销状态。验证链须满足信任锚与约束，并非仅由路径长短决定。。</li>
+<li><span class="note-tag essential">必背</span> PKI 组成：<strong>CA</strong>（核心）、<strong>RA</strong>（注册审核）、<strong>证书库/目录</strong>（X.500/LDAP）、<strong>CRL/OCSP</strong>、密钥管理（备份恢复、更新归档）、安全策略与交叉认证。</li>
+<li>CA 职能：证书发放、更新、撤销、验证，发布 CRL；私钥泄露、身份变更、不再信任时撤销。</li>
+<li>认证路径结构：树型（单一根）、森林型（多根但被共同信任）、通用结构（网状需寻找路径）。</li>
+</ul>
+</div></section><section id="s83" class="note-section" data-pages="54,55" data-title="8.3 SSL / TLS"><header class="section-head"><span class="section-no">8.3</span><div><h2>SSL / TLS</h2><p>知识点清单 7.9 · 整理笔记</p></div><button type="button" class="source-link" data-page="54">原稿 P54–55</button></header><div class="study-body"><ul>
+<li><span class="note-tag essential">必背</span> 分层：<strong>握手协议、更改密码规格协议、报警协议、记录协议</strong>；记录层建立在 TCP 之上，为应用层提供安全通道。</li>
+<li>记录协议：分段 →（可选压缩）→ 加 MAC → 加密 → 加记录头；机密性靠对称加密，完整性靠 MAC。</li>
+<li><span class="note-tag essential">必背</span> 握手四阶段：
+<ol>
+<li><strong>建立安全能力</strong>：ClientHello（版本、<span class="inline-formula" data-math-original="random_C">\(\mathrm{random}_{C}\)</span>、套件列表、压缩方法）→ ServerHello（选定版本/套件、<span class="inline-formula" data-math-original="random_S">\(\mathrm{random}_{S}\)</span>）；</li>
+<li><strong>服务器认证与密钥交换</strong>：Certificate（服务器公钥）、ServerKeyExchange（必要时）、CertificateRequest（可选）、ServerHelloDone；</li>
+<li><strong>客户端认证与密钥交换</strong>：验证证书 →（可选）送客户端证书 → ClientKeyExchange（用服务器公钥加密 <strong>premaster secret</strong>）→（可选）CertificateVerify；</li>
+<li><strong>完成</strong>：双方发 ChangeCipherSpec（切换新密钥），再发 Finished（校验握手完整性）。</li>
+</ol>
+</li>
+<li><span class="note-tag essential">必背</span> 密钥导出（经典 TLS 1.2）：<div class="formula">\[\begin{aligned}\mathrm{master\_secret}=\operatorname{PRF}(&amp;\mathrm{premaster},\\&amp;\text{"master secret"},\;R_C\Vert R_S)\end{aligned}\]</div><div class="formula">\[\begin{aligned}\mathrm{key\_block}=\operatorname{PRF}(&amp;\mathrm{master\_secret},\\&amp;\text{"key expansion"},\;R_S\Vert R_C)\end{aligned}\]</div>再按协商的密码套件划分所需的密钥与 IV（如需 MAC 密钥也由此取得）。注意两个随机数拼接顺序不同，TLS 1.3 的密钥派生流程也不同。</li>
+<li><span class="note-tag exam">考点</span> TLS 1.3：1-RTT 握手、基于 (EC)DHE 的握手支持前向保密（纯 PSK 模式例外）、只保留 AEAD、废除 RSA 密钥交换与 CBC；0-RTT 有重放风险；握手报文加密。</li>
+<li>现状：SSL 3.0 已废弃，TLS 1.0/1.1 已弃用，用 <strong>TLS 1.2/1.3</strong>。</li>
+</ul>
+</div><aside class="callout caution"><b>考研时注意 P54 · 历史版本</b><p>正文四阶段为经典 SSL/TLS 教材流程（典型 RSA 密钥交换示例），不能照搬到 TLS 1.3；后者使用 AEAD、删除传统压缩及 RSA 密钥传输。</p></aside></section><section id="s84" class="note-section" data-pages="54,55,62,63" data-title="8.4 IPsec 与 IKE"><header class="section-head"><span class="section-no">8.4</span><div><h2>IPsec 与 IKE</h2><p>知识点清单 7.10 · 整理笔记</p></div><button type="button" class="source-link" data-page="54">原稿 P54–55、P62–63</button></header><div class="study-body"><ul>
+<li><span class="note-tag essential">必背</span> IPsec：<strong>网络层</strong>安全，提供访问控制、无连接完整性、数据源认证、防重放、保密性；由 <strong>AH 与 ESP</strong> 两个协议实现，依赖 <strong>SPD（安全策略库）与 SAD（安全关联库）</strong>。</li>
+<li><span class="note-tag essential">必背</span> <strong>AH</strong>（认证头，协议号 <strong>51</strong>）：提供完整性、源认证、防重放，<strong>不加密</strong>；对整个 IP 包（除可变字段）算 HMAC。</li>
+<li><span class="note-tag essential">必背</span> <strong>ESP</strong>（封装安全载荷，协议号 <strong>50</strong>）：提供加密 + 可选完整性/认证/防重放；传输模式保护上层协议，隧道模式保护整个 IP 包（VPN）。</li>
+<li><span class="note-tag essential">必背</span> 两种模式：<strong>传输模式</strong>（主机到主机、端到端，保护载荷）；<strong>隧道模式</strong>（网关到网关，保护整个原始 IP 包）。</li>
+<li><span class="note-tag exam">考点</span> SA 是<strong>单向</strong>的，由三元组 (SPI, 目的 IP, 安全协议标识) 唯一标识；SAD 存参数，SPD 存策略（丢弃 / 绕过 / 采用 IPsec）。</li>
+<li><span class="note-tag essential">必背</span> <strong>IKE</strong>（UDP 500）：<strong>阶段 1</strong> 建立 ISAKMP SA（主模式或野蛮模式，PSK 或证书，DH 协商）；<strong>阶段 2</strong> 用快速模式建立 IPsec SA；IKEv2 简化流程、支持 NAT 穿越。</li>
+</ul>
+</div><aside class="callout original"><b>手写笔记对照 P54–55 · 传输与隧道</b><p>传输模式：原 IP 头 + AH/ESP + 上层数据；隧道模式：新 IP 头 + AH/ESP + 原始 IP 包。ESP 的外层 IP 头不属于 ESP 完整性保护范围。</p></aside><p class="crosslink"><a href="conclusions.html#c-network">协议分层与 IKE 的个人导图 →</a></p></section><section id="s85" class="note-section" data-pages="63" data-title="8.5 协议分层与用途对照"><header class="section-head"><span class="section-no">8.5</span><div><h2>协议分层与用途对照</h2><p>知识点清单 7.11 · 整理笔记</p></div><button type="button" class="source-link" data-page="63">原稿 P63</button></header><div class="study-body"><div class="table-scroll"><table>
+<thead>
+<tr>
+<th>协议</th>
+<th>所处层次</th>
+<th>主要用途</th>
+<th>基于什么密码</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kerberos</td>
+<td>应用层</td>
+<td>身份认证 + 会话密钥分发</td>
+<td>对称（KDC）</td>
+</tr>
+<tr>
+<td>X.509 / PKI</td>
+<td>支撑设施</td>
+<td>公钥与身份绑定、证书管理</td>
+<td>公钥签名（CA）</td>
+</tr>
+<tr>
+<td>SSL / TLS</td>
+<td>传输层之上</td>
+<td>为应用提供安全通道</td>
+<td>对称 + 公钥 + 哈希</td>
+</tr>
+<tr>
+<td>IPsec / IKE</td>
+<td>网络层</td>
+<td>主机/网关间安全、VPN</td>
+<td>对称 + 公钥（IKE 协商）</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><span class="note-tag essential">必背</span> 一句话串起本章：<strong>对称加密解决"快"，公钥解决"密钥怎么给"，证书解决"公钥是谁的"，Kerberos/TLS/IPsec 则是把这些零件组装到具体层次上的工程协议。</strong></li>
+</ul>
+</div><p class="crosslink supplement-crosslink"><a href="roadmap.html#how-system">密码大观：整合安全协议 →</a></p></section><section id="quick" class="note-section" data-pages="54,55,56,62,63" data-title="速查 复习入口"><header class="section-head"><span class="section-no">速查</span><div><h2>复习入口</h2><p>Recall &amp; review</p></div><button type="button" class="source-link" data-page="54">原稿 P54–56、P62–63</button></header><ul class="check-list"><li><a href="#s81">Kerberos</a></li><li><a href="#s82">X.509 证书与 PKI</a></li><li><a href="#s83">SSL / TLS</a></li><li><a href="#s84">IPsec 与 IKE</a></li><li><a href="#s85">协议分层与用途对照</a></li></ul><p class="crosslink"><a href="exercises.html#q-protocols">安全协议问答 →</a>　·　<a href="quick.html#overview">考前速查 →</a></p></section><section id="sources" class="note-section" data-pages="54,55,56,62,63" data-title="原始批注"><header class="section-head"><span class="section-no">原稿</span><div><h2>原始笔记</h2><p>密码学笔记_已批注.<span class="inline-formula" data-math-original="pdf · 5">\(pdf \cdot  5\)</span> 页对照</p></div></header><p>以下保留手写批注中的笔迹、图表和标记。每张图底部标注 PDF 文件页码，点击即可放大或翻页；其他关联手写页也可通过正文旁的入口查看。</p><div class="source-gallery" id="source-gallery" data-pages="54,55,56,62,63"></div><div class="source-method"><b>整理依据</b><ul><li>《密码学笔记_已批注.pdf》：图件按 PDF 文件实际页码编号。</li><li>《密码学知识点清单.md》：术语、原理及复习要点的重构来源。</li><li>末尾新增 P50–63：题意转写、个人结论与理解补充与易错提醒；不是官方标准答案。</li></ul><p>手写稿中的简写、遗漏条件和容易混淆之处，我在正文中单独展开。部分知识点与手写页按相近主题对应，不一定逐字出现在该页。</p></div></section>
+<div class="chapter-pagination"><a href="chapter-07.html"><small>上一页</small><b>← 数字签名</b></a><a href="exercises.html"><small>下一页</small><b>复习题与证明 →</b></a></div><footer class="paper-footer"><span>Xioku Notes · 893 密码学复习本</span><a href="#top">返回顶部 ↑</a></footer>
+    </article>
+  </main>
+  <aside class="reference-panel" id="reference-panel">
+    <div class="reference-inner">
+      <div class="ref-header"><h2>原稿对照</h2><button id="hide-source" type="button" title="隐藏原稿对照">×</button></div>
+      <span class="ref-sub">随正文定位 · 点击放大</span>
+      <div id="ref-heading" class="ref-heading">章节导读</div>
+      <div id="ref-pages" class="ref-pages"></div>
+      <div class="ref-note"><strong>阅读提示</strong><div><i class="key original-key"></i>手写笔记对照</div><div><i class="key supple-key"></i>理解补充</div><div><i class="key caution-key"></i>考研时注意</div></div>
+      <a href="#sources" class="all-pages">查看本页原稿 (5 页) →</a>
+    </div>
+  </aside>
+</div>
+<dialog id="image-dialog" class="image-dialog">
+  <div class="dialog-toolbar"><b id="image-title">原稿</b><div><button type="button" id="previous-image" title="上一个原稿">←</button><button type="button" id="next-image" title="下一个原稿">→</button><button type="button" id="close-image" title="关闭">×</button></div></div>
+  <div class="image-scroll"><img id="dialog-img" alt=""></div>
+  <div class="dialog-bottom"><a id="open-pdf" href="../密码学笔记_已批注.pdf" target="_blank" rel="noopener">打开原始 PDF</a><span>滚动查看 · Esc 关闭</span></div>
+</dialog>
+<dialog id="search-dialog" class="search-dialog"><div class="search-field"><span class="search-icon"></span><input type="search" id="search-input" autocomplete="off" placeholder="输入知识点、题目或术语，例如 RSA、CBC、P60" aria-label="搜索笔记"><button id="close-search" type="button" aria-label="关闭搜索">×</button></div><div class="search-results" id="search-results"><p>输入关键词搜索笔记内容。</p></div></dialog>
+<noscript><div class="noscript">JavaScript 已禁用：正文与图片仍可阅读，但搜索、公式渲染和原稿对照不可用。</div></noscript>
+</body>
+</html>
