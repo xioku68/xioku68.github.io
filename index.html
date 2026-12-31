@@ -233,25 +233,7 @@
         <div class="content-wrap">
           
 
-          
-<section class="ip-hero">
-  <div class="ip-hero-copy">
-    <div class="ip-hero-kicker">XIOKU · 纸间探索者</div>
-    <h1>探索技术，<br>沉淀知识。</h1>
-    <p>数据结构、计算机网络、密码学，<br>还有一只住在纸页间的小猫。</p>
-    <a class="ip-hero-btn" href="/kaoyan/">西电893考研 →</a>
-  </div>
-</section>
-<section class="lib-hero">
-  <h2>把复习资料整理成能直接用的网页</h2>
-  <p>西电893考研专栏：复习笔记、背诵自测、交互实验室，还有二级入口的历年真题。</p>
-  <div class="lib-cards">
-    <a class="lib-card" href="/kaoyan/"><b>西电893考研</b><span>数据结构 · 计算机网络 · 密码学，按考纲章节整理</span></a>
-    <a class="lib-card" href="/papers/"><b>历年真题</b><span>951 / 952 / 953 / 893 · 15 套 686 题</span></a>
-    <a class="lib-card" href="/about/"><b>关于本站</b><span>这里是谁、在写什么</span></a>
-  </div>
-</section>
-<div class="content index posts-expand">
+          <div class="content index posts-expand">
             
       
   
@@ -1363,7 +1345,6 @@ window.addEventListener('pjax:success', () => {
 <!-- hexo injector body_end start --><nav class="mobile-tabbar" aria-label="页面导航">
 <a href="/" data-tab="home"><i class="fa fa-home"></i><span>首页</span></a>
 <a href="/kaoyan/" data-tab="kaoyan"><i class="fa fa-graduation-cap"></i><span>893考研</span></a>
-<a href="/papers/" data-tab="papers"><i class="fa fa-book"></i><span>真题</span></a>
 <button type="button" data-tab="search"><i class="fa fa-search"></i><span>搜索</span></button>
 <button type="button" data-tab="theme"><i class="fa fa-adjust"></i><span>夜间</span></button>
 </nav>
@@ -1514,9 +1495,8 @@ window.addEventListener('pjax:success', () => {
     var bar = document.querySelector('.mobile-tabbar');
     if (!bar) return;
     var path = location.pathname;
-    var active = 'home';
+    var active = path === '/' ? 'home' : '';
     if (path.indexOf('/kaoyan') === 0 || path.indexOf('/notes') === 0) active = 'kaoyan';
-    else if (path.indexOf('/papers') === 0) active = 'papers';
     each('.mobile-tabbar [data-tab]', function (el) {
       el.classList.toggle('on', el.getAttribute('data-tab') === active);
     });

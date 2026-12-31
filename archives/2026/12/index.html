@@ -625,7 +625,6 @@ window.addEventListener('pjax:success', () => {
 <!-- hexo injector body_end start --><nav class="mobile-tabbar" aria-label="页面导航">
 <a href="/" data-tab="home"><i class="fa fa-home"></i><span>首页</span></a>
 <a href="/kaoyan/" data-tab="kaoyan"><i class="fa fa-graduation-cap"></i><span>893考研</span></a>
-<a href="/papers/" data-tab="papers"><i class="fa fa-book"></i><span>真题</span></a>
 <button type="button" data-tab="search"><i class="fa fa-search"></i><span>搜索</span></button>
 <button type="button" data-tab="theme"><i class="fa fa-adjust"></i><span>夜间</span></button>
 </nav>
@@ -776,9 +775,8 @@ window.addEventListener('pjax:success', () => {
     var bar = document.querySelector('.mobile-tabbar');
     if (!bar) return;
     var path = location.pathname;
-    var active = 'home';
+    var active = path === '/' ? 'home' : '';
     if (path.indexOf('/kaoyan') === 0 || path.indexOf('/notes') === 0) active = 'kaoyan';
-    else if (path.indexOf('/papers') === 0) active = 'papers';
     each('.mobile-tabbar [data-tab]', function (el) {
       el.classList.toggle('on', el.getAttribute('data-tab') === active);
     });
