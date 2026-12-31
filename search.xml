@@ -2674,7 +2674,7 @@
       </tags>
   </entry>
   <entry>
-    <title>Kali Linux 定制实战：环境配置、工具链、SSH 与 Docker 镜像</title>
+    <title>HexStrike-AI 基于 Kali VM的定制</title>
     <url>/2026/07/09/Kali%20Linux%20%E4%BF%AE%E6%94%B9%E5%AE%9A%E5%88%B6%E6%95%99%E7%A8%8B/</url>
     <content><![CDATA[<blockquote>
 <p>适用场景：HexStrike-AI 项目 Kali VM（192.168.56.138）&amp; PentAGI Docker Kali 镜像 | 2026-07-08<br>基于 Kali Linux 2024.x &#x2F; 2025.x</p>
