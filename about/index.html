@@ -184,19 +184,14 @@
     <a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a>
 
   </li>
-        <li class="menu-item menu-item-papers">
+        <li class="menu-item menu-item-kaoyan">
 
-    <a href="/papers/" rel="section"><i class="fa fa-book fa-fw"></i>真题</a>
+    <a href="/kaoyan/" rel="section"><i class="fa fa-graduation-cap fa-fw"></i>西电893考研</a>
 
   </li>
         <li class="menu-item menu-item-resources">
 
     <a href="/resources/" rel="section"><i class="fa fa-download fa-fw"></i>资源</a>
-
-  </li>
-        <li class="menu-item menu-item-笔记">
-
-    <a href="/notes/" rel="section"><i class="fa fa-pencil-alt fa-fw"></i>笔记</a>
 
   </li>
       <li class="menu-item menu-item-search">
@@ -278,7 +273,7 @@
 </ul>
 <h3 id="站名"><a href="#站名" class="headerlink" title="站名"></a>站名</h3><p><code>xioku</code> 的灵感来自《声之形》，也是日语老师给我取的名字。</p>
 <h3 id="联系方式"><a href="#联系方式" class="headerlink" title="联系方式"></a>联系方式</h3><ul>
-<li>邮箱：<a href="mailto:&#122;&#x70;&#97;&#x79;&#x79;&#100;&#115;&#64;&#x31;&#54;&#51;&#x2e;&#99;&#x6f;&#109;">&#122;&#x70;&#97;&#x79;&#x79;&#100;&#115;&#64;&#x31;&#54;&#51;&#x2e;&#99;&#x6f;&#109;</a></li>
+<li>邮箱：<a href="mailto:&#x7a;&#x70;&#97;&#121;&#121;&#100;&#x73;&#x40;&#x31;&#54;&#x33;&#46;&#99;&#111;&#x6d;">&#x7a;&#x70;&#97;&#121;&#121;&#100;&#x73;&#x40;&#x31;&#54;&#x33;&#46;&#99;&#111;&#x6d;</a></li>
 </ul>
 <p class="ip-mascot"><img data-src="/img/ip/mascot/state-celebrating.png" alt="小栖" width="180" loading="lazy"></p>
 
@@ -365,7 +360,7 @@
       <div class="site-state-item site-state-categories">
             <a href="/categories/">
           
-        <span class="site-state-item-count">5</span>
+        <span class="site-state-item-count">9</span>
         <span class="site-state-item-name">分类</span></a>
       </div>
       <div class="site-state-item site-state-tags">
@@ -558,8 +553,8 @@ window.addEventListener('pjax:success', () => {
     </div>
 <!-- hexo injector body_end start --><nav class="mobile-tabbar" aria-label="页面导航">
 <a href="/" data-tab="home"><i class="fa fa-home"></i><span>首页</span></a>
+<a href="/kaoyan/" data-tab="kaoyan"><i class="fa fa-graduation-cap"></i><span>893考研</span></a>
 <a href="/papers/" data-tab="papers"><i class="fa fa-book"></i><span>真题</span></a>
-<a href="/notes/" data-tab="notes"><i class="fa fa-pencil-alt"></i><span>笔记</span></a>
 <button type="button" data-tab="search"><i class="fa fa-search"></i><span>搜索</span></button>
 <button type="button" data-tab="theme"><i class="fa fa-adjust"></i><span>夜间</span></button>
 </nav>
@@ -711,8 +706,8 @@ window.addEventListener('pjax:success', () => {
     if (!bar) return;
     var path = location.pathname;
     var active = 'home';
-    if (path.indexOf('/papers') === 0) active = 'papers';
-    else if (path.indexOf('/notes') === 0) active = 'notes';
+    if (path.indexOf('/kaoyan') === 0 || path.indexOf('/notes') === 0) active = 'kaoyan';
+    else if (path.indexOf('/papers') === 0) active = 'papers';
     each('.mobile-tabbar [data-tab]', function (el) {
       el.classList.toggle('on', el.getAttribute('data-tab') === active);
     });

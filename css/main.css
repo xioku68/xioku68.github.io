@@ -1196,7 +1196,7 @@ pre .javascript .function {
 }
 .links-of-author a::before,
 .links-of-author span.exturl::before {
-  background: #ffa654;
+  background: #9affff;
   border-radius: 50%;
   content: ' ';
   display: inline-block;
@@ -3640,4 +3640,34 @@ html[data-theme="dark"] .ip-night {
   line-height: 1.8;
   color: var(--muted);
   background: url("/img/ip/mascot/state-sleeping.png") center top/76px auto no-repeat;
+}
+/* ---------- 西电893考研：文章面包屑 ---------- */
+.kaoyan-crumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45em;
+  margin: 0 0 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px dashed var(--rule);
+  font-size: 12.5px;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+  line-height: 1.6;
+}
+.kaoyan-crumb a {
+  color: var(--muted);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+.kaoyan-crumb a:hover {
+  color: var(--red);
+  border-bottom-color: var(--red);
+}
+.kaoyan-crumb a:last-child {
+  color: var(--ink-2);
+  font-weight: 600;
+}
+.kaoyan-crumb span {
+  color: var(--rule);
 }

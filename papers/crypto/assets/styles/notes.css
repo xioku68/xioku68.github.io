@@ -38,10 +38,10 @@ html{scroll-padding-top:var(--header)}.note-section{scroll-margin-top:12px}
 .chapter-pagination small{display:block;font-size:11px;color:#7a8775;margin-bottom:4px}
 .chapter-pagination b{font-size:14px}
 .exercise{border:1px solid #dcded0;background:#faf9f1;margin:12px 0;border-radius:3px}
-.exercise summary{list-style:none;display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:15px 16px;color:#38563e;font-size:15px;font-weight:650;cursor:pointer;line-height:1.75}
+.exercise summary{list-style:none;display:block;position:relative;padding:15px 96px 15px 16px;color:#38563e;font-size:15px;font-weight:650;cursor:pointer;line-height:1.75}
 .exercise summary::-webkit-details-marker{display:none}
-.exercise summary span{font-size:11px;white-space:nowrap;color:#6e8269;font-weight:500}
-.exercise summary span::after{content:" ＋"}.exercise[open] summary span::after{content:" −"}
+.exercise summary>span:not(.inline-formula){position:absolute;right:16px;top:19px;font-size:11px;white-space:nowrap;color:#6e8269;font-weight:500;line-height:1.5}
+.exercise summary>span:not(.inline-formula)::after{content:" ＋"}.exercise[open] summary>span:not(.inline-formula)::after{content:" −"}
 .exercise[open] summary{border-bottom:1px solid #dcded0;background:#edf1e6}.exercise-answer{padding:8px 16px 14px;font-size:14px}
 .exercise-answer .source-link{margin:0 4px;padding:2px 6px}.exercise-answer .formula{font-size:15px}
 .exercise-answer .fineprint{border-top:1px dotted #d6dacf;padding-top:10px;margin:14px 0 0}
@@ -54,7 +54,7 @@ html{scroll-padding-top:var(--header)}.note-section{scroll-margin-top:12px}
 .index-chapter>div{flex:1;min-width:0}.index-chapter h3{font-size:21px;margin:0 0 4px}.index-chapter p{margin:4px 0;color:#536453;font-size:14px;line-height:1.75}
 .index-chapter small{font-size:11px;color:#84907e}.index-arrow{color:#628363;font-size:20px}
 .study-body code{overflow-wrap:anywhere}
-@media(max-width:720px){.exercise summary{padding:12px 10px;gap:7px;font-size:14px}.exercise-answer{padding:6px 10px 12px}.study-body>ul,.study-body>ol{padding-left:19px}.index-chapter{gap:10px}.index-no{font-size:23px;min-width:30px}.index-chapter h3{font-size:19px}.chapter-pagination a{padding:10px 8px}.chapter-pagination b{font-size:12px}}
+@media(max-width:720px){.exercise summary{padding:12px 82px 12px 10px;font-size:14px}.exercise summary>span:not(.inline-formula){right:10px;top:16px}.exercise-answer{padding:6px 10px 12px}.study-body>ul,.study-body>ol{padding-left:19px}.index-chapter{gap:10px}.index-no{font-size:23px;min-width:30px}.index-chapter h3{font-size:19px}.chapter-pagination a{padding:10px 8px}.chapter-pagination b{font-size:12px}}
 /* Question-driven roadmap & separate proof sources */
 .study-supplement-links{display:grid;gap:5px;margin:-4px 7px 13px}
 .study-supplement-links a{font-size:12px;color:#4a6a50;padding:6px 8px;border-left:2px solid #89a184;background:#e7ede2;line-height:1.45}

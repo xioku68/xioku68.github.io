@@ -182,19 +182,14 @@
     <a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a>
 
   </li>
-        <li class="menu-item menu-item-papers">
+        <li class="menu-item menu-item-kaoyan">
 
-    <a href="/papers/" rel="section"><i class="fa fa-book fa-fw"></i>真题</a>
+    <a href="/kaoyan/" rel="section"><i class="fa fa-graduation-cap fa-fw"></i>西电893考研</a>
 
   </li>
         <li class="menu-item menu-item-resources">
 
     <a href="/resources/" rel="section"><i class="fa fa-download fa-fw"></i>资源</a>
-
-  </li>
-        <li class="menu-item menu-item-笔记">
-
-    <a href="/notes/" rel="section"><i class="fa fa-pencil-alt fa-fw"></i>笔记</a>
 
   </li>
       <li class="menu-item menu-item-search">
@@ -268,10 +263,10 @@
       <div class="post-body">
           <div class="category-all-page">
             <div class="category-all-title">
-              目前共计 5 个分类
+              目前共计 9 个分类
             </div>
             <div class="category-all">
-              <ul class="category-list"><li class="category-list-item"><a class="category-list-link" href="/categories/Web%E5%AE%89%E5%85%A8/">Web安全</a><span class="category-list-count">3</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/%E5%B7%A5%E5%85%B7/">工具</a><span class="category-list-count">2</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/%E6%BC%8F%E6%B4%9E%E5%88%86%E6%9E%90/">漏洞分析</a><span class="category-list-count">2</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/%E6%BC%8F%E6%B4%9E%E6%83%85%E6%8A%A5/">漏洞情报</a><span class="category-list-count">2</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/%E8%80%83%E7%A0%94/">考研</a><span class="category-list-count">7</span></li></ul>
+              <ul class="category-list"><li class="category-list-item"><a class="category-list-link" href="/categories/Web%E5%AE%89%E5%85%A8/">Web安全</a><span class="category-list-count">3</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/%E5%B7%A5%E5%85%B7/">工具</a><span class="category-list-count">2</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/%E6%BC%8F%E6%B4%9E%E5%88%86%E6%9E%90/">漏洞分析</a><span class="category-list-count">2</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/%E6%BC%8F%E6%B4%9E%E6%83%85%E6%8A%A5/">漏洞情报</a><span class="category-list-count">2</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/%E8%A5%BF%E7%94%B5893%E8%80%83%E7%A0%94/">西电893考研</a><span class="category-list-count">7</span><ul class="category-list-child"><li class="category-list-item"><a class="category-list-link" href="/categories/%E8%A5%BF%E7%94%B5893%E8%80%83%E7%A0%94/%E5%AF%86%E7%A0%81%E5%AD%A6/">密码学</a><span class="category-list-count">1</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/%E8%A5%BF%E7%94%B5893%E8%80%83%E7%A0%94/%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/">数据结构</a><span class="category-list-count">3</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/%E8%A5%BF%E7%94%B5893%E8%80%83%E7%A0%94/%E7%9C%9F%E9%A2%98/">真题</a><span class="category-list-count">1</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/%E8%A5%BF%E7%94%B5893%E8%80%83%E7%A0%94/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C/">计算机网络</a><span class="category-list-count">2</span></li></ul></li></ul>
             </div>
           </div>
         
@@ -357,7 +352,7 @@
       <div class="site-state-item site-state-categories">
             <a href="/categories/">
           
-        <span class="site-state-item-count">5</span>
+        <span class="site-state-item-count">9</span>
         <span class="site-state-item-name">分类</span></a>
       </div>
       <div class="site-state-item site-state-tags">
@@ -550,8 +545,8 @@ window.addEventListener('pjax:success', () => {
     </div>
 <!-- hexo injector body_end start --><nav class="mobile-tabbar" aria-label="页面导航">
 <a href="/" data-tab="home"><i class="fa fa-home"></i><span>首页</span></a>
+<a href="/kaoyan/" data-tab="kaoyan"><i class="fa fa-graduation-cap"></i><span>893考研</span></a>
 <a href="/papers/" data-tab="papers"><i class="fa fa-book"></i><span>真题</span></a>
-<a href="/notes/" data-tab="notes"><i class="fa fa-pencil-alt"></i><span>笔记</span></a>
 <button type="button" data-tab="search"><i class="fa fa-search"></i><span>搜索</span></button>
 <button type="button" data-tab="theme"><i class="fa fa-adjust"></i><span>夜间</span></button>
 </nav>
@@ -703,8 +698,8 @@ window.addEventListener('pjax:success', () => {
     if (!bar) return;
     var path = location.pathname;
     var active = 'home';
-    if (path.indexOf('/papers') === 0) active = 'papers';
-    else if (path.indexOf('/notes') === 0) active = 'notes';
+    if (path.indexOf('/kaoyan') === 0 || path.indexOf('/notes') === 0) active = 'kaoyan';
+    else if (path.indexOf('/papers') === 0) active = 'papers';
     each('.mobile-tabbar [data-tab]', function (el) {
       el.classList.toggle('on', el.getAttribute('data-tab') === active);
     });
